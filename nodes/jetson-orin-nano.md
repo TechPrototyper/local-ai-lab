@@ -1,5 +1,10 @@
 # The edge node: Jetson Orin Nano
 
+> **Status 2026-11-02:** both embedders described below moved to a Mac behind
+> the same gateway names
+> ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)). This
+> page describes the setup until then.
+
 The lab's smallest box — 8 GB, ARM64, JetPack R36 — with a deliberately
 narrow job: embeddings, always on, off the main GPUs' budgets.
 

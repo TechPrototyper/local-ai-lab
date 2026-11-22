@@ -37,23 +37,26 @@ graph TB
 
 ## How the pieces relate
 
-- **Main node (RTX 5090)** — control plane and the cluster's workhorse: fast
-  interactive inference with vision, plus the LiteLLM gateway that puts both
-  inference boxes behind one API ([profile](rtx-5090.md)). Also carries the
+- **Main node (RTX 5090)** — control plane and the cluster's workhorse: the
+  fast second-opinion model with vision, plus the LiteLLM gateway that puts
+  all inference backends behind one API, addressed by function ([profile](rtx-5090.md)). Also carries the
   ingress, API management and the multi-user agent gateway.
 - **Two iMac workers** — see below.
 - **Edge node (planned)** — see below.
-- **DGX Spark (GB10)** — German prose, retrieval and transcription, and the
-  research testbed ([profile](dgx-spark-gb10.md)). Deliberately *not* a
+- **DGX Spark (GB10)** — the main model for agents and code, alone on the
+  box since 2026-11-02, and the research testbed ([profile](dgx-spark-gb10.md)). Deliberately *not* a
   cluster node: one box, explicit memory budgeting, no scheduler moving
   things mid-benchmark.
 - **Mac** — the bridge into the Apple ecosystem: exposes Mail, Calendar,
   Notes & Co. to agents via MCP
   ([mac-mcp-gateway](https://github.com/TechPrototyper/mac-mcp-gateway)),
   so cluster-side agents can act on Apple-side data without anything Apple
-  running in the cluster. It stays macOS and never becomes a Talos node.
-- **Jetson Orin Nano** — the edge tier: two embedders that keep retrieval warm
-  no matter what the big boxes are doing, plus a small edge LLM on standby
+  running in the cluster. Since 2026-11-02 it also serves the helper fleet
+  (embedders, rerankers, Whisper) behind the gateway, loaded on demand
+  ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)). It
+  stays macOS and never becomes a Talos node.
+- **Jetson Orin Nano** — the edge tier. Its two embedders moved to the Mac on
+  2026-11-02; a small edge LLM stays on standby
   ([profile](jetson-orin-nano.md)). Also the designated home of the planned
   out-of-band watcher, which must live outside the failure domain it
   watches.

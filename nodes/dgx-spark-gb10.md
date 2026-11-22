@@ -26,22 +26,28 @@ learned cheaply where others learned it expensively: **on this device,
 stay on the OTA path.** The 595 features will arrive when DGX OS ships
 them.
 
-## Serving stack (since 2026-10-11)
+## Serving stack (since 2026-11-02)
 
-Stock vLLM nightly + FlashInfer 0.7.1 + [vllm#46558](https://github.com/vllm-project/vllm/pull/46558)
-for Gemma-4 image spans on NVFP4 KV
-([image and serve command](../containers/stock-nightly/)). The August
-carry line ([`recipes/build-stack.md`](../recipes/build-stack.md)) is
-history.
+**One model, and nothing else on the box.**
 
 | Service | Model | Precision | Why this one |
 |---|---|---|---|
-| German LLM | **Gemma-4-31B-IT, PrismaQuant 6-bit, abliterated in format** ([HF](https://huggingface.co/TechPrototyper/Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm)) + MTP with Google's [gemma-4-31B-it-assistant](https://huggingface.co/google/gemma-4-31B-it-assistant), n=4 | mixed 6-bit weights (attention quantized too), NVFP4 KV | Best German prose we measured at this size, with vision and tool-calling. 26.8 GiB weights. ~17 tok/s per stream; prefill 1.2k tok/s at 8k, 271 tok/s at 240k. KV pinned with `--kv-cache-memory`: target 2 × 256k = 524,903 tokens, **currently 398,934** so that both transcribers fit next to it ([why](../notes/vllm-stock-nightly-migration-2026-10.md#what-runs-now-2026-10-11-evening)) |
-| Embedder | Qwen3-Embedding 8B | FP8 | Big-model retrieval quality at half the bytes; embedding is prefill-only, so the bandwidth ceiling barely hurts |
-| Embedder (second) | Harrier embedding model | — | Second vector space for a document pipeline |
-| Reranker | Qwen3-Reranker 8B | FP8 | Served as a **real rerank API** (`POST /rerank`, server-side score template) — clients send query + documents, get scores |
-| Reranker (light) | bge-reranker-v2-m3 | — | Cheap multilingual second stage when the big reranker is overkill |
-| Audio | Whisper large-v3 + large-v3-turbo | — | Both needed: large for quality, turbo for fast passes |
+| Main LLM | **Qwen3.8-Flash-Next**, an abliterated community derivative of [nvidia/Qwen3.8-Flash-Next-FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local), MTP n=4 | experts NVFP4, attention MXFP8, FP8 KV | The main model for coding and agents. 180B parameters with 6B active; the 96 GiB checkpoint only fits when it has the box to itself. 262,144 tokens per request, eight sequences, KV pinned at 16 GiB = 1,011,569 slots. An SSD prefix cache brings a 259k-token context back in 5.4 s after an engine restart. 37 tok/s single-stream, 82 at four streams, 119 at eight ([measured 11-22](../notes/inkling-on-the-5090-2026-11-22.md)). |
+
+It runs in a community Spark container that can load the FP4-Local format;
+our stock-nightly image cannot. The expert weights sit at about 4.5 bits,
+below our own quantization policy of 5 to 6 bits mixed, and it is labelled as
+such ([October note](../notes/flash-next-and-lar27b-2026-10.md)). NVFP4 KV is
+not available for this model's attention backend.
+
+The helper fleet that used to live here (two embedders, two rerankers, two
+Whisper transcribers) moved to a Mac on 2026-11-02, behind unchanged names on
+the gateway ([how, and what drifted](../notes/functional-routing-and-reviewer-search-2026-11.md)).
+The German Gemma-4 build
+([HF](https://huggingface.co/TechPrototyper/Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm))
+that ran here from September to the end of October is retired from this box;
+the [stock-nightly image and serve command](../containers/stock-nightly/)
+remain the way to run it.
 
 ### Memory discipline on unified memory
 
@@ -71,23 +77,21 @@ The details are in the [September](../notes/making-it-boring-sep-2026.md) and
 
 ## What it actually does (production use)
 
-- **German prose** — minutes, letters, reading and writing documents; the
-  gateway routes German-writing jobs here by model, while agents and code go
-  to the RTX 5090 ([`nodes/rtx-5090.md`](rtx-5090.md)). Two 256k sessions
-  can share the pool, and the prefix cache keeps a second long session fast.
-- **Retrieval** — the embedder feeds a document management system and
-  general semantic search; embedder + reranker together do two-stage
-  retrieval for legal research (the reranker sees ~20k requests from the
-  cluster pipelines in its current log window).
-- **Audio** — meeting transcription and summarization (minutes from
-  recordings), and transcription/translation of incoming calls so
-  agents can process them as text.
+- **The main model for agents and code.** Interactive agent sessions, coding
+  harnesses and tool use arrive through the gateway's `local-main` and
+  `local-code` functions. Several full-size contexts share the pool, and the
+  prefix cache keeps a long session fast between turns.
+- **Deep reasoning when the wait is acceptable.** At its highest reasoning
+  level this model gets measurably better, at the price of minutes per answer.
+- **Not here any more:** retrieval and audio (on the Mac), and the fast second
+  opinion (on the RTX 5090, [`nodes/rtx-5090.md`](rtx-5090.md)).
 
 ## Research on the same box
 
 The same node hosts the experiment line documented across this repo
 (NVFP4-KV calibration, quantization runtime, DFlash2 speculation,
-in-format abliteration, the stock-nightly migration).
+in-format abliteration, the stock-nightly migration, the Flash-Next variant
+matrix and the LAR-27B build).
 Experiments run in separate containers against the same model files,
 with scripted rollback to the production fleet — the notes tagged GB10
 in the [findings table](../README.md#findings-so-far) all came from here.

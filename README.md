@@ -32,17 +32,21 @@ optimize *that* — not the technology you happen to like:
 
 | Box | Bottleneck order | Consequence |
 |---|---|---|
-| [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | 13 GB weights ([GridBook](https://github.com/RobTand/gridbook)) + 4-bit KV cache (NVFP4) leave room for a **765k-token pool** at 262k context and eight parallel agents. Speculation is off: on 32 GB, draft weights compete with context, and the agent tier lives on context and the prefix cache. |
+| [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model. The current model, Inkling 2 Mini, serves 262k per request from a 308k pool on FP8 KV: fast, and one full context short of what we want. |
 | [**DGX Spark / GB10**](nodes/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`. Speed comes from MTP (the model's own drafter, n=4). |
 
-## What runs now (2026-10-11)
+## What runs now (2026-11-22)
 
-| Box | Model | Serving stack | KV pool | Gates |
+| Box | Model | Role | Serving stack | KV pool |
 |---|---|---|---|---|
-| RTX 5090 | **Qwen3.8-27B GridBook-13GB + BF16 vision tower, abliterated in format** ([HF](https://huggingface.co/TechPrototyper/Qwen3.8-27B-GridBook-13GB-vision-abliterated-vllm)) | stock vLLM nightly + FlashInfer 0.7.1 + GridBook plugin, NVFP4 KV, no spec | 765,668 tokens · 8 seqs | vision, tools 5/5, needle, determinism 5/5 |
-| GB10 | **Gemma-4-31B-IT PrismaQuant 6-bit, abliterated in format** ([HF](https://huggingface.co/TechPrototyper/Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm)) — the German model | stock vLLM nightly + FlashInfer 0.7.1 + [vllm#46558](https://github.com/vllm-project/vllm/pull/46558), NVFP4 KV, MTP n=4 | 398,934 tokens (temporarily; target 524,903 = 2 × 256k) | vision 3/3, German 9/12, tools, needle 3/3, determinism 5/5 |
+| RTX 5090 | **Inkling 2 Mini** ([HF](https://huggingface.co/thinkingmachines/Inkling-2-Mini)), the vendor's mixed quant, abliterated in format at half dose | the fast second opinion: review, judge, summaries, vision | vendor vLLM image, FP8 KV, no spec | 308,559 tokens · 262,144 per request · 8 seqs |
+| GB10 | **Qwen3.8-Flash-Next**, abliterated derivative of [FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) | the main model: agents, code, tools | community Spark container, FP8 KV, MTP n=4, SSD prefix cache | 16 GiB = 1,011,569 slots · 262,144 per request · 8 seqs |
+| Mac (M4 Max) | four embedders, two rerankers, two Whisper models | retrieval and audio | MLX and llama.cpp, unload when idle | — |
 
-How we got here, in three chapters:
+Clients call a function (`local-main`, `local-review`, `local-judge`, …), not
+a model; the gateway maps functions to boxes.
+
+How we got here, in six chapters:
 
 1. **[Making it boring](notes/making-it-boring-sep-2026.md)** (September):
    the August measurements turned into two serves that stay up. Vision tower
@@ -59,6 +63,28 @@ How we got here, in three chapters:
    lines to an unmodified nightly + one cherry-pick. Prefill +29 to +68 % at
    long context on the GB10, KV pools unchanged or larger — plus an afternoon
    of wedges that taught us more about unified memory than the whole summer.
+4. **[A 180B model on the Spark, and our own GridBook build](notes/flash-next-and-lar27b-2026-10.md)**
+   (late October): Qwen3.8-Flash-Next runs on the GB10 as a labelled
+   experiment below our own quantization policy, measured with a repeatable
+   variant matrix. On the RTX we ran the GridBook export ourselves for the
+   first time, for LAR-27B, with vision tower, MTP head and in-format
+   abliteration, and added RAM and NVMe tiers to the KV cache.
+5. **[Routes by function, helpers on a Mac, the search for a second opinion](notes/functional-routing-and-reviewer-search-2026-11.md)**
+   (early November): consumers stop naming models. The embedders, rerankers
+   and transcribers leave the GB10 so it can serve one model only. The RTX
+   goes through a day of candidate trials to get an independent reviewer, and
+   the reviewer misses a real historical defect four times before it finds it.
+6. **[Inkling 2 Mini on the 5090](notes/inkling-on-the-5090-2026-11-22.md)**
+   (2026-11-22): the reviewer is replaced by a model that is 2.5 times as fast
+   and no worse. Against the main model there is no clear quality winner at
+   equal reasoning levels; at the highest level the main model gets better and
+   Inkling gets worse. We found that out by first comparing them wrongly.
+
+Two notes sit beside the chapters: the
+[durable-execution principle](notes/durable-execution-principle.md) (how
+applications survive a lab that keeps taking its GPUs away) and an
+[llm-d setup sketch](notes/llm-d-setup-sketch-2026-09-17.md) (planned, not
+deployed).
 
 Each box name links to a node profile: what it runs in production, why those
 models, and what it is used for when it isn't running experiments. How the
@@ -71,39 +97,45 @@ public vLLM nightly; build context and serve commands for both boxes are in
 images stay on GHCR for reproducing the older findings ([`containers/`](containers/)).
 The Kubernetes side — the RTX serve as Flux-managed objects, the gateway
 in front of both boxes and the agent identity chain — is in
-[`deploy/`](deploy/) (reference state of 2026-08-31).
+[`deploy/`](deploy/) (reference state of 2026-08-31, before functional
+routing and before the current models). The image and serve commands describe
+the Qwen3.8-27B and Gemma-4 line of October, which is no longer in production
+but still reproducible.
 
 ## Next up
 
 The working set — what this lab is measuring next. Updated whenever work
-moves (last: **2026-10-11**); items graduate into Findings when the numbers
+moves (last: **2026-11-22**); items graduate into Findings when the numbers
 are in.
 
-- **Restore the GB10's full KV pool.** Both Whisper transcribers are back in
-  the fleet for an application that needs them. Until that application
-  moves, Gemma runs with 398,934 instead of 524,903 tokens, so the memory
-  reserve sits well above the OOM threshold. *Goal: 2 × 256k again, with the
-  same reserve.*
-- **Finish measuring the new base.** RTX: CUDA-graph capture [1,2,4,8], without
-  the split-KV plugin, XQA decode ([vllm#60452](https://github.com/vllm-project/vllm/pull/60452)),
-  and an idle re-measure of the −4 % at eight streams. GB10: an image at
-  200k context, several images per prompt, MTP acceptance on image answers.
-  Then speculation on the new base, re-evaluated (RTX MTP k=1/2, GB10 draft
-  length). *Goal: every regression either explained or gone.*
-- **Shrink the patch stack to zero.** The only cherry-pick left is
-  [vllm#46558](https://github.com/vllm-project/vllm/pull/46558); the
-  FlashInfer swap drops out with [vllm#60948](https://github.com/vllm-project/vllm/pull/60948).
-  CUDA headers get baked into the RTX image; GridBook 0.9.1 gets measured
-  separately. *Goal: `docker pull` of an official image plus one plugin.*
-- **Abliteration, second pass.** Free scales (re-fitting the frozen scale
-  plane) are untried; Qwen's vision gate needs a matched baseline; Gemma's one
-  lost tool case deserves a look. *Goal: lower refusals without touching the
-  primary gates.*
-- **More nodes.** Two retired iMacs join the cluster as bulk-storage workers,
-  and an off-site edge node is being wired in over WireGuard
-  ([`nodes/homelab.md`](nodes/homelab.md)). The [agent platform](platform/README.md)
-  is where this will matter next; more on that when there is something to
-  measure.
+- **A 4-bit KV cache for Inkling on the 5090.** 308,559 tokens is one
+  full-context request plus change, for a model with a native window of a
+  million. NVFP4 for the eight full-attention caches works out to roughly
+  700k on paper; the open risk is the attention variant (relative bias with
+  gate and sink) on sm_120 kernels. *Goal: more than 512k, two agents at full
+  context.*
+- **A drafter for sm_120.** Inkling's bundled drafter has no kernel image for
+  this card. *Goal: speculation as an option again, measured against the KV
+  budget it costs.*
+- **Public benchmarks at pinned reasoning levels.** GPQA Diamond, IFEval and
+  HumanEval+ are wired into the [suite](scripts/inkling-eval/) and have not
+  run; two real coding projects through the reviewer path follow. *Goal: the
+  Inkling vs Flash-Next question on more than one small suite.*
+- **Inkling on the GB10.** With 128 GB the window question looks different.
+- **A policy-conforming Flash-Next.** The main model runs with experts at
+  about 4.5 bits, below our own 5 to 6 bit policy, because no mixed build
+  exists. NVFP4 KV for its attention backend is open too.
+- **The four-agent full-context test on the GB10** was interrupted, not
+  passed.
+- **Open from October:** an LLM-judge pass over the LAR-27B refusal probe, the
+  parked stronger abliteration candidate, hit-rate and resume-time numbers
+  for the KV tiers.
+
+Closed since 2026-10-11: the GB10's reduced KV pool (the transcribers left the
+box, and so did Gemma); the patch stack (neither production model runs on our
+image any more); more nodes (two retired iMacs joined as storage workers).
+Parked: the second abliteration pass on the Qwen3.8-27B and Gemma-4 line, and
+the remaining measurements of the stock-nightly base.
 
 Closed since 2026-08-29: the NVFP4-KV cutover on the GB10 (done, then
 superseded by the Gemma role change); prefix caching under speculation (the
@@ -119,6 +151,15 @@ Newest first.
 
 | Date | Finding | Evidence |
 |---|---|---|
+| 2026-11-22 | **More thinking is not monotonic: at its highest reasoning level one model gets better and the other gets worse.** Same suite, same 32,768-token budget, both at maximum: Qwen3.8-Flash-Next reaches GSM8K 0.9933 (first 300) with 2 false alarms on 10 correct review controls; Inkling 2 Mini drops to 0.9567 with 7 false alarms and tools 9/14. McNemar 12 vs 1, **p=0.003**. Against Inkling at its default level the gap is inside the noise (p=0.22). The first two comparison runs are published as evidence of our own mistake: the suite had not passed the reasoning level through to one model family. | [`notes/inkling-on-the-5090-2026-11-22.md`](notes/inkling-on-the-5090-2026-11-22.md) · [`results/inkling-rtx-2026-11-22/`](results/inkling-rtx-2026-11-22/) |
+| 2026-11-22 | **Inkling 2 Mini replaces the reviewer on the 5090: equal or better quality, 2.5× the speed, twice the context per request.** Against `nvidia/Muse-Glimmer-30B-NVFP4`, paired GSM8K n=1319: 0.9697 vs 0.9659 (p=0.108 in the BF16-KV run), false alarms on correct review controls 4/10 vs 7/10, tools 14/14 both, 172 vs 69 tok/s single-stream and 668 vs 184 aggregate at eight requests. FP8 KV doubles the pool to 308,559 tokens with no measurable quality change (p=0.42). SGLang runs on this card only with BF16 KV at 65k. | same note |
+| 2026-11-22 | **An in-format abliteration that touches 20 of 1,244 tensors, reconstructed and halved.** A byte diff shows a community variant of Inkling differs from the vendor checkpoint only in the BF16 attention output matrices of layers 4–23. `W' = W − d·s_l·Q Qᵀ W` reproduces it at d=1.0 to one BF16 rounding step (2.4e-4). d=0.5 removes the measured refusals just as well (4/16 → 0/16) and costs less in review. | same note · [`scripts/inkling-eval/make_variant.py`](scripts/inkling-eval/make_variant.py) |
+| 2026-11-03 | **A green harness report is not a correctness proof: the reviewer missed a real defect four times.** An independent reviewer model found both planted defects in synthetic cases and passed the correct controls (9/9, 7/7) after a schema-aware tool-argument parser and evidence rules. On a real historical defect it produced green suites four times; only two of three new attack strategies reproduced it. Two of its unsound blockers traced back to our own checklist. | [`notes/functional-routing-and-reviewer-search-2026-11.md`](notes/functional-routing-and-reviewer-search-2026-11.md) |
+| 2026-11-03 | **An 8B embedder with an 18.8 GiB buffer cache: chunked prefill by concatenation defeats the allocator's pool.** Feeding long inputs in 256-token chunks grows the K/V cache by concatenation; every step frees buffers of a size never requested again. Layer-by-layer causal prefill with fixed chunk sizes: cache 18.85 → 0.95 GiB, footprint 26.8 → 9.0 GiB, vectors unchanged (min cosine 0.99999571). Our microbenchmark had hidden it behind a hard-coded cache limit. | same note |
+| 2026-11-02 | **A parity gate against the old backend can fail because the old backend is wrong.** Moving embedders to a Mac, two models missed the cosine ≥ 0.999 gate against the previous serve and matched the original weights (0.9999998573 for BGE-M3, where the old backend itself scored 0.9979). For the 8B reranker it went the other way in one long case. Check against the original, and against stored vectors. | same note |
+| 2026-11-02 | **Consumers call functions, not models, and a judge is a promise.** One gateway file maps `local-main`, `local-review`, `local-judge` and friends to backends with their reasoning level and output budget. A helper function degrades to whatever is loaded; `local-judge` returns 503 rather than letting the main model review itself. First live outage test returned HTTP 500: the fallback had only been tested without the production auth settings. | same note |
+| 2026-10-25 | **Our own GridBook export: LAR-27B at 13 GB with vision, MTP head and in-format abliteration, on a reused allocation.** Own probe and importance matrix, Rob's allocation unchanged, vision (333) and MTP (15) tensors transplanted bit-identical. A delta transfer `LAR + (donor − base)` gave 0/100 first-token refusals in BF16 where replaying the trial made it worse (34 → 57). After re-encoding at ~3.6 bpp: 39/100 hard, weaker than the build it replaces (33). GSM8K paired p=1.0 against it. | [`notes/flash-next-and-lar27b-2026-10.md`](notes/flash-next-and-lar27b-2026-10.md) · [HF](https://huggingface.co/TechPrototyper/LAR-27B-GridBook-13GB-vision-abliterated-vllm) |
+| 2026-10-22 | **FP4 activations in the MoE prefill buy speed and cost fidelity; an MXFP8 `lm_head` is free.** Variant matrix on Qwen3.8-Flash-Next with a repeated reference arm as noise floor: `A4=1` gives +9 % prefill at 128k, KL at twice the noise (0.037 vs 0.017) and +0.7 to +0.85 % PPL; the `lm_head` flag stays inside the noise. No GSM8K difference in any arm (n=200). | same note |
 | 2026-10-11 | **Both boxes off the fork: stock vLLM nightly + one cherry-pick, vision tower included.** [vllm#46963](https://github.com/vllm-project/vllm/pull/46963) (NVFP4 KV on sm12x) merged on 10-07. With FlashInfer 0.7.1 ([FI PR 5189](https://github.com/flashinfer-ai/flashinfer/pull/5189)) and [vllm#46558](https://github.com/vllm-project/vllm/pull/46558) for Gemma-4 image spans, all thirteen carried patch lines are gone or reduced to plugins. **GB10 (Gemma-4-31B, MTP):** prefill +12/+29/+58/+68 % at 8k/32k/128k/240k (TTFT at 240k 1525 → 908 s), KV pool identical, a second long session now hits the prefix cache (1.0 → 15.1 tok/s at 130k), decode −4 % at two streams. **RTX (GridBook):** KV pool +0.7 % (765,668), prefill up to +8 %, decode −4 % at eight streams. All quality gates identical; an NVFP4-vs-bf16-KV control arm on the GB10 matched. | [`note`](notes/vllm-stock-nightly-migration-2026-10.md) · [`containers/stock-nightly/`](containers/stock-nightly/) |
 | 2026-10-11 | **On GB10 unified memory, the safety net was not there.** Two wedges in one afternoon were traced to three defects lining up. earlyoom had been inert for two months: with `-s 10,5` it waits for swap to run low too, and with swappiness 10 swap stays 97 % free (`mem avail: 0 … swap free 97.64%`, no kill). cgroup caps don't count CUDA memory (49.6 GB in `nvidia-smi`, 10 GB in `memory.current`). And Docker autostart revived a memory-eating experiment container after the reboot. The "FP4 GEMM crash on the first image request" (seen since September) is the same physics: CUDA allocates from *free* memory, not *available*. Fixes: `-s 100,100`, `vm.min_free_kbytes` 3 GiB, a watchdog instead of autostart for the main LLM, and no restart policy for experiments. Stress-tested with the full fleet up. | [`note`](notes/vllm-stock-nightly-migration-2026-10.md#what-went-wrong-on-the-way) |
 | 2026-10-04 | **Abliteration *in format*: both production models, same bytes budget, no re-quantization.** The residual-writing matrices of a Heretic-ARA donor are re-encoded onto the frozen production grid and written into a copy of the artifact; every other tensor stays bit-identical (null test: unchanged weights re-encode byte-identically). Gemma-4-31B: hard refusals 100 → 36 (BF16 donor 33), German and vision unchanged. Qwen3.8 GridBook: a global dose failed the tool gate (α=1.0: 2/5; α=0.75: 3/5 *and* 88 refusals); leaving 15 coarse-grid modules untouched instead gave **29/100 with tools 5/5**, below the full BF16 abliteration. Both published on HF. | [`note`](notes/abliteration-in-format-2026-10.md) · [Gemma](https://huggingface.co/TechPrototyper/Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm) · [Qwen](https://huggingface.co/TechPrototyper/Qwen3.8-27B-GridBook-13GB-vision-abliterated-vllm) |
