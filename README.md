@@ -35,18 +35,18 @@ optimize *that* — not the technology you happen to like:
 | [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model. The current model, Inkling 2 Mini, serves 262k per request from a 308k pool on FP8 KV: fast, and one full context short of what we want. |
 | [**DGX Spark / GB10**](nodes/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`. Speed comes from MTP (the model's own drafter, n=4). |
 
-## What runs now (2026-11-22)
+## What runs now (2026-12-06)
 
 | Box | Model | Role | Serving stack | KV pool |
 |---|---|---|---|---|
-| RTX 5090 | **Inkling 2 Mini** ([HF](https://huggingface.co/thinkingmachines/Inkling-2-Mini)), the vendor's mixed quant, abliterated in format at half dose | the fast second opinion: review, judge, summaries, vision | vendor vLLM image, FP8 KV, no spec | 308,559 tokens · 262,144 per request · 8 seqs |
+| RTX 5090 | **Qwen4-35B-A3B**, our own NVFP4-W4A16 build ([HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm)): experts 4-bit, everything else as shipped | the fast second opinion: review, judge, summaries, vision and video; self-audit of code | **stock** vLLM `qwen4` image, NVFP4 KV, no spec | 860,160 tokens per request · images ≤ 4.2 MP + video · 16 seqs |
 | GB10 | **Qwen3.8-Flash-Next**, abliterated derivative of [FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) | the main model: agents, code, tools | community Spark container, FP8 KV, MTP n=4, SSD prefix cache | 16 GiB = 1,011,569 slots · 262,144 per request · 8 seqs |
 | Mac (M4 Max) | four embedders, two rerankers, two Whisper models | retrieval and audio | MLX and llama.cpp, unload when idle | — |
 
 Clients call a function (`local-main`, `local-review`, `local-judge`, …), not
 a model; the gateway maps functions to boxes.
 
-How we got here, in six chapters:
+How we got here, in eight chapters:
 
 1. **[Making it boring](notes/making-it-boring-sep-2026.md)** (September):
    the August measurements turned into two serves that stay up. Vision tower
@@ -79,6 +79,19 @@ How we got here, in six chapters:
    and no worse. Against the main model there is no clear quality winner at
    equal reasoning levels; at the highest level the main model gets better and
    Inkling gets worse. We found that out by first comparing them wrongly.
+7. **[Qwen4 on the 5090](notes/qwen4-on-the-5090-2026-12.md)** (2026-12-06):
+   our own NVFP4 build of Qwen4-35B-A3B — experts 4-bit, everything else
+   byte-identical — matches Qwen's FP8 release and runs on stock vLLM. A
+   one-lever-at-a-time KV round goes from 440k to 992k tokens; capping image
+   size keeps vision at 860k. As a coder it passes 97 % of our hidden tests,
+   and as its own auditor it does less damage than an outside one.
+8. **[Knowledge injection](notes/knowledge-injection-2026-12.md)** (2026-12-06):
+   a local library from two encyclopedias, given to the 3B-active model as a
+   search tool, takes it from 10 % to 58 % correct on SimpleQA and from 49 % to
+   4 % hallucinated answers.
+
+Two short reads go with them: [one card, 860,000 tokens](articles/qwen4-one-card-860k.md)
+and [a small model with a big library](articles/small-model-big-library.md).
 
 Two notes sit beside the chapters: the
 [durable-execution principle](notes/durable-execution-principle.md) (how
@@ -105,45 +118,33 @@ but still reproducible.
 ## Next up
 
 The working set — what this lab is measuring next. Updated whenever work
-moves (last: **2026-11-22**); items graduate into Findings when the numbers
+moves (last: **2026-12-06**); items graduate into Findings when the numbers
 are in.
 
-- **A 4-bit KV cache for Inkling on the 5090.** 308,559 tokens is one
-  full-context request plus change, for a model with a native window of a
-  million. NVFP4 for the eight full-attention caches works out to roughly
-  700k on paper; the open risk is the attention variant (relative bias with
-  gate and sink) on sm_120 kernels. *Goal: more than 512k, two agents at full
-  context.*
-- **A drafter for sm_120.** Inkling's bundled drafter has no kernel image for
-  this card. *Goal: speculation as an option again, measured against the KV
-  budget it costs.*
-- **Public benchmarks at pinned reasoning levels.** GPQA Diamond, IFEval and
-  HumanEval+ are wired into the [suite](scripts/inkling-eval/) and have not
-  run; two real coding projects through the reviewer path follow. *Goal: the
-  Inkling vs Flash-Next question on more than one small suite.*
-- **Inkling on the GB10.** With 128 GB the window question looks different.
-- **A policy-conforming Flash-Next.** The main model runs with experts at
-  about 4.5 bits, below our own 5 to 6 bit policy, because no mixed build
-  exists. NVFP4 KV for its attention backend is open too.
-- **The four-agent full-context test on the GB10** was interrupted, not
-  passed.
-- **Open from October:** an LLM-judge pass over the LAR-27B refusal probe, the
-  parked stronger abliteration candidate, hit-rate and resume-time numbers
-  for the KV tiers.
+- **What the GB10 runs next is open.** Qwen3.8-Flash-Next's coder run is
+  still going (interim: 84 % of hidden tests, two total failures in 14 runs,
+  2.2 hours per task). The working plan is Inkling 2 Mini on the GB10 as the
+  second-round auditor and judge — another model family than the coder. A
+  dense model (Qwen3.8-27B AQUA) gets measured in the same suites first; if it
+  earns a place, the GB10 serves two models.
+- **Dense closed book vs sparse with a library.** The same SimpleQA questions
+  for a dense 27B model without retrieval. *Goal: does Qwen4 + library beat a
+  model that knows more by heart?*
+- **Bookmarks as a dated knowledge source.** Newer beats older on conflict;
+  a bookmark newer than the training cutoff beats training; an old one in
+  conflict triggers a web search.
+- **Perplexity and KL of the Qwen4 build against BF16** — our suites catch
+  gross regressions only.
+- **Retrieval recall.** The answer is in the corpus for ~29 of 40 sampled
+  questions, the top 8 contain it for 15. Dense vectors for Wikipedia and a
+  faster dense scan come first.
+- **Open from November:** a drafter for sm_120, a policy-conforming
+  Flash-Next build.
 
-Closed since 2026-10-11: the GB10's reduced KV pool (the transcribers left the
-box, and so did Gemma); the patch stack (neither production model runs on our
-image any more); more nodes (two retired iMacs joined as storage workers).
-Parked: the second abliteration pass on the Qwen3.8-27B and Gemma-4 line, and
-the remaining measurements of the stock-nightly base.
-
-Closed since 2026-08-29: the NVFP4-KV cutover on the GB10 (done, then
-superseded by the Gemma role change); prefix caching under speculation (the
-nightly hits under MTP without the #50897 port); the 13 GB serving picture
-on the 32 GB card (in production since September, with vision). Our upstream
-package [#53977](https://github.com/vllm-project/vllm/pull/53977)–[#53979](https://github.com/vllm-project/vllm/pull/53979)
-is no longer needed for our own serving; its fate upstream is open. Parked:
-the AURA vs. ModelOpt AutoQuantize cross-method comparison.
+Closed since 2026-11-22: a 4-bit KV cache on the 5090 (NVFP4 KV, 860k with
+vision, 992k text only); public benchmarks at pinned reasoning levels (GPQA
+Diamond, IFEval, HumanEval+ ran for Qwen4). Superseded: the Inkling KV goal
+on the 5090 — Qwen4 took the card.
 
 ## Findings so far
 
@@ -151,6 +152,10 @@ Newest first.
 
 | Date | Finding | Evidence |
 |---|---|---|
+| 2026-12-06 | **A 3B-active model with a local library: 10 % → 58 % correct on SimpleQA, hallucinations 49 % → 4 %.** Grokipedia and gated Wikipedia (de + en, ~46 M passages; BM25 + EmbeddingGemma + reranker), given to Qwen4-35B-A3B as a search tool. Paired: injection vs closed book 81 vs 18 exclusively correct (p < 0.0001), tool vs injection 10 vs 2 (p = 0.039), tool with Wikipedia vs without 30 vs 1 (p = 3·10⁻⁸). The same universal injection lifts IFEval strict 81.3 → 86.9 % (470 vs 440 of 541, p = 0.0012) and is neutral on GPQA and HumanEval+. | [`notes/knowledge-injection-2026-12.md`](notes/knowledge-injection-2026-12.md) · [`results/knowledge-injection-2026-12-06/`](results/knowledge-injection-2026-12-06/) |
+| 2026-12-06 | **Self-audit beats an outside auditor on net: the outside one finds more and breaks more.** Qwen4 codes ten private tasks (2 runs, 588 hidden cases, 572 solo). Inkling as auditor flags 2/2 real defects but 4/18 correct runs, and one revision it triggered cost 40 cases (final 548). Qwen4 auditing itself: 1/2, 2/18, no damage (574); with sandbox-verified findings 1/18 (574). Flash-Next as coder, interim: 84 % of hidden cases, two total failures (an empty answer; a repetition loop to the 240k budget). | [`notes/qwen4-on-the-5090-2026-12.md`](notes/qwen4-on-the-5090-2026-12.md#as-a-coder-and-as-its-own-auditor) · [`scripts/pairbench/`](scripts/pairbench/) |
+| 2026-12-06 | **An image-size cap is worth 232k tokens of context.** Qwen4's processor accepts 16.7 MP; vLLM reserves memory for that at startup: 633,600 tokens instead of 992k. `max_pixels` 4.2 MP plus a matching profiling size: 865,920, video included at no extra cost. A 24 MP photo is downscaled and read correctly in 1.4 s. Expert and vision-tower offload to RAM had no effect. | [`notes/qwen4-on-the-5090-2026-12.md`](notes/qwen4-on-the-5090-2026-12.md#the-kv-max-round-from-440k-to-992k-and-why-we-stopped-at-860k) |
+| 2026-12-06 | **Our own Qwen4 NVFP4 build matches Qwen's FP8 release — on stock vLLM.** Routed experts NVFP4 W4A16 with MSE-searched block scales (rel. RMS error 0.0858 vs 0.0946 for max rounding), everything else byte-identical, PLE table from the FP8 release on disk. GSM8K n=300: 294 vs 294, the same items; review 21 vs 21; tools 14/14. NVFP4 KV vs FP8 KV: 294 vs 295 (p = 1.0). Production: 860,160 tokens per request with vision, 178 tok/s for one agent, 1,551 for sixteen. | [`notes/qwen4-on-the-5090-2026-12.md`](notes/qwen4-on-the-5090-2026-12.md) · [`results/qwen4-rtx-2026-12-06/`](results/qwen4-rtx-2026-12-06/) · [HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm) |
 | 2026-11-22 | **More thinking is not monotonic: at its highest reasoning level one model gets better and the other gets worse.** Same suite, same 32,768-token budget, both at maximum: Qwen3.8-Flash-Next reaches GSM8K 0.9933 (first 300) with 2 false alarms on 10 correct review controls; Inkling 2 Mini drops to 0.9567 with 7 false alarms and tools 9/14. McNemar 12 vs 1, **p=0.003**. Against Inkling at its default level the gap is inside the noise (p=0.22). The first two comparison runs are published as evidence of our own mistake: the suite had not passed the reasoning level through to one model family. | [`notes/inkling-on-the-5090-2026-11-22.md`](notes/inkling-on-the-5090-2026-11-22.md) · [`results/inkling-rtx-2026-11-22/`](results/inkling-rtx-2026-11-22/) |
 | 2026-11-22 | **Inkling 2 Mini replaces the reviewer on the 5090: equal or better quality, 2.5× the speed, twice the context per request.** Against `nvidia/Muse-Glimmer-30B-NVFP4`, paired GSM8K n=1319: 0.9697 vs 0.9659 (p=0.108 in the BF16-KV run), false alarms on correct review controls 4/10 vs 7/10, tools 14/14 both, 172 vs 69 tok/s single-stream and 668 vs 184 aggregate at eight requests. FP8 KV doubles the pool to 308,559 tokens with no measurable quality change (p=0.42). SGLang runs on this card only with BF16 KV at 65k. | same note |
 | 2026-11-22 | **An in-format abliteration that touches 20 of 1,244 tensors, reconstructed and halved.** A byte diff shows a community variant of Inkling differs from the vendor checkpoint only in the BF16 attention output matrices of layers 4–23. `W' = W − d·s_l·Q Qᵀ W` reproduces it at d=1.0 to one BF16 rounding step (2.4e-4). d=0.5 removes the measured refusals just as well (4/16 → 0/16) and costs less in review. | same note · [`scripts/inkling-eval/make_variant.py`](scripts/inkling-eval/make_variant.py) |
@@ -232,6 +237,7 @@ per change to this repo. Newest first.
 
 | Date | Change | Why | Detail |
 |---|---|---|---|
+| 2026-12-06 | **Two chapters (Qwen4 on the 5090, knowledge injection), two short articles with figures, suite, build script and pairbench harness, raw results.** Front page, next-up list and the RTX node profile reflect the state of 2026-12-06. | The 5090 changed models and the knowledge base got its first numbers. | [`notes/qwen4-on-the-5090-2026-12.md`](notes/qwen4-on-the-5090-2026-12.md) · [`notes/knowledge-injection-2026-12.md`](notes/knowledge-injection-2026-12.md) · [`articles/`](articles/) |
 | 2026-10-11 | **Notebook brought up to date from late August to the present.** Three chapter notes: September hardening, abliteration in format, and the stock-nightly migration. Front page rebuilt around "what runs now". Findings for September and October. `containers/stock-nightly/` holds the production build context and serve commands. Node profiles and the home-lab map updated with the two iMac workers and the planned WireGuard edge node. | Six weeks of production work were missing from the record. The front page described a stack that hasn't run since September. | [`notes/vllm-stock-nightly-migration-2026-10.md`](notes/vllm-stock-nightly-migration-2026-10.md) · [`nodes/homelab.md`](nodes/homelab.md) |
 | 2026-09-10 | **`deploy/` added — the serving line as Kubernetes objects:** the RTX 5090 serve (power-cap gate, engine switch, memory safety net) and the two-tier inference gateway (four callbacks, GitOps semaphores, the measured `MAX_LOCAL` decision), extracted and sanitized from the private GitOps repo; a start-here block on this page; the platform page's status corrected (identity chain v1 verified end to end with a first cell since 08-20) | the notebook said "Kubernetes, GitOps via Flux" in eight files and showed no manifest; and the platform page was three weeks behind its own cluster | [`deploy/`](deploy/) · [`deploy/inference-gateway/README.md`](deploy/inference-gateway/README.md) |
 | 2026-08-29 | **Verdict day recorded:** three n=1319 equivalence verdicts + the same-config noise-floor control; #50897 confirmed on the 5090 under live speculation; the 13 GB GridBook line measured end to end (KV pool, sessions, prefix replays, spec spectrum); front page updated to the current production states (NVFP4-KV on the GB10, honest container status) | the notebook's bar is the verdict tier — the day the gates closed belongs in the record, and the front page must not contradict its own findings | [`notes/verdict-scout20gb-vs-aqua55-n1319-2026-08-29.md`](notes/verdict-scout20gb-vs-aqua55-n1319-2026-08-29.md) · [`notes/endgegner-gridbook-rtx-2026-08-29.md`](notes/endgegner-gridbook-rtx-2026-08-29.md) |
