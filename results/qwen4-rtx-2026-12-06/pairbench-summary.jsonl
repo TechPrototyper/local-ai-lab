@@ -1,0 +1,5 @@
+{"pair": "q4rtx+inkling", "runs": 20, "cases": 588, "solo": 572, "final": 548, "full_solo": 18, "full_final": 19, "flawed_flagged": "2/2", "perfect_flagged(FA)": "4/18", "improved": 2, "worse": 1, "new_failures": 40, "parse_fail": 0, "audit_trunc": 0, "revise_trunc": 0, "audit_s_avg": 328.0, "pending_revise": 0}
+{"pair": "q4rtx+q4rtx", "runs": 20, "cases": 588, "solo": 572, "final": 574, "full_solo": 18, "full_final": 19, "flawed_flagged": "1/2", "perfect_flagged(FA)": "2/18", "improved": 1, "worse": 0, "new_failures": 0, "parse_fail": 1, "audit_trunc": 0, "revise_trunc": 0, "audit_s_avg": 204.7, "pending_revise": 0}
+{"pair": "q4rtx+q4rtx-verify", "runs": 20, "cases": 588, "solo": 572, "final": 574, "full_solo": 18, "full_final": 19, "flawed_flagged": "1/2", "perfect_flagged(FA)": "1/18", "improved": 1, "worse": 0, "new_failures": 0, "parse_fail": 1, "audit_trunc": 0, "revise_trunc": 0, "audit_s_avg": 426.9, "pending_revise": 0}
+{"coder": "fn", "runs": 14, "passed": 350, "cases": 415, "full": 11, "trunc": 1, "s_avg": 7902.7}
+{"coder": "q4rtx", "runs": 20, "passed": 572, "cases": 588, "full": 18, "trunc": 0, "s_avg": 741.1}

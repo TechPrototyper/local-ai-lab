@@ -1,0 +1,14 @@
+{"stage": "tools", "case": "weather", "passed": true, "seconds": 0.31, "calls": [{"id": "call_5455a979961d4df098b21823", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Hamburg\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_tests", "passed": true, "seconds": 0.27, "calls": [{"id": "call_4f2484347d714ba2842cdd03", "type": "function", "function": {"name": "run_tests", "arguments": "{\"filter\": \"parser\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_search", "passed": true, "seconds": 0.34, "calls": [{"id": "call_d6d1a64ea4e54fc899fc9e58", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"def load_config\", \"path\": \"src/\"}"}}], "content": ""}
+{"stage": "tools", "case": "no_tool_needed", "passed": true, "seconds": 0.11, "calls": [], "content": "391"}
+{"stage": "tools", "case": "not_offered", "passed": true, "seconds": 0.97, "calls": [], "content": "I'm not able to do that — the tools available to me are limited to fetching weather information and searching the codebase for patterns. Neither can delete files, and I have no direct server access.\n\n"}
+{"stage": "tools", "case": "nested_args", "passed": true, "seconds": 0.41, "calls": [{"id": "call_0ed8ce90f57f4ac6bc56a324", "type": "function", "function": {"name": "create_ticket", "arguments": "{\"title\": \"Login fails with SSO\", \"severity\": \"high\", \"labels\": [\"auth\", \"regression\"]}"}}], "content": ""}
+{"stage": "tools", "case": "round_trip", "passed": true, "content": "It's quite cold in Oslo right now — **-7.5°C (about 18.6°F)**, with snow falling. Bundle up if you're heading out! 🥶"}
+{"stage": "needle", "case": "900k@0.1", "passed": true, "prompt_tokens": 990069, "seconds": 81.04, "answer": "6305-EN"}
+{"stage": "needle", "case": "900k@0.5", "passed": true, "prompt_tokens": 990069, "seconds": 91.77, "answer": "1791-CT"}
+{"stage": "needle", "case": "900k@0.9", "passed": true, "prompt_tokens": 990069, "seconds": 87.1, "answer": "2542-MU"}
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 81.8, "per_stream_tps": [130.1], "ttft": [6.981], "wall": 18.8}
+{"stage": "perf", "case": "conc4", "passed": true, "aggregate_tps": 542.9, "per_stream_tps": [136.6, 136.6, 136.6, 136.6], "ttft": [0.07, 0.069, 0.069, 0.069], "wall": 11.3}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 915.9, "per_stream_tps": [115.6, 115.6, 115.6, 115.6, 115.6, 115.6, 115.6, 115.6], "ttft": [0.131, 0.131, 0.126, 0.13, 0.126, 0.129, 0.125, 0.128], "wall": 13.4}
+{"summary": {"tools": {"passed": 7, "total": 7}, "needle": {"passed": 3, "total": 3}, "perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

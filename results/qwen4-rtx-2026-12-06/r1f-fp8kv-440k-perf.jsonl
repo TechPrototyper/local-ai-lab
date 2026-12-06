@@ -1,0 +1,20 @@
+{"stage": "tools", "case": "weather", "passed": true, "seconds": 0.86, "calls": [{"id": "call_aa056aca2ef041378e099f7a", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Hamburg\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_tests", "passed": true, "seconds": 0.32, "calls": [{"id": "call_cfeda8457a1d4866914e230b", "type": "function", "function": {"name": "run_tests", "arguments": "{\"filter\": \"parser\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_search", "passed": true, "seconds": 0.64, "calls": [{"id": "call_8265e5ba819d4208bd89319c", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"def load_config\", \"path\": \"src/\"}"}}, {"id": "call_79b8471e291c4b02adbedabc", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"load_config\\\\s*=\", \"path\": \"src/\"}"}}], "content": ""}
+{"stage": "tools", "case": "no_tool_needed", "passed": true, "seconds": 0.12, "calls": [], "content": "391"}
+{"stage": "tools", "case": "not_offered", "passed": true, "seconds": 1.26, "calls": [], "content": "I don't have a tool that can delete files — the tools available to me are limited to fetching weather information (`get_weather`) and searching the codebase with regex (`search_code`). There's no file"}
+{"stage": "tools", "case": "nested_args", "passed": true, "seconds": 0.41, "calls": [{"id": "call_413e486fc6bc46f99b563c47", "type": "function", "function": {"name": "create_ticket", "arguments": "{\"title\": \"Login fails with SSO\", \"severity\": \"high\", \"labels\": [\"auth\", \"regression\"]}"}}], "content": ""}
+{"stage": "tools", "case": "round_trip", "passed": true, "content": "It's currently **-7.5°C** in Oslo with snow falling. Pretty chilly out there! ❄️"}
+{"stage": "needle", "case": "128k@0.1", "passed": true, "prompt_tokens": 140847, "seconds": 6.44, "answer": "6305-EN"}
+{"stage": "needle", "case": "128k@0.5", "passed": true, "prompt_tokens": 140847, "seconds": 6.39, "answer": "1791-CT"}
+{"stage": "needle", "case": "128k@0.9", "passed": true, "prompt_tokens": 140847, "seconds": 5.98, "answer": "2542-MU"}
+{"stage": "needle", "case": "256k@0.1", "passed": true, "prompt_tokens": 281658, "seconds": 12.82, "answer": "1950-SG"}
+{"stage": "needle", "case": "256k@0.5", "passed": true, "prompt_tokens": 281658, "seconds": 10.15, "answer": "1614-CP"}
+{"stage": "needle", "case": "256k@0.9", "passed": true, "prompt_tokens": 281658, "seconds": 7.78, "answer": "7851-CH"}
+{"stage": "needle", "case": "400k@0.1", "passed": true, "prompt_tokens": 440058, "seconds": 21.48, "answer": "2486-TP"}
+{"stage": "needle", "case": "400k@0.5", "passed": true, "prompt_tokens": 440058, "seconds": 21.59, "answer": "1968-UD"}
+{"stage": "needle", "case": "400k@0.9", "passed": true, "prompt_tokens": 440058, "seconds": 21.56, "answer": "4657-WW"}
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 181.0, "per_stream_tps": [182.4], "ttft": [0.063], "wall": 8.5}
+{"stage": "perf", "case": "conc4", "passed": true, "aggregate_tps": 570.2, "per_stream_tps": [144.2, 144.2, 144.3, 144.2], "ttft": [0.123, 0.123, 0.12, 0.122], "wall": 10.8}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 973.2, "per_stream_tps": [122.8, 122.9, 122.9, 122.9, 122.8, 122.9, 122.9, 122.8], "ttft": [0.122, 0.12, 0.122, 0.122, 0.122, 0.121, 0.121, 0.121], "wall": 12.6}
+{"summary": {"tools": {"passed": 7, "total": 7}, "needle": {"passed": 9, "total": 9}, "perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

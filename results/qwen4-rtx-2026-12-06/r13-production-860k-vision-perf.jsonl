@@ -1,0 +1,4 @@
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 178.0, "per_stream_tps": [179.7], "ttft": [0.08], "wall": 8.6}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 946.6, "per_stream_tps": [119.4, 119.4, 119.3, 119.3, 119.3, 119.4, 119.3, 119.3], "ttft": [0.105, 0.105, 0.108, 0.108, 0.108, 0.107, 0.107, 0.107], "wall": 13.0}
+{"stage": "perf", "case": "conc16", "passed": true, "aggregate_tps": 1551.2, "per_stream_tps": [98.2, 98.2, 98.2, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1, 98.1], "ttft": [0.117, 0.111, 0.111, 0.117, 0.116, 0.116, 0.115, 0.115, 0.115, 0.114, 0.114, 0.114, 0.113, 0.114, 0.113, 0.113], "wall": 15.8}
+{"summary": {"perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

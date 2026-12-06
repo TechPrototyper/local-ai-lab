@@ -1,0 +1,4 @@
+{"stage": "needle", "case": "760k@0.1", "passed": true, "prompt_tokens": 836058, "seconds": 66.77, "answer": "6305-EN"}
+{"stage": "needle", "case": "760k@0.5", "passed": true, "prompt_tokens": 836058, "seconds": 69.01, "answer": "1791-CT"}
+{"stage": "needle", "case": "760k@0.9", "passed": true, "prompt_tokens": 836058, "seconds": 67.82, "answer": "2542-MU"}
+{"summary": {"needle": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

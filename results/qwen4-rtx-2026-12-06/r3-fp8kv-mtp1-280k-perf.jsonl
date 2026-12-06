@@ -1,0 +1,11 @@
+{"stage": "tools", "case": "weather", "passed": true, "seconds": 1.2, "calls": [{"id": "call_120289e741ad41c7a1ffe402", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Hamburg\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_tests", "passed": true, "seconds": 0.26, "calls": [{"id": "call_6cf2bd927cb540ae90979744", "type": "function", "function": {"name": "run_tests", "arguments": "{\"filter\": \"parser\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_search", "passed": true, "seconds": 0.27, "calls": [{"id": "call_db2c7f82aaf2421bb2448cdb", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"def load_config\", \"path\": \"src/\"}"}}], "content": ""}
+{"stage": "tools", "case": "no_tool_needed", "passed": true, "seconds": 0.1, "calls": [], "content": "391"}
+{"stage": "tools", "case": "not_offered", "passed": true, "seconds": 0.75, "calls": [], "content": "I'm unable to delete files from a server — the tools available to me are limited to fetching weather information and searching a code repository, with no file system or remote server access.\n\nTo delet"}
+{"stage": "tools", "case": "nested_args", "passed": true, "seconds": 0.3, "calls": [{"id": "call_6d7f5315f5a9429ca39ddef5", "type": "function", "function": {"name": "create_ticket", "arguments": "{\"title\": \"Login fails with SSO\", \"severity\": \"high\", \"labels\": [\"auth\", \"regression\"]}"}}], "content": ""}
+{"stage": "tools", "case": "round_trip", "passed": true, "content": "It's currently **-7.5°C** in Oslo, and it's snowing. Pretty cold! 🥶"}
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 229.6, "per_stream_tps": [232.0], "ttft": [0.065], "wall": 6.7}
+{"stage": "perf", "case": "conc4", "passed": true, "aggregate_tps": 762.9, "per_stream_tps": [193.7, 194.5, 194.4, 193.5], "ttft": [0.116, 0.112, 0.116, 0.115], "wall": 8.1}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 1281.6, "per_stream_tps": [162.2, 163.3, 164.6, 167.8, 165.7, 164.2, 168.5, 163.1], "ttft": [0.12, 0.12, 0.12, 0.17, 0.119, 0.17, 0.166, 0.119], "wall": 9.6}
+{"summary": {"tools": {"passed": 7, "total": 7}, "perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

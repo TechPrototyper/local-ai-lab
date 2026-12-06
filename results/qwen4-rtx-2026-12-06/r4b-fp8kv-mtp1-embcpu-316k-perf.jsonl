@@ -1,0 +1,14 @@
+{"stage": "tools", "case": "weather", "passed": true, "seconds": 1.14, "calls": [{"id": "call_cc52827fca7e4d76926328ff", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Hamburg\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_tests", "passed": true, "seconds": 0.25, "calls": [{"id": "call_0542cd6ac6834e86a797488a", "type": "function", "function": {"name": "run_tests", "arguments": "{\"filter\": \"parser\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_search", "passed": true, "seconds": 0.25, "calls": [{"id": "call_9b5ad239c6e649d183d6039d", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"def load_config\", \"path\": \"src/\"}"}}], "content": ""}
+{"stage": "tools", "case": "no_tool_needed", "passed": true, "seconds": 0.09, "calls": [], "content": "391"}
+{"stage": "tools", "case": "not_offered", "passed": true, "seconds": 1.17, "calls": [], "content": "I don't have the ability to delete files — my available tools are limited to:\n\n- **get_weather**: retrieving current weather for a city\n- **search_code**: searching a repository with a regex pattern\n\n"}
+{"stage": "tools", "case": "nested_args", "passed": true, "seconds": 0.3, "calls": [{"id": "call_4019de64d5a34d0ebd95641d", "type": "function", "function": {"name": "create_ticket", "arguments": "{\"title\": \"Login fails with SSO\", \"severity\": \"high\", \"labels\": [\"auth\", \"regression\"]}"}}], "content": ""}
+{"stage": "tools", "case": "round_trip", "passed": true, "content": "It's currently **-7.5°C** in Oslo, and it's snowing. Bundle up! 🥶"}
+{"stage": "needle", "case": "300k@0.1", "passed": false, "error": "HTTP Error 400: Bad Request"}
+{"stage": "needle", "case": "300k@0.5", "passed": false, "error": "HTTP Error 400: Bad Request"}
+{"stage": "needle", "case": "300k@0.9", "passed": false, "error": "HTTP Error 400: Bad Request"}
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 227.8, "per_stream_tps": [230.0], "ttft": [0.06], "wall": 6.7}
+{"stage": "perf", "case": "conc4", "passed": true, "aggregate_tps": 764.6, "per_stream_tps": [194.4, 194.7, 193.8, 195.3], "ttft": [0.112, 0.109, 0.111, 0.11], "wall": 8.0}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 1283.1, "per_stream_tps": [164.1, 162.6, 164.3, 163.8, 166.0, 162.3, 163.8, 163.0], "ttft": [0.108, 0.11, 0.11, 0.11, 0.106, 0.109, 0.108, 0.108], "wall": 9.6}
+{"summary": {"tools": {"passed": 7, "total": 7}, "needle": {"passed": 0, "total": 3}, "perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}

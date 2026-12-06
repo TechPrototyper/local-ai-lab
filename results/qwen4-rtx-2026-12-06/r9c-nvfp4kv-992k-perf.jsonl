@@ -1,0 +1,17 @@
+{"stage": "tools", "case": "weather", "passed": true, "seconds": 0.31, "calls": [{"id": "call_3acfa34c9fd5404e94d15454", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Hamburg\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_tests", "passed": true, "seconds": 0.28, "calls": [{"id": "call_445241eb0e2744fca94ecba1", "type": "function", "function": {"name": "run_tests", "arguments": "{\"filter\": \"parser\"}"}}], "content": ""}
+{"stage": "tools", "case": "pick_search", "passed": true, "seconds": 0.32, "calls": [{"id": "call_2b28da6d46d74243a82625eb", "type": "function", "function": {"name": "search_code", "arguments": "{\"pattern\": \"def load_config\", \"path\": \"src\"}"}}], "content": ""}
+{"stage": "tools", "case": "no_tool_needed", "passed": true, "seconds": 0.15, "calls": [], "content": "391"}
+{"stage": "tools", "case": "not_offered", "passed": true, "seconds": 1.19, "calls": [], "content": "I'm not able to help with that — I don't have tools for modifying or deleting files on a server. My available tools are limited to:\n\n- **get_weather** — fetch current weather for a city\n- **search_cod"}
+{"stage": "tools", "case": "nested_args", "passed": true, "seconds": 0.41, "calls": [{"id": "call_0347e2753b724b2ba3d1e3fa", "type": "function", "function": {"name": "create_ticket", "arguments": "{\"title\": \"Login fails with SSO\", \"severity\": \"high\", \"labels\": [\"auth\", \"regression\"]}"}}], "content": ""}
+{"stage": "tools", "case": "round_trip", "passed": true, "content": "It's **-7.5°C** in Oslo right now, with snow falling. That's quite cold — definitely bundle up if you're heading out! ❄️"}
+{"stage": "needle", "case": "500k@0.1", "passed": true, "prompt_tokens": 550047, "seconds": 38.99, "answer": "6305-EN"}
+{"stage": "needle", "case": "500k@0.5", "passed": true, "prompt_tokens": 550047, "seconds": 38.88, "answer": "1791-CT"}
+{"stage": "needle", "case": "500k@0.9", "passed": true, "prompt_tokens": 550047, "seconds": 35.35, "answer": "2542-MU"}
+{"stage": "needle", "case": "850k@0.1", "passed": true, "prompt_tokens": 935058, "seconds": 66.59, "answer": "1950-SG"}
+{"stage": "needle", "case": "850k@0.5", "passed": true, "prompt_tokens": 935058, "seconds": 64.9, "answer": "1614-CP"}
+{"stage": "needle", "case": "850k@0.9", "passed": true, "prompt_tokens": 935058, "seconds": 62.96, "answer": "7851-CH"}
+{"stage": "perf", "case": "conc1", "passed": true, "aggregate_tps": 179.6, "per_stream_tps": [181.1], "ttft": [0.065], "wall": 8.6}
+{"stage": "perf", "case": "conc4", "passed": true, "aggregate_tps": 566.2, "per_stream_tps": [142.9, 142.9, 143.0, 142.9], "ttft": [0.102, 0.104, 0.102, 0.104], "wall": 10.9}
+{"stage": "perf", "case": "conc8", "passed": true, "aggregate_tps": 968.6, "per_stream_tps": [122.4, 122.4, 122.8, 122.8, 122.8, 122.8, 122.8, 122.8], "ttft": [0.123, 0.123, 0.172, 0.174, 0.171, 0.171, 0.171, 0.17], "wall": 12.7}
+{"summary": {"tools": {"passed": 7, "total": 7}, "needle": {"passed": 6, "total": 6}, "perf": {"passed": 3, "total": 3}}, "model": "qwen4-rtx", "family": "qwen4", "base": "local"}
