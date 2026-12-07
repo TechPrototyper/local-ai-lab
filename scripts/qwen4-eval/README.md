@@ -9,8 +9,12 @@ Suite and build script behind [`notes/qwen4-on-the-5090-2026-12.md`](../../notes
   Refusal prompts are not shipped (`REFUSAL_FILE`); their answers are withheld in the results.
 - `score_benchmarks.py` — scores IFEval and HumanEval+ outputs.
 - `q4q_build.py` — the NVFP4-W4A16 build of Qwen4-35B-A3B (routed experts only, MSE scale search,
-  everything else byte-identical). Needs `FP8_DIR` (a local copy of `Qwen/Qwen4-35B-A3B-FP8`, source
-  of the PLE table), PyTorch with CUDA, `nvidia-modelopt`, `safetensors`, `huggingface_hub`.
+  everything else byte-identical). Both upstream repositories are pinned by commit hash
+  (`Qwen/Qwen4-35B-A3B` @ `849378c`, `Qwen/Qwen4-35B-A3B-FP8` @ `4d35041`); upstream `main` has
+  moved since. `--work-dir` is the only path it needs; `--fp8-dir` reuses a local copy of the FP8
+  release at the pinned revision, otherwise it is downloaded. Needs PyTorch with CUDA,
+  `nvidia-modelopt`, `safetensors`, `huggingface_hub`. Pins, proofs and the version list:
+  [`notes/qwen4-build-pinned-2026-12.md`](../../notes/qwen4-build-pinned-2026-12.md).
 
 ```bash
 python3 eval_suite.py http://localhost:8000 qwen4 qwen4 review,tools,json,refusal,gsm8k,needle 2

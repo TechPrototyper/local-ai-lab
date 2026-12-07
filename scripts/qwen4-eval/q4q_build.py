@@ -1,26 +1,76 @@
 """Qwen4-35B-A3B -> RTX build: routed experts NVFP4 W4A16 (MSE FP8-scale sweep, from BF16),
 everything else BF16 byte-identical, PLE/Engram table FP8 byte-identical from the official FP8 release.
 
-Streams the BF16 shards one by one (download -> quantize -> write -> delete) because the Spark
-disk cannot hold the full BF16 checkpoint. Output layout follows the official FP8 checkpoint
-(per-expert tensor names) with a ModelOpt W4A16_NVFP4 quantization_config for vLLM.
+Streams the BF16 shards one by one (download -> quantize -> write -> delete), so the build
+machine never has to hold the full BF16 checkpoint (114 GB). Output layout follows the official
+FP8 checkpoint (per-expert tensor names) with a ModelOpt W4A16_NVFP4 quantization_config for vLLM.
+
+Both upstream repositories are pinned to full commit hashes. Upstream `main` moved on 2026-12-07
+("Update MTP weights": README and shards 31-33 changed in both repositories); a build from `main`
+is a different checkpoint.
+
+    python q4q_build.py --work-dir /data/q4q-work [--fp8-dir /models/Qwen4-35B-A3B-FP8]
+
+Without --fp8-dir the FP8 release is downloaded at its pinned revision into the work directory
+(60 GB). A Hugging Face mirror is used if HF_ENDPOINT points to one. Needs a CUDA GPU, PyTorch,
+nvidia-modelopt, safetensors, huggingface_hub. Every option can also be set through the
+environment variable named in --help.
+
+This parameterized version differs from the script that produced the build of 2026-12-05 only in
+how paths and revisions are passed in and in the two files written at the end (build-info.json,
+SHA256SUMS.json). The quantization functions are unchanged.
 """
-import gc, json, os, shutil, sys, time
+import argparse, gc, hashlib, json, os, shutil, sys, time
 from pathlib import Path
 import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 from modelopt.torch.quantization.qtensor.nvfp4_tensor import NVFP4QTensor
 
-REPO, REV = "Qwen/Qwen4-35B-A3B", "849378c8db0d4537b7c6731738147378729d8920"
-FP8 = Path(os.environ["FP8_DIR"])  # local copy of Qwen/Qwen4-35B-A3B-FP8 (source of the PLE table)
-WORK = Path(os.environ.get("WORK_DIR", "./q4q-work")); TMP = WORK / "bf16"; OUT = WORK / "Qwen4-35B-A3B-NVFP4-W4A16-rtx"
-CHUNK = int(os.environ.get("CHUNK", "32"))
+# Pinned upstream state of the 2026-12-05 build. Change only on purpose.
+PIN_REPO, PIN_REV = "Qwen/Qwen4-35B-A3B", "849378c8db0d4537b7c6731738147378729d8920"
+PIN_FP8_REPO, PIN_FP8_REV = "Qwen/Qwen4-35B-A3B-FP8", "4d35041fcd017a5608bd83bb65388757919d029c"
+
+
+def parse_args():
+    env = os.environ.get
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+                                 formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    ap.add_argument("--repo", default=env("Q4Q_REPO", PIN_REPO), help="BF16 source repository [Q4Q_REPO]")
+    ap.add_argument("--revision", default=env("Q4Q_REVISION", PIN_REV),
+                    help="full commit hash of the BF16 source [Q4Q_REVISION]")
+    ap.add_argument("--fp8-repo", default=env("Q4Q_FP8_REPO", PIN_FP8_REPO),
+                    help="official FP8 release, source of the PLE table and the non-weight files [Q4Q_FP8_REPO]")
+    ap.add_argument("--fp8-revision", default=env("Q4Q_FP8_REVISION", PIN_FP8_REV),
+                    help="full commit hash of the FP8 release [Q4Q_FP8_REVISION]")
+    ap.add_argument("--fp8-dir", default=env("FP8_DIR"),
+                    help="existing local copy of the FP8 release AT THE PINNED REVISION; "
+                         "downloaded into <work-dir>/fp8 if not given [FP8_DIR]")
+    ap.add_argument("--work-dir", default=env("WORK_DIR", "./q4q-work"), help="scratch and output root [WORK_DIR]")
+    ap.add_argument("--out-name", default=env("Q4Q_OUT_NAME", "Qwen4-35B-A3B-NVFP4-W4A16-rtx"),
+                    help="output directory name below the work directory [Q4Q_OUT_NAME]")
+    ap.add_argument("--chunk", type=int, default=int(env("CHUNK", "32")),
+                    help="experts quantized per GPU batch (memory only, no effect on the result) [CHUNK]")
+    ap.add_argument("--device", default=env("Q4Q_DEVICE", "cuda"), help="torch device [Q4Q_DEVICE]")
+    a = ap.parse_args()
+    for name in ("revision", "fp8_revision"):
+        v = getattr(a, name)
+        if len(v) != 40 or any(c not in "0123456789abcdef" for c in v):
+            ap.error(f"--{name.replace('_', '-')} must be a full 40-character commit hash, not a branch or tag: {v!r}")
+    return a
+
+
+ARGS = parse_args()
+REPO, REV = ARGS.repo, ARGS.revision
+FP8_REPO, FP8_REV = ARGS.fp8_repo, ARGS.fp8_revision
+WORK = Path(ARGS.work_dir); TMP = WORK / "bf16"; OUT = WORK / ARGS.out_name
+FP8 = Path(ARGS.fp8_dir) if ARGS.fp8_dir else WORK / "fp8"
+CHUNK = ARGS.chunk
 CANDS = torch.linspace(0.70, 1.10, 17)
 E2M1 = torch.tensor([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0])
 BOUNDS = torch.tensor([0.25, 0.75, 1.25, 1.75, 2.5, 3.5, 5.0])
-DEV = "cuda"
+DEV = ARGS.device
 STATS = []
 
 
@@ -124,8 +174,20 @@ def check_order():
     assert res["gate_proj"][0] > 0.99 and res["up_proj"][1] > 0.99, res
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def main():
     TMP.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+    if not ARGS.fp8_dir:
+        log(f"fetching {FP8_REPO}@{FP8_REV} -> {FP8}")
+        snapshot_download(FP8_REPO, revision=FP8_REV, local_dir=FP8)
+    log(f"source {REPO}@{REV}; FP8 release {FP8_REPO}@{FP8_REV} in {FP8}")
     idx_bf16 = json.load(open(hf_hub_download(REPO, "model.safetensors.index.json", revision=REV,
                                               local_dir=TMP)))["weight_map"]
     files = sorted(set(idx_bf16.values()))
@@ -206,7 +268,7 @@ def main():
                    "*mtp.layers.*.mlp.gate*", "*mtp.layers.*.mlp.shared_expert*",
                    "*mtp.hyper_connection*", "*mtp.layers.*hyper_connection*"],
         "producer": {"name": "q4q_build.py (MSE FP8-scale sweep, modelopt NVFP4QTensor packing)",
-                     "source": f"{REPO}@{REV} (BF16) + Qwen/Qwen4-35B-A3B-FP8 PLE table"},
+                     "source": f"{REPO}@{REV} (BF16) + {FP8_REPO}@{FP8_REV} PLE table"},
     }
     json.dump(cfg, open(OUT / "config.json", "w"), indent=4)
     for f in FP8.iterdir():
@@ -216,7 +278,18 @@ def main():
     if STATS:
         log(f"expert rel. RMS error: MSE {((tot_err/tot_sig)**.5):.5f}  vs amax-RTN {((tot_base/tot_sig)**.5):.5f}")
     json.dump([list(s) for s in STATS], open(WORK / "quant-stats.json", "w"))
-    log("done", OUT, f"{total/2**30:.2f} GiB")
+    import modelopt, safetensors, huggingface_hub
+    json.dump({"source": {"repo": REPO, "revision": REV},
+               "fp8_release": {"repo": FP8_REPO, "revision": FP8_REV},
+               "chunk": CHUNK, "device": DEV, "candidates": CANDS.tolist(),
+               "versions": {"python": sys.version.split()[0], "torch": torch.__version__,
+                            "modelopt": modelopt.__version__, "safetensors": safetensors.__version__,
+                            "huggingface_hub": huggingface_hub.__version__},
+               "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+              open(WORK / "build-info.json", "w"), indent=1)
+    sums = {p.name: [p.stat().st_size, sha256_file(p)] for p in sorted(OUT.iterdir()) if p.is_file()}
+    json.dump(sums, open(WORK / "SHA256SUMS.json", "w"), indent=1)
+    log("done", OUT, f"{total/2**30:.2f} GiB; build-info.json, quant-stats.json and SHA256SUMS.json in", WORK)
 
 
 if __name__ == "__main__":
