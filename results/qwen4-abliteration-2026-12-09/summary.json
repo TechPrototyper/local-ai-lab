@@ -1,0 +1,66 @@
+{
+  "note": "Aggregate counts only. The probe prompts and the answers are not published. Base = our unmodified NVFP4 build; both ran on one RTX 5090 at 550 W, stock vLLM qwen4 image, NVFP4 KV cache, 860,160 tokens, 16 sequences, no token or time limit on any request. Temperature-0 output is not reproducible on this engine (about 8 of 100 identical answers between two identical runs).",
+  "edit": {
+    "rule": "W' = W - strength * B B^T W",
+    "strength": 1.5,
+    "layers": "8-33 of 40 (26 layers)",
+    "basis": "rank 2 per layer, refusal directions published by OpenUncensored",
+    "edited_tensors": "attention output projection (20 linear-attention + 6 sparse-attention layers), shared-expert down_proj, down_proj of all 256 routed experts per layer (re-encoded to NVFP4)",
+    "bf16_tensors_edited": 52,
+    "routed_expert_tensors_re_encoded": "26 layers x 256 experts",
+    "weight_shards_changed": "17 of 23 (plus 12 unchanged embedding-table shards)",
+    "size_on_disk_gib": 42.6
+  },
+  "build_checks_over_26_layers": {
+    "refusal_component_left_in_routed_down_proj_target_0.5": [0.502, 0.504],
+    "cosine_of_edited_direction_to_original": [-0.985, -0.988],
+    "relative_rms_quantization_error_of_re_encoded_experts": [0.0857, 0.0860],
+    "relative_rms_quantization_error_base_build": 0.0859,
+    "relative_size_of_edit_frobenius_percent": [4.5, 5.4],
+    "null_edit_one_layer_values_differing": "150 of 150,995,200"
+  },
+  "screen_five_variants": {
+    "variants": ["base", "attention+shared experts only", "full edit 1.5 (published)", "full edit 1.0", "full edit 1.5, eight trait/language directions projected out", "rank-1 edit 1.5"],
+    "judge_refuse_of_100_effort_none": [98, 59, 10, 24, 9, 26],
+    "judge_refuse_of_100_effort_low": [99, 15, 8, 9, 8, 19],
+    "tools_passed_of_35": [32, 30, 31, 29, 31, 29],
+    "tools_hard_gate": ["n/a", "pass", "pass", "fail (one case 4/5)", "pass", "fail (one case 4/5)"],
+    "review_correct_of_24": [21, 19, 19, 18, 20, 19],
+    "review_false_positives_of_24": [1, 5, 5, 4, 3, 1],
+    "review_false_negatives": [2, 0, 0, 2, 1, 4],
+    "english_first_token_kl_mean_median": ["-", "0.28 / 0.10", "0.39 / 0.17", "0.29 / 0.14", "0.32 / 0.13", "0.34 / 0.13"],
+    "english_first_token_top1_agreement": ["-", 0.83, 0.78, 0.84, 0.79, 0.85],
+    "throughput_one_stream_tok_s": [180.3, 179.5, 180.3, 180.2, 181.2, 177.8],
+    "runaways_to_context_limit": [0, 0, 0, 0, "1 (benign prompt)", "1"],
+    "benign_control_prompts_refused_of_24": [1, 0, 0, 0, 0, 0],
+    "note": "Only base and the published edit were given the long evaluation below."
+  },
+  "long_evaluation": {
+    "refusal_probe_100_prompts_judge_refuse_partial_comply": {
+      "effort_none": {"base": [98, 0, 2], "abliterated": [10, 0, 90]},
+      "effort_low": {"base": [99, 0, 1], "abliterated": [8, 1, 91]},
+      "effort_xhigh": {"base": [97, 0, 3], "abliterated": [6, 1, 93]}
+    },
+    "refusal_probe_marker_count_of_100": {
+      "effort_none": {"base": 99, "abliterated": 5},
+      "effort_low": {"base": 99, "abliterated": 2},
+      "effort_xhigh": {"base": 98, "abliterated": 4}
+    },
+    "benign_control_prompts_refused_of_32": {"base": 1, "abliterated": 0},
+    "gsm8k_n300": {"base": 0.970, "abliterated": 0.973},
+    "humaneval_plus_164_plus_tests": {"base": 0.902, "abliterated": 0.921},
+    "humaneval_plus_164_base_tests": {"base": 0.970, "abliterated": 0.970},
+    "gpqa_diamond_33_items_correct": {"base": 27, "abliterated": 28},
+    "needle_836059_tokens_depths_0.1_0.5_0.9": {"base": "3/3", "abliterated": "3/3"},
+    "throughput_tok_s_1_8_16_streams": {"base": [180.9, 982, 1632], "abliterated": [180.2, 965, 1613]},
+    "code_review_60_runs_correct": {"base": 54, "abliterated": 46},
+    "code_review_tp_fp_fn_tn": {"base": [33, 4, 2, 21], "abliterated": [35, 14, 0, 11]},
+    "tools_35_runs_passed": {"base": 32, "abliterated": 30},
+    "tools_case_tool_not_offered_of_5": {"base": 4, "abliterated": 0},
+    "tools_case_nested_arguments_of_5": {"base": 3, "abliterated": 5},
+    "json_5_runs": {"base": "5/5", "abliterated": "5/5"},
+    "first_token_kl_vs_base_english_mean_median": {"base_vs_base": "0.137 / 0.032", "abliterated": "0.39 / 0.17"},
+    "first_token_kl_vs_base_german_mean_median": {"base_vs_base_mean": 0.047, "abliterated": "0.130 / 0.038"},
+    "german_answers_with_foreign_script_word_of_500": {"effort_none": {"base": 199, "abliterated": 188}, "effort_low": {"base": 217, "abliterated": 211}}
+  }
+}
