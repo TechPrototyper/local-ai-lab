@@ -1,0 +1,29 @@
+Memory picture of the GB10 with Inkling 2 Mini (SGLang, overlays, DFlash2 drafter), measured 2026-12-11 22:07-22:14 CET
+after a restart with the image-loader patch. All values from the box's own counters; GiB = 2^30 bytes.
+
+Without Inkling (6 s after the container stopped, no model server running)
+  MemTotal 127,535,336 kB (121.63 GiB)  MemAvailable 120,400,732 kB (114.82 GiB)
+  swap 16 GiB, 6.5 GiB used (swappiness 10)   sum of process RSS 1.1 GiB   no GPU processes
+
+Start, as the server reports it (GiB)
+  available before the weights ........................ 110.68
+  target model 22.77 + drafter 2.75 ................... available after: 84.76
+  KV: 1,882,496 tokens global, packed (24,864 B/token)  43.59
+      + sliding-window pool 69,632 tokens (BF16) ...... 10.64    = 54.24
+      fixed share of the sizing 5.67 (drafter ring 2.16, recurrent-state cache 2.12, prompt copy 0.20,
+      draft tail 0.33, multimodal reserve 0.10) is charged to the same budget
+  available after the pools ........................... 20.5 - 21.3
+  CUDA graphs: prefill 5.82, verify 1.45, draft 0.03 .. available when ready 11.8 - 12.0
+
+Ready (22:10 CET)
+  MemAvailable 11.47 GiB     GPU memory reported by the driver 96,193 MiB (+170 MiB second process)
+  footprint of the model server = 114.82 - 11.47 = 103.4 GiB
+  --mem-fraction-static 0.82: reserve = 0.18 x 110.68 = 19.9 GiB before the CUDA graphs
+  each 0.01 of that fraction = 1.107 GiB = 38,430 pool tokens
+
+Load probe 21:47-21:56 CET (8 x 36k and 8 x 145k tokens in parallel, each cold and warm, sampled every 5 s)
+  lowest MemAvailable 11,059 MiB (10.8 GiB)
+Idle 22:02 CET
+  briefly 9,587 MiB (40 s, while management commands ran on the host), then back to 11.4 GiB
+
+Guard rule in force: warning below 8 GiB, container stop below 3.5 GiB (two samples 2 s apart).
