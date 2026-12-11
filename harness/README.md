@@ -120,3 +120,16 @@ by patch-id and by content, Graph email live.
 | 1 | Carry patches (code) | commits on `consolidation`, public fork |
 | 2 | Own / edited skills | reconciled in place (CP-5), never overwritten |
 | 3 | Profiles: config, persona, escalation ladder | profile provisioning ([platform](../platform/README.md)) |
+
+## A gateway in front of the proxy (December 2026)
+
+Some of what the harness needs does not belong in the harness: a loop that ends by rule instead of by
+token count, tool calls and JSON that are checked and repaired before the agent sees them, local
+knowledge that is added only when a conversation brings a new concept, personal data that is
+pseudonymized before anything leaves the house. They apply to every client, so they live in a small
+gateway of their own in front of the LiteLLM proxy:
+[**TechPrototyper/harness-gateway**](https://github.com/TechPrototyper/harness-gateway) (Apache-2.0).
+It builds on work we credit first (vLLM Semantic Router, Arch-Router, LiteLLM with Presidio, and seven
+papers and guides on loop detection). Its first measurement against a real model is an honest null
+result: no harm, no measurable gain, no guard intervention in about 75 runs.
+Report: [`gateway.md`](gateway.md).

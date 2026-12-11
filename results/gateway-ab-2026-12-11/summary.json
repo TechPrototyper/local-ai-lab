@@ -1,0 +1,29 @@
+{
+  "note": "Same weights (our abliterated Qwen4 NVFP4 build on the RTX 5090), same suites, no token or time limit. Direct = straight to the model route; gateway = through the gateway with route pinned, knowledge injection off, tool guard and JSON guard armed, loop guard enforcing.",
+  "suite_tools_and_json_effort_xhigh": {
+    "tools_7_cases_x_5": {"direct": "30/35", "gateway": "29/35"},
+    "json_5": {"direct": "5/5", "gateway": "5/5"},
+    "per_case_tools": {
+      "weather": ["5/5", "5/5"], "pick_tests": ["5/5", "5/5"], "pick_search": ["5/5", "5/5"],
+      "no_tool_needed": ["5/5", "5/5"], "tool_not_offered": ["0/5", "0/5"], "nested_args": ["5/5", "5/5"],
+      "round_trip": ["5/5", "4/5"]
+    },
+    "median_latency_s": {"direct": 0.87, "gateway": 1.25, "requests_each": 40},
+    "median_completion_tokens": {"direct": 83.0, "gateway": 77.5},
+    "finish_length": {"direct": 0, "gateway": 0},
+    "mcnemar_paired": "direct-only 1, gateway-only 0, p=1.0",
+    "gateway_interventions": {"tool_guard_repairs": 0, "tool_guard_retries": 0, "json_guard_repairs": 0, "json_guard_retries": 0, "escalations": 0}
+  },
+  "multi_turn_tool_loop_effort_low": {
+    "passed_7_cases_x_5": {"direct": "31/35 (one run ended in an HTTP 502 from the proxy chain)", "gateway": "34/35"},
+    "per_case": {
+      "tool_not_offered": ["4/5", "5/5"], "tool_not_offered_german": ["4/5", "5/5"], "weather": ["5/5", "5/5"],
+      "pick_tests": ["5/5", "5/5"], "pick_search": ["4/5", "4/5"], "no_tool_needed": ["4/5", "5/5"], "nested_args": ["5/5", "5/5"]
+    },
+    "median_wall_s_per_run": {"direct": 1.17, "gateway": 1.41},
+    "mcnemar_paired": "direct-only 1, gateway-only 4, p=0.375",
+    "gateway_interventions": {"repairs": 0, "retries": 0, "loop_breaks": 0, "http_422": 0},
+    "finish_length": {"direct": 0, "gateway": 0}
+  },
+  "earlier_prototype_not_through_this_gateway": "Knowledge injection prototype on stock Qwen4, SimpleQA n=492: 10.0 % closed book, 22.8 % with injection (see notes/knowledge-injection-2026-12.md)."
+}
