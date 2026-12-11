@@ -1,0 +1,38 @@
+{
+  "note": "Paired evaluation, effort xhigh, temperature 0, two parallel requests, same prompts and data for all arms. Scored offline. Injection arms use a universal local knowledge injection in front of the model.",
+  "arms": {
+    "A": "Qwen3.8-Flash-Next on the GB10 (abliterated FP4 mixed, MTP 4, FP8 KV, 262,144 tokens), no injection",
+    "B": "as A, with injection",
+    "C": "Qwen4-35B-A3B, our NVFP4 build on the RTX 5090 (860k tokens), no injection",
+    "D": "as C, with injection"
+  },
+  "ifeval_strict_n541_percent": {"A": 89.6, "B": 89.1, "C": 81.3, "D": 86.9},
+  "ifeval_loose_n541_percent": {"A": 92.1, "B": 91.5, "C": 85.2, "D": 89.7},
+  "ifeval_mcnemar_strict": {"A_vs_C": "80 vs 38, p=0.00014", "A_vs_D": "53 vs 41, p=0.26", "A_vs_B": "54 vs 51, p=0.85"},
+  "ifeval_unpaired_fisher_strict": {"A_vs_C": "p=0.00013", "A_vs_D": "p=0.19", "B_vs_C": "p=0.0004", "B_vs_D": "p=0.30"},
+  "gpqa_diamond_n198_correct": {"A": 175, "B": 177, "C": 166, "D": 167},
+  "gpqa_mcnemar": {"A_vs_C": "16 vs 7, p=0.093", "A_vs_D": "18 vs 10, p=0.18", "B_vs_C": "17 vs 6, p=0.035", "B_vs_D": "18 vs 8, p=0.076", "A_vs_B": "7 vs 9, p=0.80", "C_vs_D": "7 vs 8, p=1.0"},
+  "gpqa_runaways": {"A": 0, "B": 2, "C": 6, "D": 4},
+  "humaneval_plus_n164_percent_plus_tests": {"A": 93.9, "B": 93.3, "C": 92.1, "D": 91.5},
+  "humaneval_plus_n164_percent_base_tests": {"A": 96.3, "B": 95.7, "C": 97.6, "D": 96.3},
+  "humaneval_plus_mcnemar_plus": {"A_vs_C": "5 vs 2, p=0.45", "B_vs_D": "6 vs 3, p=0.51"},
+  "coder_ten_private_tasks_two_runs_588_hidden_cases": {
+    "Flash-Next": {"cases_passed": 523, "runs_fully_solved": "17/20", "total_failures": 2, "mean_time_per_run_s": 7908},
+    "Qwen4": {"cases_passed": 572, "runs_fully_solved": "18/20", "total_failures": 0, "mean_time_per_run_s": 741},
+    "on_the_18_runs_without_a_flash_next_failure": {"Flash-Next": "523/526", "Qwen4": "510/526"},
+    "fully_solved_mcnemar": "2 vs 3, p=1.0",
+    "total_failures": ["empty answer after 84k reasoning tokens", "repetition loop to the output limit; a repeat without any token cap ended again at 260,825 tokens after 8,363 s"]
+  },
+  "mean_seconds_per_task": {
+    "humaneval_plus": {"A": 411, "B": 356, "C": 3.6, "D": 3.5},
+    "gpqa": {"A": 882, "B": 620, "C": 139, "D": 164},
+    "ifeval": {"A": 307, "B": 235, "C": 33, "D": 28}
+  },
+  "injection_calls_with_errors": {"B": "52 of 1,198", "D": "234 of 922 (mostly rate limits of the live encyclopedia fetch)"},
+  "limits": [
+    "IFEval scorer upstream is not deterministic (unseeded language detection, random defaults): three runs on identical data gave 89.65, 89.28, 89.65 % strict, the original run 89.09 %; about +-3 items. The scorer was rebuilt with fixed seeds; arms C and D were scored with the old one.",
+    "Per-item IFEval results of arms C and D and the per-case failure lists of the Flash-Next coder runs were lost; the paired tests that need them were replaced by unpaired tests or by totals.",
+    "Qwen4 arms C and D ran concurrently on one card; timings are indicative.",
+    "Not measured: agentic multi-step work with real tool chains, long context, German quality."
+  ]
+}
