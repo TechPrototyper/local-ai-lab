@@ -120,7 +120,8 @@ We stopped comparing and set the line-up, without further test rounds:
    in a category, the gateway's router learns category → model. All models get the full gateway,
    injection included.
 
-The gateway first, then this scenario. Step 2 happened the same evening; the gateway is the other
-piece of work of that day.
+The gateway first, then this scenario. Step 2 happened the same evening
+([Inkling on the Spark](inkling-on-the-spark-2026-12-11.md)); the gateway is the other piece of work of
+that day ([page](../harness/gateway.md)).
 
 Aggregates: [`results/flash-next-vs-qwen4-2026-12-11/summary.json`](../results/flash-next-vs-qwen4-2026-12-11/summary.json).

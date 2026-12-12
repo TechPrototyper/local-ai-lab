@@ -26,7 +26,21 @@ learned cheaply where others learned it expensively: **on this device,
 stay on the OTA path.** The 595 features will arrive when DGX OS ships
 them.
 
-## Serving stack (since 2026-11-02)
+## Serving stack (since 2026-12-11)
+
+**One model, and nothing else on the box: Inkling 2 Mini.**
+
+| Service | Model | Precision | Why this one |
+|---|---|---|---|
+| Reviewer and judge | **Inkling 2 Mini** (half-dose abliterated), SGLang with [knapcio's overlays](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark) and [incoai's DFlash2 drafter](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) | vendor mix (NVFP4 experts, MXFP8, BF16), KV packed at 12 bits | The second model, from another family than the base model on the RTX. 1,048,576 tokens per request from a pool of 1,882,496 tokens plus a 69,632-token window pool; up to 48 running requests. 87 / 136 / 199 tok/s on code at one, four and eight streams (37 / 83 / 120 without the drafter), quality unchanged on our suites. |
+
+It uses **103.4 GiB of the 121.6 GiB Linux sees** and leaves 11.5; a user-level guard warns below 8 GiB
+available and stops only this container below 3.5 GiB. FP8 KV does not run under SGLang on this chip.
+The server needs an API key, and its image input is restricted to inline data. The whole story, with the
+numbers: [Inkling on the Spark](../notes/inkling-on-the-spark-2026-12-11.md). The previous main model's
+container is stopped, not removed, for a rollback.
+
+## Serving stack until 2026-12-11 (Flash-Next, since 2026-11-02)
 
 **One model, and nothing else on the box.**
 
@@ -76,6 +90,8 @@ The details are in the [September](../notes/making-it-boring-sep-2026.md) and
   agents each "just quickly" using the box, is how it wedged.
 
 ## What it actually does (production use)
+
+*Since 2026-12-11 the box is the reviewer and judge; the paragraphs below describe its time as the main model.*
 
 - **The main model for agents and code.** Interactive agent sessions, coding
   harnesses and tool use arrive through the gateway's `local-main` and

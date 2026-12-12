@@ -22,7 +22,7 @@ runs on it — harness, cells, identity ([`harness/`](harness/README.md),
 | Track | What it covers | Where |
 |---|---|---|
 | **Inference** | Everything that makes local inference better: quantization, KV cache, speculation, serving configs. The bulk of this notebook — the framing, findings, and probes below. | this page |
-| **Harness engineering** | Making the agent harness work well: upstream contributions (an Azure Foundry provider, landed), a maintained carry-patch line (model routing, tool-call brake), and the bundled-skills update problem. | [`harness/`](harness/README.md) |
+| **Harness engineering** | Making the agent harness work well: upstream contributions (an Azure Foundry provider, landed), a maintained carry-patch line (model routing, tool-call brake), the bundled-skills update problem, and [a gateway of our own](harness/gateway.md) in front of the proxy (guards, loop detection by rule, injection for new concepts only). | [`harness/`](harness/README.md) |
 | **Agent platform** | Serving many agents for many users: (specialist × user) cells as profiles, one multiplex gateway, Keycloak identity — plus cloud escalation behind a pseudonymization boundary. Includes the [MCP gateway evaluation](platform/mcp-gateway.md) and the upstream keep-alive fix it produced ([agentgateway#3393](https://github.com/agentgateway/agentgateway/pull/3393)). | [`platform/`](platform/README.md) |
 
 ## The framing
@@ -32,21 +32,23 @@ optimize *that* — not the technology you happen to like:
 
 | Box | Bottleneck order | Consequence |
 |---|---|---|
-| [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model. The current model, Inkling 2 Mini, serves 262k per request from a 308k pool on FP8 KV: fast, and one full context short of what we want. |
-| [**DGX Spark / GB10**](nodes/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`. Speed comes from MTP (the model's own drafter, n=4). |
+| [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model; with our own 4-bit build of Qwen4-35B-A3B it carries **860k tokens per request, vision included**. |
+| [**DGX Spark / GB10**](nodes/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`: Inkling 2 Mini's 1M-token serve takes 103 of the 121.6 GiB Linux sees and leaves 11.5. Speed comes from speculation: the model's own MTP head (n=4) for Flash-Next, a small separate drafter for Inkling. |
 
-## What runs now (2026-12-06)
+## What runs now (2026-12-11)
 
 | Box | Model | Role | Serving stack | KV pool |
 |---|---|---|---|---|
-| RTX 5090 | **Qwen4-35B-A3B**, our own NVFP4-W4A16 build ([HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm)): experts 4-bit, everything else as shipped | the fast second opinion: review, judge, summaries, vision and video; self-audit of code | **stock** vLLM `qwen4` image, NVFP4 KV, no spec | 860,160 tokens per request · images ≤ 4.2 MP + video · 16 seqs |
-| GB10 | **Qwen3.8-Flash-Next**, abliterated derivative of [FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) | the main model: agents, code, tools | community Spark container, FP8 KV, MTP n=4, SSD prefix cache | 16 GiB = 1,011,569 slots · 262,144 per request · 8 seqs |
+| RTX 5090 | **Qwen4-35B-A3B**, our own NVFP4-W4A16 build with OpenUncensored's refusal edit written into it ([HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm); the [unedited build](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm) is its base): experts 4-bit, everything else as shipped | the base model: agents, code, tools, vision and video; self-audit of code | **stock** vLLM `qwen4` image, NVFP4 KV, no spec | 860,160 tokens per request · images ≤ 4.2 MP + video · 16 seqs |
+| GB10 | **Inkling 2 Mini** (half-dose abliterated), with [knapcio's SGLang overlays](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark) and [incoai's DFlash2 drafter](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) | the second opinion from another family: code review and judge | SGLang (pinned image), KV packed at 12 bits, drafter, image loader restricted | 1,882,496 tokens + a 69,632-token window pool · 1,048,576 per request · up to 48 running |
+| GB10, parked | Qwen3.8-Flash-Next | was the main model until 2026-12-11 | community Spark container, FP8 KV, MTP n=4 | container stopped, kept for rollback |
 | Mac (M4 Max) | four embedders, two rerankers, two Whisper models | retrieval and audio | MLX and llama.cpp, unload when idle | — |
 
 Clients call a function (`local-main`, `local-review`, `local-judge`, …), not
-a model; the gateway maps functions to boxes.
+a model; the gateway maps functions to boxes. In front of that proxy sits
+[our own gateway](harness/gateway.md).
 
-How we got here, in eight chapters:
+How we got here, in twelve chapters and pages:
 
 1. **[Making it boring](notes/making-it-boring-sep-2026.md)** (September):
    the August measurements turned into two serves that stay up. Vision tower
@@ -89,6 +91,21 @@ How we got here, in eight chapters:
    a local library from two encyclopedias, given to the 3B-active model as a
    search tool, takes it from 10 % to 58 % correct on SimpleQA and from 49 % to
    4 % hallucinated answers.
+9. **[Qwen4, abliterated inside its 4-bit build](notes/qwen4-abliterated-2026-12.md)**
+   (2026-12-09): OpenUncensored's refusal directions, written into our NVFP4
+   weights; five variants screened. Refusals 97–99 → 6–10 of 100, capability
+   benchmarks unchanged, code review and tool abstention worse.
+10. **[Flash-Next against Qwen4, and who runs where](notes/flash-next-vs-qwen4-and-the-lineup-2026-12-11.md)**
+    (2026-12-11): the paired evidence, no clean winner (IFEval for Flash-Next,
+    the coder run for Qwen4), and the line-up decided on it.
+11. **[Inkling 2 Mini on the DGX Spark](notes/inkling-on-the-spark-2026-12-11.md)**
+    (2026-12-11): community overlays and a small drafter give a 1M-token
+    context at 87 / 136 / 199 tok/s on code, with unchanged quality. The memory
+    budget is the other half of the story.
+12. **[A gateway in front of the proxy](harness/gateway.md)** (2026-12-11):
+    guards, loop detection by rule, injection for new concepts only, with
+    related work credited first. The first measurement against a real model is
+    a null result.
 
 Two short reads go with them: [one card, 860,000 tokens](articles/qwen4-one-card-860k.md)
 and [a small model with a big library](articles/small-model-big-library.md).
@@ -118,15 +135,27 @@ but still reproducible.
 ## Next up
 
 The working set — what this lab is measuring next. Updated whenever work
-moves (last: **2026-12-06**); items graduate into Findings when the numbers
+moves (last: **2026-12-11**); items graduate into Findings when the numbers
 are in.
 
-- **What the GB10 runs next is open.** Qwen3.8-Flash-Next's coder run is
-  still going (interim: 84 % of hidden tests, two total failures in 14 runs,
-  2.2 hours per task). The working plan is Inkling 2 Mini on the GB10 as the
-  second-round auditor and judge — another model family than the coder. A
-  dense model (Qwen3.8-27B AQUA) gets measured in the same suites first; if it
-  earns a place, the GB10 serves two models.
+- **A second model next to Inkling on the GB10?** Qwen3.8-27B (AQUA) gets one
+  more trial on the Spark as an alternative reviewer; if it shows no advantage
+  over Inkling anywhere, it is removed. With 11.5 GiB free after Inkling, a
+  second large resident leaves little room. The decision to move embedders
+  and rerankers from the Mac to the Spark is taken; how much of the battery
+  fits is open.
+- **Task nights, then the router.** A few nights of mixed task queries against
+  all models. Where one is better in a category, the gateway's router (shadow
+  mode today) learns category → model.
+- **The gateway on real data.** Injection through the gateway with the
+  abliterated checkpoint, calibration of the redundancy and loop thresholds,
+  PII recall on real text. So far only the guards were measured, and they did
+  nothing.
+- **A drafter for German prose.** Inkling's drafter manages 2.1 tokens per step
+  on German prose against 3.5 on code. A distillation is planned, not started.
+- **What the abliterated Qwen4 checkpoint has not been measured on:** IFEval,
+  agentic multi-step work, MTP on the edited weights; and a system prompt for
+  tool abstention.
 - **Dense closed book vs sparse with a library.** The same SimpleQA questions
   for a dense 27B model without retrieval. *Goal: does Qwen4 + library beat a
   model that knows more by heart?*
@@ -143,8 +172,10 @@ are in.
 
 Closed since 2026-11-22: a 4-bit KV cache on the 5090 (NVFP4 KV, 860k with
 vision, 992k text only); public benchmarks at pinned reasoning levels (GPQA
-Diamond, IFEval, HumanEval+ ran for Qwen4). Superseded: the Inkling KV goal
-on the 5090 — Qwen4 took the card.
+Diamond, IFEval, HumanEval+ ran for Qwen4); Flash-Next's coder run (88.9 % of
+hidden cases, two total failures in 20); Inkling on the GB10 as the reviewer,
+with a 1M-token context; a first run of the gateway against a real model.
+Superseded: the Inkling KV goal on the 5090 — Qwen4 took the card.
 
 ## Findings so far
 
@@ -152,6 +183,10 @@ Newest first.
 
 | Date | Finding | Evidence |
 |---|---|---|
+| 2026-12-11 | **A gateway in front of the proxy does no harm and, on our suites, changes nothing we can measure.** Same weights, direct against through the gateway (route pinned, injection off, guards armed): tools 30/35 vs 29/35, JSON 5/5 vs 5/5, multi-turn tool loop 31/35 vs 34/35. Paired McNemar p = 1.0 and 0.375. Zero repairs, retries, loop breaks and escalations in about 75 runs; +0.25 to 0.4 s median latency. "Tool not offered" stays at 0/5: a schema check cannot see a valid call for the wrong task. | [`harness/gateway.md`](harness/gateway.md) · [`results/gateway-ab-2026-12-11/`](results/gateway-ab-2026-12-11/) · [code](https://github.com/TechPrototyper/harness-gateway) |
+| 2026-12-11 | **Inkling 2 Mini runs on the GB10 with a 1M-token context at 87 / 136 / 199 tok/s on code, and the quality gates did not move.** SGLang with knapcio's overlays and incoai's DFlash2 drafter; without the drafter 37 / 83 / 120. GSM8K 0.977 with and without, needle found to 990k tokens. KV packed at 12 bits: 1,882,496 tokens. FP8 KV does not run under SGLang on sm_121. The model server's footprint is 103.4 of the 121.6 GiB Linux sees; lowest available memory under eight parallel long contexts 10.8 GiB. The drafter manages 2.1 tokens per step on German prose against 3.5 on code. | [`notes/inkling-on-the-spark-2026-12-11.md`](notes/inkling-on-the-spark-2026-12-11.md) · [`results/inkling-spark-2026-12-11/`](results/inkling-spark-2026-12-11/) |
+| 2026-12-11 | **Flash-Next against Qwen4, paired: IFEval for Flash-Next, the coder run for Qwen4, no clean winner.** IFEval strict 89.6 vs 81.3 % (80 vs 38 items, p = 0.00014; with injection the gap is 2.8 pp, p = 0.26), GPQA Diamond 88.4 vs 83.8 % (p = 0.093), HumanEval+ 93.9 vs 92.1 % (p = 0.45). Coder: 523 vs 572 of 588 hidden cases; Flash-Next has two total failures in 20 runs, takes 2.2 h per run against 12 min. Injection lifts Qwen4's IFEval, not Flash-Next's. The line-up was decided on this. | [`notes/flash-next-vs-qwen4-and-the-lineup-2026-12-11.md`](notes/flash-next-vs-qwen4-and-the-lineup-2026-12-11.md) · [`results/flash-next-vs-qwen4-2026-12-11/`](results/flash-next-vs-qwen4-2026-12-11/) |
+| 2026-12-09 | **OpenUncensored's refusal edit, written into our 4-bit Qwen4 build: refusals 97–99 → 6–10 of 100, GSM8K 0.970 → 0.973, HumanEval+ 0.902 → 0.921, needle at 836k 3/3.** The edit rewrites 52 BF16 tensors and re-encodes the `down_proj` of 26 × 256 experts to NVFP4 with the base build's encoder; 17 of 23 weight shards differ. The cost: code review false alarms 14 instead of 4 in 60 runs (all on correct code), tools 30 instead of 32 of 35, and the case "tool not offered" 0/5 instead of 4/5. Attention and shared experts alone leave 59 of 100 refusals (effort `none`). | [`notes/qwen4-abliterated-2026-12.md`](notes/qwen4-abliterated-2026-12.md) · [`results/qwen4-abliteration-2026-12-09/`](results/qwen4-abliteration-2026-12-09/) · [HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm) |
 | 2026-12-07 | **MTP on Qwen4 costs 23–35 % of the context for at most +24–27 % speed — it stays off.** Production profile, only `speculative_config` varied (n = 0…4): the largest context that starts falls 860,160 → 659,456 / 612,352 / 595,968 / 563,200; one stream 182 → 191 / 172 / 231 / 202 tok/s, eight streams 982 → 997 / 1,220 / 1,156 / 1,027; acceptance 0.59 / 0.43 / 0.34 / 0.27. Quality gates unchanged, but at temperature 0 the outputs are not even deterministic without MTP, so equality could not be shown. With MTP off vLLM does not load the head (23.12 vs 23.67 GiB), so the shipped tensors cost nothing; the context goes to the drafter's KV and graph reserve. Side finding: 26–39 of 100 German answers contain CJK characters on the stock model. | [`notes/qwen4-mtp-2026-12-07.md`](notes/qwen4-mtp-2026-12-07.md) |
 | 2026-12-07 | **A file hash is an address: an unrecorded pin can be proven after the fact.** One day after the build, upstream replaced the MTP weights in both Qwen4 repositories. The build script pinned the BF16 revision but not the FP8 release it takes the PLE table from. The hub's tree API lists the SHA-256 of every LFS object per revision: ten PLE shards and the tokenizer model match the FP8 release at `4d35041`, all 36 weight files match the public copy, 52 of 52 files match the manifest from build day. Not shown: that a rebuild is bit-identical — nobody has built it twice. | [`notes/qwen4-build-pinned-2026-12.md`](notes/qwen4-build-pinned-2026-12.md) · [`scripts/qwen4-eval/q4q_build.py`](scripts/qwen4-eval/q4q_build.py) |
 | 2026-12-06 | **A 3B-active model with a local library: 10 % → 58 % correct on SimpleQA, hallucinations 49 % → 4 %.** Grokipedia and gated Wikipedia (de + en, ~46 M passages; BM25 + EmbeddingGemma + reranker), given to Qwen4-35B-A3B as a search tool. Paired: injection vs closed book 81 vs 18 exclusively correct (p < 0.0001), tool vs injection 10 vs 2 (p = 0.039), tool with Wikipedia vs without 30 vs 1 (p = 3·10⁻⁸). The same universal injection lifts IFEval strict 81.3 → 86.9 % (470 vs 440 of 541, p = 0.0012) and is neutral on GPQA and HumanEval+. | [`notes/knowledge-injection-2026-12.md`](notes/knowledge-injection-2026-12.md) · [`results/knowledge-injection-2026-12-06/`](results/knowledge-injection-2026-12-06/) |
@@ -239,6 +274,7 @@ per change to this repo. Newest first.
 
 | Date | Change | Why | Detail |
 |---|---|---|---|
+| 2026-12-12 | **Four chapters and pages: the abliterated Qwen4 build, Flash-Next against Qwen4 and the line-up, Inkling 2 Mini on the Spark, the gateway; aggregate results for each.** Front page, next-up list, findings and both node profiles reflect the state of 2026-12-11. | The 5090 and the GB10 changed models again, and the harness got a gateway of its own. | [`notes/qwen4-abliterated-2026-12.md`](notes/qwen4-abliterated-2026-12.md) · [`notes/flash-next-vs-qwen4-and-the-lineup-2026-12-11.md`](notes/flash-next-vs-qwen4-and-the-lineup-2026-12-11.md) · [`notes/inkling-on-the-spark-2026-12-11.md`](notes/inkling-on-the-spark-2026-12-11.md) · [`harness/gateway.md`](harness/gateway.md) |
 | 2026-12-07 | Note added: MTP measurement on the Qwen4 production profile (n = 0…4) | the open question whether the shipped MTP head pays off | [`notes/qwen4-mtp-2026-12-07.md`](notes/qwen4-mtp-2026-12-07.md) |
 | 2026-12-07 | **Build script takes both upstream pins, paths as arguments; note on pins, proofs and a second copy.** `q4q_build.py` pins the FP8 release as well as the BF16 source, refuses branch names, and writes its revisions, library versions and checksums. | Upstream moved one day after the build; one input was unpinned and the build directory was gone. | [`notes/qwen4-build-pinned-2026-12.md`](notes/qwen4-build-pinned-2026-12.md) |
 | 2026-12-06 | **Two chapters (Qwen4 on the 5090, knowledge injection), two short articles with figures, suite, build script and pairbench harness, raw results.** Front page, next-up list and the RTX node profile reflect the state of 2026-12-06. | The 5090 changed models and the knowledge base got its first numbers. | [`notes/qwen4-on-the-5090-2026-12.md`](notes/qwen4-on-the-5090-2026-12.md) · [`notes/knowledge-injection-2026-12.md`](notes/knowledge-injection-2026-12.md) · [`articles/`](articles/) |

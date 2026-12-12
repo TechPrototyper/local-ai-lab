@@ -7,6 +7,10 @@ directions. Our part was to write the edit into the 4-bit build without breaking
 profile, and to measure what it costs. Refusals fall to 6–10 of 100. Capability benchmarks do not
 move. Code review gets worse, and one tool behaviour gets worse. Both are in the tables below.*
 
+*The model is on Hugging Face:
+[`TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm`](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm)
+(upload of 2026-12-12).*
+
 ## Credits first
 
 - **The edit is not ours.** The per-layer refusal directions and the edit rule come from
@@ -116,7 +120,8 @@ lowers the refusal rate; it does not remove it.
 - **Code review gets worse.** The edited model finds every real defect (0 misses against 2) but also
   reports defects in correct code: 14 false alarms in 60 runs against 4, all 14 on code that was
   correct. As reviewer or judge it adds noise, so that role needs a different model, ideally from
-  another family.
+  another family. That is the role Inkling took on the other box two days later
+  ([note](inkling-on-the-spark-2026-12-11.md)).
 - **Tool abstention gets worse.** In the case "the tool you would need is not offered", the edited
   model passed 0 of 5 against the base's 4 of 5: it calls an offered tool, with valid arguments, for
   the wrong task. The nested-arguments case went the other way (5 of 5 against 3 of 5). A later
