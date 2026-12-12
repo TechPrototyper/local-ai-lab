@@ -141,7 +141,7 @@ checkpoint.
 
 The gateway sits in front of the LiteLLM proxy; clients keep calling functions, not models. Behind
 them are two models: the abliterated Qwen4 on the RTX 5090 as the base model, and Inkling 2 Mini on the
-DGX Spark as reviewer and judge. The version in use is 0.1.2. The router stays in shadow mode, which is
+DGX Spark as reviewer and judge (`local-judge` only there, `local-review` there first with the RTX card as fallback). The version in use is 0.1.2. The router stays in shadow mode, which is
 how it will collect the evidence for "category → model" before it is allowed to redirect anything.
 
 **Not done:** runs of the injection and the router against real models, calibration of the redundancy

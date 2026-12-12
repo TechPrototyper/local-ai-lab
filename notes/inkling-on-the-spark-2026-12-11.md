@@ -199,6 +199,20 @@ sglang.launch_server --model-path <model> --served-model-name inkling2-mini
 in the `lmsysorg/sglang` image pinned by digest (`sha256:efac853b…`), with knapcio's overlay directory
 on `PYTHONPATH` and the environment switches of its 1M profile. Everything else is in its repository.
 
+## Wiring: how the gateway reaches it
+
+The two functions that need an opinion from another family are routed to this box. `local-judge` goes to the
+GB10 only and has no fallback: if the box is down the caller gets an error, because a judge that silently
+becomes the model it is judging has stopped being a judge. `local-review` goes to the GB10 first and falls
+back to the RTX card, with the known cost that the fallback is the model with the higher false-alarm rate
+on correct code (see the [abliteration chapter](qwen4-abliterated-2026-12.md)). Both were switched on the night
+of 2026-12-11/12; a request through the gateway came back with this model's name in the response header.
+
+One detail worth keeping: the router's health probe first ran into its one-second timeout, because the
+server's `/health` endpoint takes about 1.05 seconds to answer when SGLang is under this model. The probe was
+reported as failing while requests worked. The fix was a cheaper endpoint for the probe and probing at most
+once a minute.
+
 ## Open
 
 - **The drafter for German prose** (2.1 tokens per step). Planned, not started.
