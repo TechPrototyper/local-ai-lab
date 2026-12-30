@@ -1,0 +1,103 @@
+# Models and recipes
+
+*State of 2026-12-31. Private research on my own hardware; every recipe here is something I run or ran, with
+the measurement that justified it. The dated chapters in [`notes/`](../notes/) are the evidence; this page is
+the map.*
+
+## Who sits where today
+
+| Box | Model | Role | Where to read more |
+|---|---|---|---|
+| RTX 5090 (32 GB) | **Qwen4-35B-A3B**, own NVFP4-W4A16 build, with a refusal-steered variant as the base model since 2026-12-11 | agents, code, tools, vision and video, 860,160 tokens per request | [Qwen4 chapter](../notes/qwen4-on-the-5090-2026-12.md), [steered variant](../notes/qwen4-abliterated-2026-12.md) |
+| DGX Spark (GB10, 128 GB unified) | a rotating slot, **experimental** since 2026-12-25: Inkling 2 Mini in production since 12-11, then Mistral 5 Nano under evaluation, then Glimmer 1.5 | second model: auditor, reviewer, judge | [Inkling on the Spark](../notes/inkling-on-the-spark-2026-12-11.md), [Mistral 5 Nano](#mistral-5-nano-on-the-spark), [Glimmer 1.5](#glimmer-15-recipe-in-progress) |
+| Mac | embedders, rerankers, speech models | retrieval and audio | [knowledge and flows](knowledge-and-flows.md) |
+
+Clients never name a model. They call a function (`local-main`, `local-review`, `local-judge`, ...) and the
+[gateway](gateway.md) decides. That is also why the Spark slot can rotate: a run that needs a model that is
+being swapped out gets an honest 503, not a different model that quietly takes the judge's place.
+
+## Models I published
+
+All on [Hugging Face under TechPrototyper](https://huggingface.co/TechPrototyper):
+
+| Model | What it is |
+|---|---|
+| [Qwen4-35B-A3B-NVFP4-W4A16-vllm](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm) | own build: experts 4-bit, everything else byte-identical to Qwen's release |
+| [Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm) | the same build with a published refusal edit written into the 4-bit weights |
+| [NemoChonk-Nano-95B-A7B-Preview-abliterated-d030-vllm](https://huggingface.co/TechPrototyper/NemoChonk-Nano-95B-A7B-Preview-abliterated-d030-vllm) | Mistral 5 Nano with a partial refusal edit (dose 0.30), for the Spark |
+| [LAR-27B-GridBook-13GB-vision-abliterated-vllm](https://huggingface.co/TechPrototyper/LAR-27B-GridBook-13GB-vision-abliterated-vllm), [Qwen3.8-27B-GridBook-13GB-vision-abliterated-vllm](https://huggingface.co/TechPrototyper/Qwen3.8-27B-GridBook-13GB-vision-abliterated-vllm), [Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm](https://huggingface.co/TechPrototyper/Gemma4-31B-IT-PrismaQuant-6bit-abliterated-vllm) | the autumn line, superseded but reproducible |
+| [Qwen3.8-27B-DFlash2-fp8-vllm](https://huggingface.co/TechPrototyper/Qwen3.8-27B-DFlash2-fp8-vllm) | an FP8 draft model for block-diffusion speculation |
+
+Refusal edits are published as a method with aggregate counts only, and the credits for the directions go to the
+people who found them ([OpenUncensored](https://huggingface.co/OpenUncensored); the technique goes back to
+[Heretic](https://github.com/p-e-w/heretic)). I treat it as removing a bias that makes private work impossible,
+and I measure what it costs: on Qwen4 code review gets worse and one tool behaviour gets worse, and the chapter
+says so.
+
+## Qwen4 on the RTX 5090
+
+Our own NVFP4 build matches Qwen's FP8 release on stock vLLM. A one-lever-at-a-time KV round took the context
+from 440k to 992k tokens; capping the image size to 4.2 MP keeps vision at **860,160 tokens per request**.
+Multi-token prediction was measured on 2026-12-07 and stays off: it costs 23–35 % of the context for at most
++24–27 % speed ([note](../notes/qwen4-mtp-2026-12-07.md)). The build script pins both upstream revisions and
+the pins are proven by file hash ([note](../notes/qwen4-build-pinned-2026-12.md)). Since 2026-12-11 the
+refusal-steered variant is the production model.
+
+## Mistral 5 Nano on the Spark
+
+*Evaluated 2026-12-25 to 2026-12-30. It never entered the cluster's production routing; it ran in a test chain
+and as the auditor in the [pair comparison](coderplus.md#pair-comparison-v2-20261229-30).*
+
+**Model.** Mistral's 95B-A7B *Nano* preview as released: MXFP4 routed experts, BF16 elsewhere.
+
+**Engine.** Mistral's vLLM fork with a community GB10 port and an upstream fix for multi-token prediction.
+
+**Serving configuration (the one that survived).**
+
+| Setting | Value |
+|---|---|
+| Context | 1,048,576 tokens; 16 sequences; chunked prefill 8,192; prefix caching on |
+| KV | 16 GiB pinned, about 2.85 M token slots (2.7 times the full context) |
+| Memory | `gpu-memory-utilization` 0.75, plus an explicit KV byte budget (unified memory: see [the Spark profile](../nodes/dgx-spark-gb10.md)) |
+| Speculation | the model's own MTP head, one token; draft head in NVFP4 |
+| Attention gate projection | MXFP8 online for 32 layers |
+| Sampling | temperature 1.0, top-p 1.0, min-p 0.005; reasoning cannot be switched off |
+
+**Why this one.** Five configurations were compared by paired next-token loss against a reference on the same
+texts: the chosen one landed at +0.0003 (interval inside run-to-run noise); the others cost +0.002 to +0.005. A
+third-party engine was two to two and a half times faster and lossy, so it was excluded.
+
+**Speed.** About 41 tokens per second for one session, 21 each at eight sessions (about 165 in total); prefill
+2,500–3,100 tokens per second from 2k to 192k; needle retrieval passes at 284k tokens.
+
+**Refusal steering.** The edit uses a published rank-3 basis over blocks 8–35 and is applied either baked into the
+weights or as a runtime projection with the same factor; the two are statistically indistinguishable
+(ΔNLL +0.0003, interval −0.0003 to +0.0010). The dose was searched against a gate (loss upper bound ≤ +0.003, tools
+no worse than base, acceptance within 10 %): dose 0.30 passes (+0.0015); 0.35 and above fail. At 0.30 the refusal
+rate of the measured set falls from about 86 % to about 55 %: a deliberately partial edit. A controlled switch
+with the factor set to zero serves the original model through the identical compute path; in the pair comparison
+the original and the steered model audited indistinguishably.
+
+**Verdict.** Not worse than Inkling as an auditor, in doubt better on the main task, but it thinks much longer and
+raises more false blockades on an audit replay. Default for single deep sessions; Inkling for many parallel ones.
+
+## Glimmer 1.5 recipe (in progress)
+
+*Placeholder chapter. The measurements are still running, so there are no numbers here, by design.*
+
+**Plan B.** The base is a community PrismaQuant build at 5.00 bits per weight (Rob Tand's work) rather than
+Meta's own NVFP4 export: our own compressed-tensors export, with and without a production cache, tied with
+Meta's build, and the control experiment pointed at activation quantization in the export format as the
+reason. **Drafter:** Meta's DFlash-2 drafter, unchanged. **Refusal steering:** a one-sided runtime cap on the
+refusal-direction component, so tokens below a threshold stay bit-identical. A code-calibration fix of the cap
+is the open step.
+
+**Status.** Experimental on the Spark, not in cluster production, no public weights. If the confirmation gate
+passes, the intended publication is an adapter with a vendor-neutral card, private first.
+The chapter with its results will follow the last measurement.
+
+## Credits
+
+[Rob Tand](https://github.com/RobTand) for [PrismaQuant](https://github.com/RobTand/prismaquant) and
+[GridBook](https://github.com/RobTand/gridbook); the vLLM, FlashInfer and SGLang maintainers; the community
+overlays that make the Spark a serving machine at all.
