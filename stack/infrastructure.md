@@ -75,7 +75,7 @@ answers 403 otherwise, and swaps the user token for the upstream token. Rules ag
 request until expiry, streams close at expiry, access tokens live at most ten minutes, some household members get read-only
 calendar access, a pilot with two adults comes first.
 
-Next steps, in order: (1) close the authentication gap on the Mac routes, (2) per-user proxies, (3) gateway routes
-per person on agentgateway, (4) per-person agent profiles, (5) an inference allowlist per client, (6) Keycloak on
+Next steps, in order: (1) close the authentication gap on the Mac routes, (2) per-user proxies, (3) routes per
+person on agentgateway, (4) per-person agent profiles, (5) an inference allowlist per client, (6) Keycloak on
 Postgres with a recovery plan, (7) acceptance gates. Roles and rights across all cluster services are the main
 theme of the next release.

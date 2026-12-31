@@ -9,10 +9,15 @@ identity, data and flow plumbing that lets agents work on my own material. This 
 
 ```mermaid
 graph TB
-    subgraph L5["Agents and flows"]
+    subgraph HOST["Mac (M4 Max): agent host and helper inference"]
+        CX["Codex · Claude Code · Qwen Code"]
         H["Hermes (own fork)"]
         CP["Coderplus (developer harness)"]
+        MC["embedders, rerankers, speech"]
+    end
+    subgraph L5["Flows"]
         T["Temporal flows"]
+        DL["dmsLogics (post, fax, mail, CRM)"]
         N8["n8n (own SSO hook)"]
     end
     subgraph L4["Doors"]
@@ -31,18 +36,19 @@ graph TB
     subgraph L1["Engines"]
         RTX["RTX 5090: Qwen4 (vLLM)"]
         SP["DGX Spark: rotating second model (SGLang / vLLM)"]
-        MC["Mac: embedders, rerankers, speech"]
     end
     subgraph L0["Model supply"]
         OL["olah (HF cache)"]
         OLL["olah-local (own builds)"]
     end
     H --> AG
+    CX --> HG
     CP --> HG
     H --> HG --> LL
     LL --> RTX
     LL --> SP
     KA --> MC
+    T --> DL
     AG --> MAC --> MCPS
     KC --> AG
     T --> KA
@@ -55,8 +61,8 @@ graph TB
 | 0–1 Engines | Serving engines, quantization, KV cache, speculation, measured to a verdict | [inference](inference.md), [findings](../chronicle/FINDINGS.md) |
 | 1 Models | What runs where, the recipes, what I published | [models](models.md) |
 | 2 Gateway | One endpoint, functions instead of models, guards | [gateway](gateway.md) |
-| 3–4 Agents | Hermes, Coderplus, agentgateway, MCP servers, the Mac concentrator | [agents](agents.md), [Coderplus](coderplus.md) |
-| 3 Data | Knowledge adapters, flows, what feeds the agents | [knowledge and flows](knowledge-and-flows.md) |
+| 3–4 Agents | The Mac as agent host, Hermes, Coderplus, agentgateway, MCP servers, the Mac concentrator | [agents](agents.md), [Coderplus](coderplus.md) |
+| 3 Data | Knowledge adapters, flows, dmsLogics, the legal-source adapter, what feeds the agents | [knowledge and flows](knowledge-and-flows.md) |
 | Plumbing | Cluster, model supply, identity, n8n, multi-user plan | [infrastructure](infrastructure.md) |
 | Next | What 2027 is for | [outlook](outlook-2027.md) |
 

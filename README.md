@@ -8,7 +8,8 @@ research on my own machines, in my own time, with no work data; it is a notebook
 The repository began as one question (what limits a 32 GB card) and became a stack. The map:
 
 ```
-agents and flows     Hermes (own fork) · Coderplus · Temporal · n8n
+agent host (Mac)     Codex · Claude Code · Hermes · Qwen Code · Coderplus   ← an M4 Max, also a small inference box
+agents and flows     Hermes (own fork) · Coderplus · Temporal · n8n · dmsLogics (document channels)
 doors                agentgateway (MCP) · Keycloak · a Mac MCP concentrator
 knowledge            knowledge adapters · MCP servers
 inference gateway    LiteLLM (functions, not models) · harness-gateway
@@ -27,7 +28,7 @@ model supply         olah (HF cache) · olah-local (own builds)
 |---|---|---|
 | RTX 5090 (32 GB) | **Qwen4-35B-A3B**, our own NVFP4-W4A16 build with a published refusal edit ([HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm); the [unedited build](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm)), stock vLLM, NVFP4 KV | the base model since 2026-12-11: agents, code, tools, vision and video, 860,160 tokens per request |
 | DGX Spark (GB10, 128 GB) | a rotating, experimental slot: Inkling 2 Mini (in production since 12-11), Mistral 5 Nano (evaluated 12-25 to 12-30), Glimmer 1.5 (started 12-31) | the second opinion from another model family: auditor, reviewer, judge |
-| Mac (M4 Max) | four embedders, two rerankers, two speech models | retrieval and audio |
+| Mac (M4 Max) | host of the agents (Codex, Claude Code, Hermes, Qwen Code, Coderplus); four embedders, two rerankers, speech models when needed | agent host, retrieval and audio |
 
 Clients call a function (`local-main`, `local-review`, `local-judge`, …), not a model; the [gateways](stack/gateway.md)
 map functions to boxes, and answer with an honest 503 when the box behind a function is being swapped.

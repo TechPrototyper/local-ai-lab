@@ -19,12 +19,53 @@ behind the same contract:
 
 **Build your own source.** A source for your own research, documents you have collected or open official data is
 an adapter like any other: implement the four endpoints, give every hit a source class and a provenance mark, and
-put the source in the class that decides whether its content may ever leave the machine. That is the whole recipe;
-I do not publish adapters that scrape or that wrap licensed content.
+put the source in the class that decides whether its content may ever leave the machine. That is the whole recipe.
 
 Status, honestly: the corpora and the glossary server run; the adapter contract exists; **injection through the
 gateway is switched off and unmeasured** (the only measurement is the earlier prototype: 10.0 % to 22.8 %).
 Private sources answer only when the query names their own case or title.
+
+## dmsLogics: one document system, several channels
+
+dmsLogics is my document system, and the interesting part is not storage but the **channels** into it. Every channel
+ends in the same pipeline (text-layer duplicate check, OCR ensemble, entity and sender resolution, embedding,
+rules for cases and deadlines), so a document is handled the same way however it arrived.
+
+| Channel | State on 2026-12-31 |
+|---|---|
+| **Post** | running: incoming letters are pulled from a letter-service portal, outgoing letters are ingested and can be sent through the same service |
+| **Fax** | running: received faxes are fetched from the router's fax box, copied, verified and only then deleted at the source, and enter as scans; sending exists as a workflow |
+| **Scans** | running: a watcher on the scan share feeds the same pipeline |
+| **E-mail** | **in development.** An ingest workflow and a design exist and it has run on a few messages; I do not count it as an automated channel yet |
+| **CRM** | running: results are synchronized into a self-hosted [Twenty](https://github.com/twentyhq/twenty) CRM, which dmsLogics keeps up to date |
+
+Everything runs as Temporal workflows (below) with an OCR worker and a vector database behind it. About 3,800 workflow
+runs in the last three days is the honest size of it: a personal system, not a service.
+
+## A unified model for legal sources
+
+A second adapter family speaks to legal sources. I describe it at the level of design: it is private code, and
+I publish no repository for it yet. It **concentrates only public, clean sources**: [NeuRIS](https://docs.rechtsinformationen.bund.de/) (the federal
+legal information portal), [OpenLegalData](https://de.openlegaldata.io/) and the legal portals of the German
+states. It also has an **import for your own research**: documents you have collected go in through an
+own-documents source with OCR, metadata extraction and provenance per field, and are then found, ranked and merged like
+any other source.
+
+The strong part is the **unified data model**. Whatever a source delivers, it becomes one `LegalDocument`: a stable
+identifier, the **ECLI** where there is one, file number, date, court and jurisdiction, document type (case law,
+statute, regulation, commentary, literature), the content split into holding, facts, reasoning, headnotes and full
+text with explicit truncation flags (a cut is never silent), cited laws and cited cases, and a **provenance block
+that says, field by field, which source delivered what**, plus a per-source quality mark. On top of that:
+
+- lookups by ECLI or file number are authoritative; free-text recall only adds context;
+- the same decision from several sources is merged by ECLI, or by court, file number and date when a source has none;
+  commentary and articles are never merged into the decision they discuss;
+- each source sits behind one HTTP contract compatible with the NeuRIS API, so adding a source is writing an adapter;
+- the front end is an MCP server and a CLI, with a local cache (full-text and vector search).
+
+Standards, stated only where the code implements them: **ECLI** (identifier, lookup, deduplication) and the
+**NeuRIS API contract**. Akoma Ntoso / LegalDocML is *not* implemented; I would add it as an export rather than as the
+internal model.
 
 ## Flows
 

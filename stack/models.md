@@ -10,7 +10,7 @@ the map.*
 |---|---|---|---|
 | RTX 5090 (32 GB) | **Qwen4-35B-A3B**, own NVFP4-W4A16 build, with a refusal-steered variant as the base model since 2026-12-11 | agents, code, tools, vision and video, 860,160 tokens per request | [Qwen4 chapter](../notes/qwen4-on-the-5090-2026-12.md), [steered variant](../notes/qwen4-abliterated-2026-12.md) |
 | DGX Spark (GB10, 128 GB unified) | a rotating slot, **experimental** since 2026-12-25: Inkling 2 Mini in production since 12-11, then Mistral 5 Nano under evaluation, then Glimmer 1.5 | second model: auditor, reviewer, judge | [Inkling on the Spark](../notes/inkling-on-the-spark-2026-12-11.md), [Mistral 5 Nano](#mistral-5-nano-on-the-spark), [Glimmer 1.5](#glimmer-15-recipe-in-progress) |
-| Mac | embedders, rerankers, speech models | retrieval and audio | [knowledge and flows](knowledge-and-flows.md) |
+| Mac (M4 Max) | agent host; embedders, rerankers, speech models when needed | retrieval and audio | [the Mac as host](agents.md#the-mac-as-the-agent-host) |
 
 Clients never name a model. They call a function (`local-main`, `local-review`, `local-judge`, ...) and the
 [gateway](gateway.md) decides. That is also why the Spark slot can rotate: a run that needs a model that is
