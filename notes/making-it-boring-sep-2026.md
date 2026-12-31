@@ -29,7 +29,7 @@ that stay up for weeks, under real agent traffic, without anyone watching.*
 ## The GB10: a German model, and the memory discipline it forced
 
 The GB10's role changed in September: it became the box for **German prose**
-(minutes, letters, reading and writing documents), next to a fleet of
+(letters, reading and writing documents), next to a fleet of
 embedders, rerankers and two Whisper transcribers — all on 128 GB of
 *unified* memory.
 

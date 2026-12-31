@@ -2,7 +2,7 @@
 
 *As of 2026-10-01 · Status: decided · Applies to every application in the lab
 that calls inference or another service as part of a chain: the document
-pipeline including its CRM sync, the recording-to-minutes pipeline, the
+pipeline including its CRM sync, the
 message-to-bookmark pipeline, and anything new.*
 
 ## Problem
@@ -22,7 +22,7 @@ GPUs out of production.
 
 ### R1 — Every processing chain is a Temporal workflow
 
-Business chains (document intake, CRM sync, recording → minutes, message →
+Business chains (document intake, CRM sync, message →
 bookmark) run as workflows. The workflow is the truth about processing state.
 Status columns in the application database are only projections of it.
 
@@ -70,7 +70,6 @@ key, never from a timestamp or a random value:
 ingest-{doc_id}
 embed-{doc_id}-{content_sha12}
 crm-sync-{doc_id}-{rev}
-minutes-{recording_id}
 bookmark-{message_guid}
 ```
 
@@ -160,6 +159,4 @@ An application satisfies the principle when this test passes:
 
 1. The document pipeline including CRM sync (infrastructure is in place,
    largest damage so far).
-2. Recording to minutes: one workflow per recording. Reference example for new
-   builds.
-3. Message to bookmark.
+2. Message to bookmark.
