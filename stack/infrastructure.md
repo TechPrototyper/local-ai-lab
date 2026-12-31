@@ -44,9 +44,8 @@ Open: a backup target for the local store, and merging the local instance's mani
 
 [Keycloak](https://github.com/keycloak/keycloak) is the one identity provider: a single realm for people and
 services, a per-user claim (`hermes_user`) that selects an agent's profile, per-agent service accounts. It signs
-people into n8n and the file cloud. It still runs on its embedded
-database; the move to Postgres, a declarative realm and a grants-to-Keycloak sync are open and are the reason the
-realm cannot yet be rebuilt from Git. A realm file for disaster recovery exists but is not a substitute.
+people into n8n and the file cloud. Planned: a Postgres backend, a declarative realm and a grants-to-Keycloak sync, so
+that the realm is rebuilt from Git.
 
 ## n8n with single sign-on
 
@@ -73,9 +72,9 @@ What 2027 adds is the **Apple data plane for several people** (the Mac servers i
 one proxy port per macOS user session, the gateway checks that the path's person matches the token claim and
 answers 403 otherwise, and swaps the user token for the upstream token. Rules agreed so far: tokens are valid per
 request until expiry, streams close at expiry, access tokens live at most ten minutes, some household members get read-only
-calendar access, a pilot with two adults comes first.
+calendar access, a small pilot with a few household users comes first.
 
-Next steps, in order: (1) close the authentication gap on the Mac routes, (2) per-user proxies, (3) routes per
+Next steps, in order: (1) authentication on the Mac routes, (2) per-user proxies, (3) routes per
 person on agentgateway, (4) per-person agent profiles, (5) an inference allowlist per client, (6) Keycloak on
 Postgres with a recovery plan, (7) acceptance gates. Roles and rights across all cluster services are the main
 theme of the next release.

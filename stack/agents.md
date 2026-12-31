@@ -47,14 +47,14 @@ is in [the MCP gateway note](../platform/mcp-gateway.md).
 What it does for us today: **MCP federation by path namespacing** (`/mcp/<collection>`), sixteen collections plus
 two more, stateful sessions, `failClosed`, SSE keep-alive, a JSON access log with tool arguments and a
 correlation id, a default-deny network policy. A second listener proxies one cloud API with a path allowlist and
-an audit log. What it does **not** do yet: JWT/OIDC authentication, per-tool rules, rate limits, LLM routing
-(that is the [LiteLLM layer](gateway.md)), A2A. The identity chain that turns a user token into the right agent
+an audit log. Authentication, per-tool rules and rate limits are being added as part of the security concept; LLM routing
+is the [LiteLLM layer](gateway.md)'s job, not the door's. The identity chain that turns a user token into the right agent
 profile is consolidated onto it as well; JWT validation and claim routing are the first step of the [multi-user plan](infrastructure.md#multi-user-plan).
 
 ## The Mac MCP concentrator
 
 Together with agentgateway, the concentrator is a core part of the infrastructure, and it is about to be written
-into the security concept (the first item there is authentication on the Mac routes).
+into the security concept.
 
 
 Ten of the servers are macOS-only: OmniFocus, Mail, Calendar and Reminders, Messages, Photos, iCloud Drive,
@@ -65,10 +65,10 @@ identity (the part that otherwise silently fails), health-checked and auto-repai
 and reached from the cluster as an external service. agentgateway now talks to it directly.
 
 The pattern, without the private parts, is the public repo
-[**mac-mcp-gateway**](https://github.com/TechPrototyper/mac-mcp-gateway) (experimental). Known weaknesses I have
-not fixed: routes are registered only at start (a dead child stays `404` until a kick), there are no health
-endpoints, and the listener has no authentication on the LAN. Which is why per-user authentication is the first
-item of the multi-user plan.
+[**mac-mcp-gateway**](https://github.com/TechPrototyper/mac-mcp-gateway) (experimental). Properties of the software worth
+knowing: routes are registered only at start (a dead child stays `404` until a kick), and there is no health endpoint of its own. The repo
+adds a health check with auto-repair, and recommends binding to localhost or putting an authenticating gateway in
+front.
 
 ## MCP servers in use
 

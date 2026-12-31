@@ -40,7 +40,7 @@ proven failure-and-resume path.
 **Security is part of the design, not a chapter after it.** The threat model is a worker that leaves its sandbox,
 keeps credentials, writes outside its workspace or leaks over the network. The controls: containerised execution
 with egress isolation behind a backend-agnostic boundary, protected paths, reconciliation of orphaned containers,
-budgets, and independent review. Known gaps stay on the list: a maximum container lifetime that does not depend
+budgets, and independent review. Hardening items stay on the list: a maximum container lifetime that does not depend
 on the controller, revocation of static credentials, and the fact that profile separation is not an OS sandbox.
 
 ## 4. People, not just me

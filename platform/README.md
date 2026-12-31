@@ -95,8 +95,7 @@ profile for existing consumers; cells arrive additively.
 
 Still open, in order: the provisioner that turns the five manual steps of
 a new cell into one merge request (with the vault/secret-operator wiring
-for profile secrets); the grants-to-Keycloak sync; retiring the keyless
-plan on the MCP side (precondition for further human users — see
+for profile secrets); the grants-to-Keycloak sync; authentication on the MCP side (a precondition for further human users, see
 [the MCP gateway note](mcp-gateway.md)); a declarative realm. The
 pseudonymization pipeline follows those. The chain's declarative half —
 the API definition with its two flow policies, the multiplex gateway,
