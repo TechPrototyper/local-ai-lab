@@ -4,13 +4,13 @@
 planned. This page describes the design and what exists in the code today; things that are only decided are marked
 *planned*. No financial data, accounts or names appear anywhere in this repository.*
 
-Moneystar manages accounts, transactions, categories, imports, reports and payments, with a feature scope in the
-range of established desktop banking tools. I used [MoneyMoney](https://moneymoney-app.com/), a macOS banking app, as
-the *reference for the scope of features*, and nothing else: no code, no plug-ins, no assets are shared, and Moneystar
-is unrelated to its maker.
+**Similar in scope to [MoneyMoney](https://moneymoney-app.com/), but agent-friendly by design: OpenAPI, MCP and
+command-line tooling, headless.**
 
-What is different is the shape. Moneystar is built **in layers, as headless as possible, with an API-first contract**,
-so that an agent is a first-class client, not an afterthought.
+Moneystar manages accounts, transactions, categories, imports, reports and payments. MoneyMoney is named only as a
+comparison of feature scope; Moneystar shares no code, plug-ins or assets with it and is unrelated to its maker. The
+difference is the shape: Moneystar is built **in layers, headless, with an API-first contract**, so that an agent is
+a first-class client, not an afterthought.
 
 ## Layers
 
@@ -51,6 +51,7 @@ Verified against the code (eight Rust crates in one workspace, 19 database migra
 | Bank connections | a PSD2 aggregator client and a mock provider; connect, list accounts, refresh |
 | Security and settings | app lock, database backup, settings dialog, tenants |
 | Integration | a `moneystar://` URL scheme and receipt filing |
+| Command line | `moneystar-import` (format detection, mapping rules, dry run), `moneystar-db` (schema validation and migrations), `moneystar-service` (headless start); a single CLI over the whole capability registry is *planned* |
 | Interfaces | HTTP/JSON service, OpenAPI document, MCP server, Tauri desktop shell, PWA, with ETag, pagination and polling backoff between UI and service |
 
 ## What is planned

@@ -22,7 +22,7 @@ agents and flows     Hermes (own fork) · Coderplus · Temporal · n8n · dmsLog
 doors                agentgateway (MCP) · Keycloak · MCP concentrator on a gateway iMac
 knowledge            knowledge adapters · MCP servers
 inference gateway    LiteLLM (functions, not models) · harness-gateway
-apps and data        Moneystar (money management) · dmsLogics · bookmarks · knowledge adapters
+apps and data        Moneystar (money management, agent-friendly by design) · dmsLogics · bookmarks · knowledge adapters
 engines              RTX 5090 · DGX Spark · Mac helpers      ← the bulk of the measurements
 model supply         olah (HF cache) · olah-local (own builds)
 ```
