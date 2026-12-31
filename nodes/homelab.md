@@ -18,7 +18,7 @@ graph TB
     SW(("High-speed<br/>switch"))
     WAN{{"WAN<br/>WireGuard tunnel"}}
 
-    SPARK["DGX Spark — GB10<br/>Gemma-4 · retrieval · transcription<br/>(nodes/dgx-spark-gb10.md)"]
+    SPARK["DGX Spark — GB10<br/>second model · rotating slot<br/>(nodes/dgx-spark-gb10.md)"]
 
     MAC["Mac<br/>bridge into the Apple ecosystem<br/>(MCP gateway)"]
 
@@ -43,7 +43,7 @@ graph TB
   ingress, API management and the multi-user agent gateway.
 - **Two iMac workers** — see below.
 - **Edge node (planned)** — see below.
-- **DGX Spark (GB10)** — the main model for agents and code, alone on the
+- **DGX Spark (GB10)** — the rotating second model (auditor, reviewer, judge), alone on the
   box since 2026-11-02, and the research testbed ([profile](dgx-spark-gb10.md)). Deliberately *not* a
   cluster node: one box, explicit memory budgeting, no scheduler moving
   things mid-benchmark.

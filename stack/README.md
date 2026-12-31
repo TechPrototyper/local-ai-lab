@@ -1,0 +1,82 @@
+# The stack, from inference upwards
+
+*Private research project: my own hardware, my own time, no work data. State of 2026-12-31. Nothing here is
+a product; everything is something I run, with the measurements that say whether it works.*
+
+The notebook started as a study of one bottleneck, the KV cache of a 32 GB card. Over time the stack grew
+upwards: the engines below, a gateway that makes boxes into functions, an agent layer that uses them, and the
+identity, data and flow plumbing that lets agents work on my own material. This section is the map.
+
+```mermaid
+graph TB
+    subgraph L5["Agents and flows"]
+        H["Hermes (own fork)"]
+        CP["Coderplus (developer harness)"]
+        T["Temporal flows"]
+        N8["n8n (own SSO hook)"]
+    end
+    subgraph L4["Doors"]
+        AG["agentgateway (MCP)"]
+        KC["Keycloak (identity)"]
+        MAC["Mac MCP concentrator"]
+    end
+    subgraph L3["Knowledge"]
+        KA["Knowledge adapters"]
+        MCPS["MCP servers (calendar, mail, notes, documents ...)"]
+    end
+    subgraph L2["Inference gateway"]
+        LL["LiteLLM (functions, not models)"]
+        HG["harness-gateway (guards, injection, loop rules)"]
+    end
+    subgraph L1["Engines"]
+        RTX["RTX 5090: Qwen4 (vLLM)"]
+        SP["DGX Spark: rotating second model (SGLang / vLLM)"]
+        MC["Mac: embedders, rerankers, speech"]
+    end
+    subgraph L0["Model supply"]
+        OL["olah (HF cache)"]
+        OLL["olah-local (own builds)"]
+    end
+    H --> AG
+    CP --> HG
+    H --> HG --> LL
+    LL --> RTX
+    LL --> SP
+    KA --> MC
+    AG --> MAC --> MCPS
+    KC --> AG
+    T --> KA
+    OL --> RTX
+    OLL --> SP
+```
+
+| Layer | What it is | Page |
+|---|---|---|
+| 0–1 Engines | Serving engines, quantization, KV cache, speculation, measured to a verdict | [inference](inference.md), [findings](../chronicle/FINDINGS.md) |
+| 1 Models | What runs where, the recipes, what I published | [models](models.md) |
+| 2 Gateway | One endpoint, functions instead of models, guards | [gateway](gateway.md) |
+| 3–4 Agents | Hermes, Coderplus, agentgateway, MCP servers, the Mac concentrator | [agents](agents.md), [Coderplus](coderplus.md) |
+| 3 Data | Knowledge adapters, flows, what feeds the agents | [knowledge and flows](knowledge-and-flows.md) |
+| Plumbing | Cluster, model supply, identity, n8n, multi-user plan | [infrastructure](infrastructure.md) |
+| Next | What 2027 is for | [outlook](outlook-2027.md) |
+
+## How to use this
+
+- If you own a 5090 or a Spark: [`containers/`](../containers/) and [`recipes/`](../recipes/) get you to a serve.
+- If you build agents: [`harness-gateway`](https://github.com/TechPrototyper/harness-gateway) (Apache-2.0) and the
+  [`mac-mcp-gateway`](https://github.com/TechPrototyper/mac-mcp-gateway) pattern are the two public pieces.
+- If you care about method: every chapter in [`notes/`](../notes/) states what was measured, how, and where it
+  stayed unproven. [`chronicle/`](../chronicle/) keeps the record in the order it happened.
+
+## Public repositories that belong to this
+
+| Repo | What |
+|---|---|
+| [local-ai-lab](https://github.com/TechPrototyper/local-ai-lab) | this notebook |
+| [harness-gateway](https://github.com/TechPrototyper/harness-gateway) | the small gateway in front of the proxy |
+| [mac-mcp-gateway](https://github.com/TechPrototyper/mac-mcp-gateway) | a spare Mac as a remote MCP gateway (experimental) |
+| [hermes-agent](https://github.com/TechPrototyper/hermes-agent) | fork of the Hermes agent with a maintained carry-patch line |
+| [vllm-sm12x](https://github.com/TechPrototyper/vllm-sm12x) | measured vLLM builds for consumer Blackwell |
+| [agentgateway](https://github.com/TechPrototyper/agentgateway) | fork used for [#3393](https://github.com/agentgateway/agentgateway/pull/3393) (merged) |
+| [minproxy](https://github.com/TechPrototyper/minproxy) | fault-tolerant OpenAI-format proxy for tool calling |
+| [Hugging Face models](https://huggingface.co/TechPrototyper) | [list](models.md#models-i-published) |

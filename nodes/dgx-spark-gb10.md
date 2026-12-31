@@ -1,5 +1,10 @@
 # The sm121 node: DGX Spark (GB10)
 
+> **Status 2026-12-31.** The slot is now a rotating, experimental second model: Inkling 2 Mini (in production since
+> 2026-12-11), Mistral 5 Nano (evaluated 12-25 to 12-30, never promoted), Glimmer 1.5 (started 12-31). While an
+> experiment owns the box, functions that depend on it answer 503. Models: [`stack/models.md`](../stack/models.md).
+> Sections below describe the profile as of the dates they carry.
+
 The lab's German-language model, retrieval and transcription box, and its
 research testbed. When it is not running experiments, this is what it does
 for a living.
@@ -110,4 +115,4 @@ in-format abliteration, the stock-nightly migration, the Flash-Next variant
 matrix and the LAR-27B build).
 Experiments run in separate containers against the same model files,
 with scripted rollback to the production fleet — the notes tagged GB10
-in the [findings table](../README.md#findings-so-far) all came from here.
+in the [findings table](../chronicle/FINDINGS.md) all came from here.
