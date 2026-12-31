@@ -1,89 +1,88 @@
-# Qwen3.8-27B PrismaAQUA · DFlash2 · DGX Spark (GB10) — Stand August 2026
+# Qwen3.8-27B PrismaAQUA · DFlash2 · DGX Spark (GB10) — state as of August 2026
 
-Background-Seite zur Modellkarte. Jeder Konfigurations-Stand bekommt in
-diesem Verzeichnis eine eigene Seite; die Karte verlinkt hierher, der
-Weg zur Konfiguration steckt in den verlinkten Notes und im Recipe.
+Background page for the model card. Every configuration state gets its own page in
+this directory; the card links here, the path to the configuration lives in the linked notes and in the recipe.
 
-## Was ist es (Fakten)
+## What it is (facts)
 
 | | |
 |---|---|
-| Modell | Qwen3.8-27B, dense, hybrid Linear-Attention (48/64 Layer GDN) |
-| Quantisierung | PrismaQuant **AQUA** Mixed-Precision, ~5,5 bit (NVFP4-Gewichte + FP8-Attention), `compressed-tensors`, Apache-2.0 — [`rdtand/Qwen3.8-27B-PrismaAQUA-5.5bit-vllm`](https://huggingface.co/rdtand/Qwen3.8-27B-PrismaAQUA-5.5bit-vllm), ~24 GB |
-| Spekulation | **DFlash2** Block-Diffusion-Drafter, Draft-Länge 7, Drafter selbst FP8-quantisiert (per-channel, 2,25 GB) |
-| KV-Cache | FP8, unkalibriert (Scale 1.0) |
-| Kontext | 262.144 Tokens pro Session |
-| Zielgerät | NVIDIA DGX Spark (GB10, sm121, 128 GB unified, ~273 GB/s) |
-| Serving | vLLM, sm12x-Custom-Line — Container (ARM64): [`containers/`](../containers/README.md); Source-Branch: [`dflash2-sm121`](https://github.com/TechPrototyper/vllm/tree/dflash2-sm121) |
+| Model | Qwen3.8-27B, dense, hybrid linear attention (48/64 layers GDN) |
+| Quantization | PrismaQuant **AQUA** mixed precision, ~5.5 bit (NVFP4 weights + FP8 attention), `compressed-tensors`, Apache-2.0 — [`rdtand/Qwen3.8-27B-PrismaAQUA-5.5bit-vllm`](https://huggingface.co/rdtand/Qwen3.8-27B-PrismaAQUA-5.5bit-vllm), ~24 GB |
+| Speculation | **DFlash2** block-diffusion drafter, draft length 7, drafter itself FP8-quantized (per-channel, 2.25 GB) |
+| KV cache | FP8, uncalibrated (scale 1.0) |
+| Context | 262,144 tokens per session |
+| Target device | NVIDIA DGX Spark (GB10, sm121, 128 GB unified, ~273 GB/s) |
+| Serving | vLLM, sm12x custom line — container (ARM64): [`containers/`](../containers/README.md); source branch: [`dflash2-sm121`](https://github.com/TechPrototyper/vllm/tree/dflash2-sm121) |
 
-## Gemessene Performance (22.08.2026, Prod-Konfiguration, greedy)
+## Measured performance (22.08.2026, prod configuration, greedy)
 
-**Decode** (Reasoning-Traffic, 1–4 parallele Sessions):
+**Decode** (reasoning traffic, 1–4 parallel sessions):
 
-| Sessions | aggregate | pro Session |
+| Sessions | aggregate | per session |
 |---:|---:|---:|
 | 1 | 42 tk/s | 42 |
 | 2 | 73 | 40 |
 | 3 | 87 | 35 |
 | 4 | 111 | 34 |
 
-Skaliert weiter: ~205 tk/s bei 8, Peak ~227 bei 16 Sessions
-([Draft-Längen-Karte](../notes/dflash2-draft-length-map.md)). Acceptance
-ist inhaltsabhängig: Reasoning ≈ 5,5, freie Prosa ≈ 2,3 (→ ~20 tk/s).
+Scales further: ~205 tk/s at 8, peak ~227 at 16 sessions
+([draft-length map](../notes/dflash2-draft-length-map.md)). Acceptance
+depends on content: reasoning ≈ 5.5, free prose ≈ 2.3 (→ ~20 tk/s).
 
-**Prefill** (frische Prompts, Zufallstext, cached=0):
+**Prefill** (fresh prompts, random text, cached=0):
 
-| Kontexttiefe | Prefill |
+| Context depth | Prefill |
 |---:|---:|
-| 22k | 1.479 tk/s |
-| 66k | 1.175 |
+| 22k | 1,479 tk/s |
+| 66k | 1,175 |
 | 176k | 788 |
 
-**KV-Kapazität** — nach der Hausregel am Device-Maximum ausgewiesen
-(112 GB KI-Budget = 128 − 16 GB System):
+**KV capacity** — reported at the device maximum per the house rule
+(112 GB AI budget = 128 − 16 GB system):
 
-| Konfiguration | KV-Pool | Tokens |
+| Configuration | KV pool | Tokens |
 |---|---:|---:|
-| **Device-Maximum** (Solo, util 0.90, verifiziert) | 80 GiB | **1.771.995** ≈ 6,7 × 262k |
-| Flotten-Betrieb (Embedder/Reranker/Whisper daneben) | 21,6 GiB | 478.334 ≈ 1,8 × 262k |
+| **Device maximum** (solo, util 0.90, verified) | 80 GiB | **1,771,995** ≈ 6.7 × 262k |
+| Fleet operation (embedder/reranker/Whisper alongside) | 21.6 GiB | 478,334 ≈ 1.8 × 262k |
 
-## Warum diese Quantisierung
+## Why this quantization
 
-1. **NVFP4-Gewichte (~5,5 bpp)** bringen die 27B auf ~17 GB — erst das
-   schafft auf 128 GB Platz für Millionen KV-Tokens *und* eine Flotte.
-   Qualität: volle Parität zum Referenz-Checkpoint (n=1319, McNemar
-   p=0,88, [Note](../notes/qwen36-aura-head-to-head.md)).
-2. **KV unkalibriert (Scale 1.0):** kalibrierte amax-Scales schaden bei
-   4-bit-KV messbar — eigener Befund, upstream diskutiert
-   ([Note](../notes/dflash2-full-split-verdict.md) · README-Finding 2026-08-01).
-3. **FP8-KV statt NVFP4-KV** ist der Preis der DFlash2-Spekulation
-   (non-causale Drafter-Attention liest kein NVFP4 auf sm12x) —
-   verdict-belegt qualitätsneutral, ~4× Single-Stream-Speed als Gegenwert.
-4. **FP8-Drafter:** Drafter-Qualität kann konstruktionsbedingt nur die
-   Geschwindigkeit beeinflussen, nie den Output (verified-lossless) —
-   gemessen acceptance-neutral und sogar schneller
-   ([Note](../notes/dflash2-drafter-fp8-quant.md)).
+1. **NVFP4 weights (~5.5 bpp)** bring the 27B to ~17 GB — only that
+   leaves room on 128 GB for millions of KV tokens *and* a fleet.
+   Quality: full parity with the reference checkpoint (n=1319, McNemar
+   p=0.88, [note](../notes/qwen36-aura-head-to-head.md)).
+2. **KV uncalibrated (scale 1.0):** calibrated amax scales measurably hurt with
+   4-bit KV — our own finding, discussed upstream
+   ([note](../notes/dflash2-full-split-verdict.md) · README finding 2026-08-01).
+3. **FP8 KV instead of NVFP4 KV** is the price of DFlash2 speculation
+   (non-causal drafter attention cannot read NVFP4 on sm12x) —
+   verdict-proven quality-neutral, ~4× single-stream speed in return.
+4. **FP8 drafter:** by construction, drafter quality can only affect
+   speed, never the output (verified-lossless) —
+   measured acceptance-neutral and even faster
+   ([note](../notes/dflash2-drafter-fp8-quant.md)).
 
-## Wie starten
+## How to start
 
-1. Container (ARM64) + Build-Stack: [`containers/`](../containers/README.md) — bis #52816/#52883 upstream gemerged sind, braucht es den [`dflash2-sm121`](https://github.com/TechPrototyper/vllm/tree/dflash2-sm121)-Branch (inkl. der #53122-Fixes für quantisierte Drafter).
-2. Modell + Drafter von Hugging Face (nicht gated).
-3. Serve-Kommando, Flags und Boot-Disziplin (Warmup-Einzelrequest!):
+1. Container (ARM64) + build stack: [`containers/`](../containers/README.md) — until #52816/#52883 are merged upstream, the [`dflash2-sm121`](https://github.com/TechPrototyper/vllm/tree/dflash2-sm121) branch is required (incl. the #53122 fixes for quantized drafters).
+2. Model + drafter from Hugging Face (not gated).
+3. Serve command, flags and boot discipline (warm-up single request!):
    [`recipes/dgx-spark-sm121.md`](../recipes/dgx-spark-sm121.md).
 
-## Getestete Qualität
+## Tested quality
 
-| Test | Ergebnis |
+| Test | Result |
 |---|---|
-| GSM8K, voller Split (n=1319, paarweise vs. Baseline ohne Spekulation) | **95,83 %** vs. 95,15 % — McNemar p=0,122, qualitätsgleich ([Verdict](../notes/dflash2-full-split-verdict.md)) |
-| Tool-Calling-Konformität | byte-identisch zum nicht-spekulativen Canon (4/5 Fälle, 5/5 konform) |
-| Needle-Recall | exakt bis 240k Tokens (Kampagne 08/2026) |
-| Workload-Abnahme (reale Agenten-Tasks, paarweise) | bestanden — inkl. Same-Config-Kontrolle ([Methodik-Note](../notes/kanban-workload-acceptance-and-flip-noise.md)) |
+| GSM8K, full split (n=1319, paired vs. baseline without speculation) | **95.83 %** vs. 95.15 % — McNemar p=0.122, quality-equivalent ([verdict](../notes/dflash2-full-split-verdict.md)) |
+| Tool-calling conformance | byte-identical to the non-speculative canon (4/5 cases, 5/5 conformant) |
+| Needle recall | exact up to 240k tokens (campaign 08/2026) |
+| Workload acceptance (real agent tasks, paired) | passed — incl. same-config control ([methodology note](../notes/kanban-workload-acceptance-and-flip-noise.md)) |
 
 ## Evolution
 
-Der Weg zu diesem Stand, chronologisch: NVFP4-KV-Kalibrierungsbefund
-(08-01) → GB10-Rezeptlinie (08-06) → DFlash2-First-Light + Gates
-(08-20/21) → [Adoption](../notes/dflash2-full-split-verdict.md) (08-21)
-→ [FP8-Drafter + #53122](../notes/dflash2-drafter-fp8-quant.md) (08-22).
-Vollständige Findings-Historie: [README](../README.md#findings-so-far).
+The path to this state, chronologically: NVFP4-KV calibration finding
+(08-01) → GB10 recipe line (08-06) → DFlash2 first light + gates
+(08-20/21) → [adoption](../notes/dflash2-full-split-verdict.md) (08-21)
+→ [FP8 drafter + #53122](../notes/dflash2-drafter-fp8-quant.md) (08-22).
+Full findings history: [README](../chronicle/FINDINGS.md).

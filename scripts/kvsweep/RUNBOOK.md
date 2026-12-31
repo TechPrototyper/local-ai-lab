@@ -41,5 +41,4 @@ notebook.
   775k pool economics + MTP@2 + GridBook KV footprint).
 - metrics_delta contains spec acceptance (accepted/drafted) per context level —
   THE explanatory building block for the drain mechanism.
-- Brief comment draft: notes/draft-maxpla3-kvsweep-comment.md
   (POST ONLY WITH TIM'S GO). Depth: notebook update (task #8 vicinity).

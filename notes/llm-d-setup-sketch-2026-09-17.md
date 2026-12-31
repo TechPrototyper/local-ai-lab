@@ -95,7 +95,7 @@ no amount of reading replaces.
 Purpose: the router in front of the production RTX 5090 serve, with a
 measured number for what the extra hop costs.
 
-- `clusters/node3/inference/experiments/llm-d/` in the private GitOps repo,
+- an `experiments/llm-d/` directory next to the inference manifests in the private GitOps repo,
   inert until one line in the kustomization enables it (the lab's rule 3 for
   experiments). Public reference copy under `deploy/llm-d/` afterwards.
 - Gateway API + GAIE CRDs on Talos; agentgateway as the inference
