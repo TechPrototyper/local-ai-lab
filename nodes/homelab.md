@@ -20,7 +20,9 @@ graph TB
 
     SPARK["DGX Spark — GB10<br/>second model · rotating slot<br/>(nodes/dgx-spark-gb10.md)"]
 
-    MAC["Mac<br/>bridge into the Apple ecosystem<br/>(MCP gateway)"]
+    MAC["gateway iMac (macOS)<br/>bridge into the Apple ecosystem<br/>(MCP concentrator)"]
+
+    M4["M4 Max Mac<br/>agent host · helper fleet"]
 
     JETSON["Jetson Orin Nano<br/>edge tier · embeddings, always on<br/>(nodes/jetson-orin-nano.md)"]
 
@@ -32,6 +34,7 @@ graph TB
     WAN <-.-> EDGE
     SW <--> SPARK
     SW <--> MAC
+    SW <--> M4
     SW <--> JETSON
 ```
 
@@ -47,15 +50,17 @@ graph TB
   box since 2026-11-02, and the research testbed ([profile](dgx-spark-gb10.md)). Deliberately *not* a
   cluster node: one box, explicit memory budgeting, no scheduler moving
   things mid-benchmark.
-- **Mac** — the bridge into the Apple ecosystem: exposes Mail, Calendar,
+- **Gateway iMac** — the bridge into the Apple ecosystem: exposes Mail, Calendar,
   Notes & Co. to agents via MCP
   ([mac-mcp-gateway](https://github.com/TechPrototyper/mac-mcp-gateway)),
   so cluster-side agents can act on Apple-side data without anything Apple
-  running in the cluster. Since 2026-11-02 it also serves the helper fleet
-  (embedders, rerankers, Whisper) behind the gateway, loaded on demand
-  ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)). It
+  running in the cluster. A third iMac, separate from the two workers below: it
   stays macOS and never becomes a Talos node.
-- **Jetson Orin Nano** — the edge tier. Its two embedders moved to the Mac on
+- **M4 Max Mac** — the agent host (Codex, Claude Code, Hermes, Qwen Code,
+  Coderplus). Since 2026-11-02 it also serves the helper fleet (embedders,
+  rerankers, Whisper) behind the gateway, loaded on demand
+  ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)).
+- **Jetson Orin Nano** — the edge tier. Its two embedders moved to the M4 Max on
   2026-11-02; a small edge LLM stays on standby
   ([profile](jetson-orin-nano.md)). Also the designated home of the planned
   out-of-band watcher, which must live outside the failure domain it

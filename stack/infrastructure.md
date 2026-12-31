@@ -3,6 +3,16 @@
 *The plumbing that makes the rest repeatable. Private homelab; state of 2026-12-31. The topology is in
 [`nodes/homelab.md`](../nodes/homelab.md), the serving objects in [`deploy/`](../deploy/).*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/level-0-infrastructure-dark.svg">
+  <img alt="Ground floor: the Internet, an outer router and firewall, a transfer zone, an inner router and firewall, and the isolated lab zone. Inside, a Kubernetes cluster with node-a (RTX 5090, control plane) and two storage workers, and on the same switch the DGX Spark, the M4 Max laptop and the gateway iMac." src="../assets/diagrams/level-0-infrastructure-light.svg" width="100%">
+</picture>
+
+*Ground floor. One isolated lab network: from the Internet through an outer router and firewall into a transfer
+zone, through an inner pair into the lab zone, with no inbound path. Inside, the three-node cluster (node-a carries
+the RTX 5090 and the control plane, node-b and node-c hold the replicated volumes) and, on the same switch, the
+DGX Spark, the M4 Max that hosts the agents, and the gateway iMac that hosts the Apple-side MCP servers.*
+
 ## The cluster
 
 A small Kubernetes cluster on [Talos Linux](https://github.com/siderolabs/talos), reconciled by
@@ -68,7 +78,7 @@ multiplexing gateway. Who is acting lives in the token, not in a registry; addin
 infrastructure; each cell has its own service account whose scopes are the user's grants intersected with the
 specialist's profile. The first cell has run end to end since August.
 
-What 2027 adds is the **Apple data plane for several people** (the Mac servers in the [agent layer](agents.md)):
+What 2027 adds is the **Apple data plane for several people** (the app servers on the gateway iMac in the [agent layer](agents.md)):
 one proxy port per macOS user session, the gateway checks that the path's person matches the token claim and
 answers 403 otherwise, and swaps the user token for the upstream token. Rules agreed so far: tokens are valid per
 request until expiry, streams close at expiry, access tokens live at most ten minutes, some household members get read-only

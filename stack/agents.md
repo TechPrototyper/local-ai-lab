@@ -3,16 +3,27 @@
 *What sits between the model and my own material: the agent, the door in front of the tools, the tools, and a
 frank word about the message bus. Private research; state of 2026-12-31.*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/level-2-agentic-dark.svg">
+  <img alt="Level 2: agentgateway as the only door, the agents on the M4 Max (Codex, Claude Code, Hermes, Qwen Code, Coderplus), and the cluster applications: Temporal, dmsLogics, Twenty CRM, Keycloak, n8n, the legal-source adapter, knowledge adapters, bookmarks and cluster MCP servers; NATS dashed as a 2027 plan. A bridge leads to the gateway iMac, a tower with the MCP concentrator on top and nine app MCP servers below." src="../assets/diagrams/level-2-agentic-light.svg" width="100%">
+</picture>
+
+*Level 2. agentgateway is the one door; the agents run on the M4 Max and call the inference functions of level 1.
+The applications on the level are cluster services. The Apple-side MCP servers live on a second Mac, the gateway
+iMac, drawn as a tower beside the stack: the concentrator on top, one app server per plate, joined to the door by a
+bridge. NATS is dashed: deployed but nearly idle today, planned as the backbone between agents in 2027.*
+
 ## The Mac as the agent host
 
 Most of the agents do not run in the cluster. They run on a Mac, an M4 Max: Codex, Claude Code, Hermes (a launchd
 gateway), Qwen Code and Coderplus all live there next to the editor and the files they work on, and call the
-inference functions of the [gateway](gateway.md) over the network. The same machine hosts the macOS-only MCP
-servers described below, and it is also a small inference box: the embedders and rerankers that feed the
-knowledge layer run on it, and in a squeeze so do the speech models. Others use a Mac mini for this role and live
-with weak local inference; the point of an M4 Max is that the host is itself useful for inference. It is the
-reason the Apple ecosystem is reachable at all, and the reason the [concentrator](#the-mac-mcp-stack-three-layers) is
-part of the core infrastructure rather than a convenience.
+inference functions of the [gateway](gateway.md) over the network. The M4 Max is also a small inference box: the
+embedders and rerankers that feed the knowledge layer run on it, and in a squeeze so do the speech models. Others
+use a Mac mini for this role and live with weak local inference; the point of an M4 Max is that the host is itself
+useful for inference. The macOS-only MCP servers described below do not run here: they live on a second Mac, the
+**gateway iMac**, which stands next to the cluster on the same lab network. The two Macs are the reason the Apple
+ecosystem is reachable at all, and the [concentrator](#the-mac-mcp-stack-three-layers) on the gateway iMac is the
+reason that counts as core infrastructure rather than a convenience.
 
 ## Hermes, with a carry-patch line
 
@@ -57,7 +68,7 @@ Reaching the tools takes three layers, and it helps to keep their jobs apart.
 
 1. **agentgateway (cluster)** is the only door for all agents: routing today, authentication and policies as they
    are added.
-2. **The MCP concentrator (on the Mac)** bundles all the Mac's servers under one address and proxies them. Today it
+2. **The MCP concentrator (on the gateway iMac)** bundles all of that Mac's servers under one address and proxies them. Today it
    is [tbxark/mcp-proxy](https://github.com/TBXark/mcp-proxy) under launchd, started through a small app bundle so
    that macOS privacy permissions (TCC) attach to one identity, health-checked and auto-repaired by a second launch
    agent. It sits behind agentgateway, which now talks to it directly. Together with agentgateway it is a core part of
@@ -75,7 +86,7 @@ authenticating gateway in front.
 
 ### The app servers
 
-On the Mac (layer 3), coupled to personal data and therefore never public as a service:
+On the gateway iMac (layer 3), coupled to personal data and therefore never public as a service:
 
 | Server | Purpose | Upstream |
 |---|---|---|

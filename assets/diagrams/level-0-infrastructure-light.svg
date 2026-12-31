@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" role="img" aria-labelledby="t d">
+  <title id="t">local-ai-lab, ground floor: infrastructure</title>
+  <desc id="d">Isometric view of the lab&#x27;s ground floor. Everything sits in one isolated network: from the Internet through an outer router and firewall into a transfer zone, through an inner router and firewall into the lab zone. In the lab zone a Kubernetes cluster (Talos Linux, Flux GitOps, Longhorn, Traefik, external-secrets) with three nodes: node-a with the RTX 5090 as GPU node and control plane, node-b and node-c as storage workers. Beside the cluster, on the same switch: the DGX Spark (not a cluster node, explicit memory budgets), the M4 Max Mac as agent host and helper inference box, and the gateway iMac that hosts the MCP concentrator and the app MCP servers.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1060" rx="18" fill="url(#bg)"/>
+<polygon points="560.0,417.8 1188.7,780.8 836.3,984.3 207.5,621.3" fill="#1f2a37" fill-opacity="0.13" filter="url(#blur)"/>
+<polygon points="207.5,579.5 836.3,942.5 836.3,957.9 207.5,594.9" fill="#bbc4ce" fill-opacity="1.00" stroke="#c3ccd6" stroke-width="1" stroke-linejoin="round" />
+<polygon points="1188.7,739.0 836.3,942.5 836.3,957.9 1188.7,754.4" fill="#a5afb9" fill-opacity="1.00" stroke="#c3ccd6" stroke-width="1" stroke-linejoin="round" />
+<polygon points="560.0,376.0 1188.7,739.0 836.3,942.5 207.5,579.5" fill="#dfe6ee" fill-opacity="1.00" stroke="#c3ccd6" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="560.0,386.8 1169.7,738.8 836.3,931.3 226.6,579.3" fill="#b42318" fill-opacity="0.03" stroke="#b42318" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="10 6" />
+<polygon points="560.0,413.2 1124.0,738.8 836.3,904.9 272.3,579.3" fill="#b42318" fill-opacity="0.04" stroke="#b42318" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="3 5" />
+<path d="M1259.5,789.5 L1118.2,743.7" fill="none" stroke="#b42318" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1118.2,745.7 L990.6,782.0" fill="none" stroke="#b42318" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="803.9" y1="788.7" x2="462.8" y2="618.2" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="561.9" y2="671.0" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="695.3" y2="594.0" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="855.3" y2="677.6" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="739.1" y2="768.9" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="914.4" y2="742.5" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<line x1="803.9" y1="788.7" x2="969.6" y2="800.8" stroke="#8c959f" stroke-width="1.6" stroke-opacity="0.80" stroke-linecap="round"/>
+<polygon points="560.0,430.6 802.0,570.3 521.9,732.0 279.9,592.3" fill="#3b6fb6" fill-opacity="0.08" stroke="#3b6fb6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 5" />
+<polygon points="1124.0,763.2 1150.6,778.6 1112.5,800.6 1085.9,785.2" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="1085.9,739.0 1112.5,754.4 1112.5,787.4 1085.9,772.0" fill="#885057" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="1150.6,732.4 1112.5,754.4 1112.5,787.4 1150.6,765.4" fill="#6b454e" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="1124.0,717.0 1150.6,732.4 1112.5,754.4 1085.9,739.0" fill="#a2767c" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="996.3,799.5 1023.0,814.9 984.9,836.9 958.2,821.5" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="958.2,775.3 984.9,790.7 984.9,823.7 958.2,808.3" fill="#885057" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="1023.0,768.7 984.9,790.7 984.9,823.7 1023.0,801.7" fill="#6b454e" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="996.3,753.3 1023.0,768.7 984.9,790.7 958.2,775.3" fill="#a2767c" fill-opacity="1.00" stroke="#593f49" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="788.6,776.4 849.6,811.6 819.1,829.2 758.1,794.0" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="758.1,763.2 819.1,798.4 819.1,816.0 758.1,780.8" fill="#64748b" fill-opacity="1.00" stroke="#455365" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="849.6,780.8 819.1,798.4 819.1,816.0 849.6,798.4" fill="#515f73" fill-opacity="1.00" stroke="#455365" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="788.6,745.6 849.6,780.8 819.1,798.4 758.1,763.2" fill="#8693a5" fill-opacity="1.00" stroke="#455365" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="417.1,548.7 512.4,603.7 413.3,660.9 318.0,605.9" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="318.0,513.5 413.3,568.5 413.3,647.7 318.0,592.7" fill="#3b6fb6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="512.4,511.3 413.3,568.5 413.3,647.7 512.4,590.5" fill="#335c92" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="417.1,456.3 512.4,511.3 413.3,568.5 318.0,513.5" fill="#668fc6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="365.7,499.2 419.0,530.0 419.0,541.0 365.7,510.2" fill="#2f9e6b" fill-opacity="1.00" stroke="#286a54" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="468.5,501.4 419.0,530.0 419.0,541.0 468.5,512.4" fill="#2b7e5c" fill-opacity="1.00" stroke="#286a54" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="415.2,470.6 468.5,501.4 419.0,530.0 365.7,499.2" fill="#5db38c" fill-opacity="1.00" stroke="#286a54" stroke-width="1.0" stroke-linejoin="round" />
+<line x1="371.4" y1="502.5" x2="371.4" y2="512.4" stroke="#297056" stroke-width="1.4" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="382.8" y1="509.1" x2="382.8" y2="519.0" stroke="#297056" stroke-width="1.4" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="394.2" y1="515.7" x2="394.2" y2="525.6" stroke="#297056" stroke-width="1.4" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="405.7" y1="522.3" x2="405.7" y2="532.2" stroke="#297056" stroke-width="1.4" stroke-opacity="1.00" stroke-linecap="round"/>
+<polygon points="670.5,549.8 739.1,589.4 670.5,629.0 601.9,589.4" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="601.9,514.6 670.5,554.2 670.5,615.8 601.9,576.2" fill="#3b6fb6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="739.1,514.6 670.5,554.2 670.5,615.8 739.1,576.2" fill="#335c92" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="670.5,475.0 739.1,514.6 670.5,554.2 601.9,514.6" fill="#668fc6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="533.3,629.0 601.9,668.6 533.3,708.2 464.7,668.6" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="464.7,593.8 533.3,633.4 533.3,695.0 464.7,655.4" fill="#3b6fb6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="601.9,593.8 533.3,633.4 533.3,695.0 601.9,655.4" fill="#335c92" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="533.3,554.2 601.9,593.8 533.3,633.4 464.7,593.8" fill="#668fc6" fill-opacity="1.00" stroke="#2e507d" stroke-width="1.0" stroke-linejoin="round" />
+<line x1="613.3" y1="560.8" x2="626.7" y2="568.5" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="632.4" y1="571.8" x2="645.7" y2="579.5" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="651.5" y1="582.8" x2="664.8" y2="590.5" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="476.2" y1="640.0" x2="489.5" y2="647.7" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="495.2" y1="651.0" x2="508.6" y2="658.7" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="514.3" y1="662.0" x2="527.6" y2="669.7" stroke="#93b0d7" stroke-width="3" stroke-opacity="1.00" stroke-linecap="round"/>
+<polygon points="811.5,622.4 895.3,670.8 815.3,717.0 731.5,668.6" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="731.5,602.6 815.3,651.0 815.3,703.8 731.5,655.4" fill="#7a8a1e" fill-opacity="1.00" stroke="#515f29" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="895.3,604.8 815.3,651.0 815.3,703.8 895.3,657.6" fill="#616f25" fill-opacity="1.00" stroke="#515f29" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="811.5,556.4 895.3,604.8 815.3,651.0 731.5,602.6" fill="#97a450" fill-opacity="1.00" stroke="#515f29" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="662.9,712.6 762.0,769.8 697.2,807.2 598.1,750.0" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="598.1,725.8 697.2,783.0 697.2,794.0 598.1,736.8" fill="#8a8f98" fill-opacity="1.00" stroke="#5a626c" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="762.0,745.6 697.2,783.0 697.2,794.0 762.0,756.6" fill="#6c737d" fill-opacity="1.00" stroke="#5a626c" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="662.9,688.4 762.0,745.6 697.2,783.0 598.1,725.8" fill="#a4a8af" fill-opacity="1.00" stroke="#5a626c" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="662.9,622.4 762.0,679.6 762.0,745.6 662.9,688.4" fill="#7a8089" fill-opacity="1.00" stroke="#515964" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="767.7,676.3 762.0,679.6 762.0,745.6 767.7,742.3" fill="#616872" fill-opacity="1.00" stroke="#515964" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="668.6,619.1 767.7,676.3 762.0,679.6 662.9,622.4" fill="#979ca3" fill-opacity="1.00" stroke="#515964" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="925.8,719.2 983.0,752.2 925.8,785.2 868.7,752.2" fill="#1f2a37" fill-opacity="0.16" filter="url(#blur)"/>
+<polygon points="868.7,717.0 925.8,750.0 925.8,772.0 868.7,739.0" fill="#b7791f" fill-opacity="1.00" stroke="#73552a" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="983.0,717.0 925.8,750.0 925.8,772.0 983.0,739.0" fill="#8c6326" fill-opacity="1.00" stroke="#73552a" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="925.8,684.0 983.0,717.0 925.8,750.0 868.7,717.0" fill="#c79650" fill-opacity="1.00" stroke="#73552a" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="878.2,695.0 925.8,722.5 925.8,742.3 878.2,714.8" fill="#c0893a" fill-opacity="1.00" stroke="#785e39" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="973.4,695.0 925.8,722.5 925.8,742.3 973.4,714.8" fill="#936e39" fill-opacity="1.00" stroke="#785e39" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="925.8,667.5 973.4,695.0 925.8,722.5 878.2,695.0" fill="#cea365" fill-opacity="1.00" stroke="#785e39" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="878.2,673.0 925.8,700.5 925.8,720.3 878.2,692.8" fill="#c38e43" fill-opacity="1.00" stroke="#79613e" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="973.4,673.0 925.8,700.5 925.8,720.3 973.4,692.8" fill="#957240" fill-opacity="1.00" stroke="#79613e" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="925.8,645.5 973.4,673.0 925.8,700.5 878.2,673.0" fill="#d0a76c" fill-opacity="1.00" stroke="#79613e" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="864.8,651.0 925.8,686.2 925.8,706.0 864.8,670.8" fill="#bb6317" fill-opacity="1.00" stroke="#754925" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="986.8,651.0 925.8,686.2 925.8,706.0 986.8,670.8" fill="#8f5320" fill-opacity="1.00" stroke="#754925" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="925.8,615.8 986.8,651.0 925.8,686.2 864.8,651.0" fill="#ca854a" fill-opacity="1.00" stroke="#754925" stroke-width="1.0" stroke-linejoin="round" />
+<path d="M1245.9,788.5 a18.7,18.7 0 0 1 8.5,-34.0 a25.5,25.5 0 0 1 44.2,-11.9 a20.4,20.4 0 0 1 37.4,15.3 a17.0,17.0 0 0 1 5.1,30.6 Z" fill="#b42318" fill-opacity="0.18" stroke="#b42318" stroke-width="1.6"/>
+<text x="1288.4" y="776.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" text-anchor="middle" fill="#b42318" fill-opacity="1.00">Internet</text>
+<path d="M1118.2,714.7 L1128.6,719.2 L1128.6,727.7 Q1128.6,737.5 1118.2,740.7 Q1107.8,737.5 1107.8,727.7 L1107.8,719.2 Z" fill="#b42318" stroke="#f6f8fb" stroke-width="1.5"/>
+<path d="M1113.7,727.7 L1117.6,731.6 L1123.4,723.8" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M990.6,751.0 L1001.0,755.5 L1001.0,764.0 Q1001.0,773.8 990.6,777.0 Q980.2,773.8 980.2,764.0 L980.2,755.5 Z" fill="#b42318" stroke="#f6f8fb" stroke-width="1.5"/>
+<path d="M986.0,764.0 L989.9,767.9 L995.8,760.1" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48.0" y="62.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Ground floor · infrastructure</text>
+<text x="48.0" y="94.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">One isolated lab network behind two router and firewall pairs; Kubernetes for the services, the Spark and two Macs beside it</text>
+<text x="60.0" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">node-a · RTX 5090 (32 GB)</text>
+<text x="60.0" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">node-a · RTX 5090 (32 GB)</text>
+<text x="60.0" y="661.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">GPU node · Kubernetes control plane</text>
+<text x="60.0" y="661.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">GPU node · Kubernetes control plane</text>
+<line x1="60.0" y1="670.0" x2="322.5" y2="670.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M375.2,532.4 L322.5,670.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="375.2" cy="532.4" r="3" fill="#8c959f"/>
+<text x="300.0" y="870.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">node-b · node-c</text>
+<text x="300.0" y="870.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">node-b · node-c</text>
+<text x="300.0" y="891.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">storage workers · replicated Longhorn volumes</text>
+<text x="300.0" y="891.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">storage workers · replicated Longhorn volumes</text>
+<line x1="300.0" y1="900.0" x2="637.5" y2="900.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M513.3,633.8 L637.5,900.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="513.3" cy="633.8" r="3" fill="#8c959f"/>
+<text x="60.0" y="420.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">Kubernetes cluster</text>
+<text x="60.0" y="420.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#3b6fb6" fill-opacity="1.00">Kubernetes cluster</text>
+<text x="60.0" y="441.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">Talos Linux · Flux GitOps · Longhorn</text>
+<text x="60.0" y="441.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">Talos Linux · Flux GitOps · Longhorn</text>
+<line x1="60.0" y1="450.0" x2="330.0" y2="450.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M455.2,491.5 L330.0,450.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="455.2" cy="491.5" r="3" fill="#8c959f"/>
+<text x="60.0" y="462.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">Traefik · external-secrets</text>
+<text x="60.0" y="462.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">Traefik · external-secrets</text>
+<text x="853.4" y="250.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">DGX Spark · GB10, 128 GB</text>
+<text x="853.4" y="250.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">DGX Spark · GB10, 128 GB</text>
+<text x="853.4" y="271.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">not a node: pinned memory budgets</text>
+<text x="853.4" y="271.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">not a node: pinned memory budgets</text>
+<line x1="853.4" y1="280.0" x2="1100.9" y2="280.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M823.4,593.7 L853.4,280.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="823.4" cy="593.7" r="3" fill="#8c959f"/>
+<text x="760.0" y="900.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">M4 Max Mac</text>
+<text x="760.0" y="900.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">M4 Max Mac</text>
+<text x="760.0" y="921.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">agent host · embedders, rerankers, speech</text>
+<text x="760.0" y="921.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">agent host · embedders, rerankers, speech</text>
+<line x1="760.0" y1="930.0" x2="1067.5" y2="930.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M710.0,755.7 L760.0,930.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="710.0" cy="755.7" r="3" fill="#8c959f"/>
+<text x="985.8" y="330.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">gateway iMac (macOS)</text>
+<text x="985.8" y="330.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="750" text-anchor="start" fill="#b7791f" fill-opacity="1.00">gateway iMac (macOS)</text>
+<text x="985.8" y="351.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">MCP concentrator + app MCP servers</text>
+<text x="985.8" y="351.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">MCP concentrator + app MCP servers</text>
+<line x1="985.8" y1="360.0" x2="1240.8" y2="360.0" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.70" stroke-linecap="round"/>
+<path d="M945.8,645.0 L985.8,360.0" fill="none" stroke="#8c959f" stroke-width="1.3" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="945.8" cy="645.0" r="3" fill="#8c959f"/>
+<text x="803.9" y="806.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" text-anchor="middle" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">switch · lab LAN</text>
+<text x="803.9" y="806.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" text-anchor="middle" fill="#57606a" fill-opacity="1.00">switch · lab LAN</text>
+<text x="1148.2" y="691.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">router + firewall · outer</text>
+<text x="1148.2" y="691.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="#b42318" fill-opacity="1.00">router + firewall · outer</text>
+<text x="1020.6" y="806.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">router + firewall · inner</text>
+<text x="1020.6" y="806.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="#b42318" fill-opacity="1.00">router + firewall · inner</text>
+<text x="957.1" y="886.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">transfer zone</text>
+<text x="957.1" y="886.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#b42318" fill-opacity="1.00">transfer zone</text>
+<text x="60.0" y="770.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="none" stroke="#f6f8fb" stroke-width="4" stroke-linejoin="round" stroke-opacity="0.9">lab zone · isolated, no inbound path</text>
+<text x="60.0" y="770.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="start" fill="#b42318" fill-opacity="1.00">lab zone · isolated, no inbound path</text>
+<rect x="48" y="1019" width="22" height="14" rx="3" fill="#3b6fb6"/>
+<text x="78.0" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">cluster node</text>
+<rect x="203.4" y="1019" width="22" height="14" rx="3" fill="#2f9e6b"/>
+<text x="233.4" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">GPU</text>
+<rect x="287.25" y="1019" width="22" height="14" rx="3" fill="#7a8a1e"/>
+<text x="317.2" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">DGX Spark</text>
+<rect x="418.8" y="1019" width="22" height="14" rx="3" fill="#8a8f98"/>
+<text x="448.8" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">M4 Max</text>
+<rect x="526.5" y="1019" width="22" height="14" rx="3" fill="#b7791f"/>
+<text x="556.5" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">gateway iMac</text>
+<line x1="681.9" y1="1026" x2="703.9" y2="1026" stroke="#b42318" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="711.9" y="1030.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">outer and inner boundary</text>
+</svg>

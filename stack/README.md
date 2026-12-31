@@ -7,6 +7,14 @@ The notebook started as a study of one bottleneck, the KV cache of a 32 GB card.
 upwards: the engines below, a gateway that makes boxes into functions, an agent layer that uses them, and the
 identity, data and flow plumbing that lets agents work on my own material. This section is the map.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/stack-overview-dark.svg">
+  <img alt="The lab as a three-level building: a ground floor with an isolated network behind two router and firewall pairs, a three-node Kubernetes cluster, the DGX Spark and the M4 Max; level 1 with the inference engines and the LLM gateway; level 2 with agentgateway, the agents and the cluster applications; beside it the gateway iMac as a tower with the MCP concentrator, joined to level 2 by a bridge." src="../assets/diagrams/stack-overview-light.svg" width="100%">
+</picture>
+
+*The stack as a building. The same map as text is the Mermaid diagram below; one drawing per level sits on the
+[infrastructure](infrastructure.md), [inference](inference.md) and [agents](agents.md) pages.*
+
 ```mermaid
 graph TB
     subgraph HOST["Mac (M4 Max): agent host and helper inference"]
@@ -23,7 +31,7 @@ graph TB
     subgraph L4["Doors"]
         AG["agentgateway (MCP)"]
         KC["Keycloak (identity)"]
-        MAC["Mac MCP concentrator (+ app servers)"]
+        MAC["MCP concentrator on the gateway iMac (+ app servers)"]
     end
     subgraph L3["Knowledge"]
         KA["Knowledge adapters"]
@@ -61,7 +69,7 @@ graph TB
 | 0–1 Engines | Serving engines, quantization, KV cache, speculation, measured to a verdict | [inference](inference.md), [findings](../chronicle/FINDINGS.md) |
 | 1 Models | What runs where, the recipes, what I published | [models](models.md) |
 | 2 Gateway | One endpoint, functions instead of models, guards | [gateway](gateway.md) |
-| 3–4 Agents | The Mac as agent host, Hermes, Coderplus, agentgateway, MCP servers, the Mac concentrator | [agents](agents.md), [Coderplus](coderplus.md) |
+| 3–4 Agents | The M4 Max as agent host, Hermes, Coderplus, agentgateway, MCP servers, the concentrator on the gateway iMac | [agents](agents.md), [Coderplus](coderplus.md) |
 | 3 Data | Knowledge adapters, flows, dmsLogics, the legal-source adapter, what feeds the agents | [knowledge and flows](knowledge-and-flows.md) |
 | Plumbing | Cluster, model supply, identity, n8n, multi-user plan | [infrastructure](infrastructure.md) |
 | Next | What 2027 is for | [outlook](outlook-2027.md) |

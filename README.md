@@ -5,12 +5,21 @@ actually own, and then building what grows on top of it: a gateway that turns bo
 that works on my own material, and the plumbing to run it for more than one person. Everything here is spare-time
 research on my own machines, in my own time, with no work data; it is a notebook, not a product.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/stack-overview-dark.svg">
+  <img alt="The lab as a three-level building: a ground floor with an isolated network behind two router and firewall pairs, a three-node Kubernetes cluster, the DGX Spark and the M4 Max; level 1 with the inference engines and the LLM gateway; level 2 with agentgateway, the agents and the cluster applications; beside it the gateway iMac as a tower with the MCP concentrator, joined to level 2 by a bridge." src="assets/diagrams/stack-overview-light.svg" width="100%">
+</picture>
+
+*The stack as a building: infrastructure on the ground floor, inference on level 1, agents on level 2, and the
+gateway iMac with the Apple-side MCP servers as a tower beside it. Dashed means pilot or 2027 plan. One page per
+level: [infrastructure](stack/infrastructure.md), [inference](stack/inference.md), [agents](stack/agents.md).*
+
 The repository began as one question (what limits a 32 GB card) and became a stack. The map:
 
 ```
 agent host (Mac)     Codex · Claude Code · Hermes · Qwen Code · Coderplus   ← an M4 Max, also a small inference box
 agents and flows     Hermes (own fork) · Coderplus · Temporal · n8n · dmsLogics (document channels)
-doors                agentgateway (MCP) · Keycloak · a Mac MCP concentrator
+doors                agentgateway (MCP) · Keycloak · MCP concentrator on a gateway iMac
 knowledge            knowledge adapters · MCP servers
 inference gateway    LiteLLM (functions, not models) · harness-gateway
 engines              RTX 5090 · DGX Spark · Mac helpers      ← the bulk of the measurements

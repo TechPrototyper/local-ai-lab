@@ -2,6 +2,17 @@
 
 *The bottom of the stack and the original reason for the notebook.*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/level-1-inference-dark.svg">
+  <img alt="Level 1: engines standing on the ground-floor hardware. Qwen4-35B-A3B under vLLM on the RTX 5090, a rotating second model on the DGX Spark, embedders, rerankers and speech on the M4 Max, olah and olah-local as model supply, and LiteLLM with harness-gateway on top. A dashed arc marks the llm-d pilot from the Spark to the RTX." src="../assets/diagrams/level-1-inference-light.svg" width="100%">
+</picture>
+
+*Level 1. Each engine stands on its box: Qwen4 on the RTX in node-a, the rotating second model on the Spark, the
+retrieval and speech helpers on the M4 Max. LiteLLM maps functions to boxes, harness-gateway puts its guards in
+front. llm-d is drawn dashed because it is a vision, not a deployment: disaggregated serving with prefill on the
+Spark (much memory, quick at prefill) and decode on the RTX (quick at decode), a pool that further GPUs could join.
+The [setup sketch](../notes/llm-d-setup-sketch-2026-09-17.md) has the details.*
+
 **Two boxes with opposite bottlenecks.** The [RTX 5090](../nodes/rtx-5090.md) is memory-bound: weights fit, the KV
 cache decides what the card can serve. The [DGX Spark](../nodes/dgx-spark-gb10.md) has memory but is slower, and
 its unified memory is a budget that has to be pinned per service. Every decision in the notebook follows from that

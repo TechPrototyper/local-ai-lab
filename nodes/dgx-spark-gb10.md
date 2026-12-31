@@ -104,7 +104,7 @@ The details are in the [September](../notes/making-it-boring-sep-2026.md) and
   prefix cache keeps a long session fast between turns.
 - **Deep reasoning when the wait is acceptable.** At its highest reasoning
   level this model gets measurably better, at the price of minutes per answer.
-- **Not here any more:** retrieval and audio (on the Mac), and the fast second
+- **Not here any more:** retrieval and audio (on the M4 Max), and the fast second
   opinion (on the RTX 5090, [`nodes/rtx-5090.md`](rtx-5090.md)).
 
 ## Research on the same box
