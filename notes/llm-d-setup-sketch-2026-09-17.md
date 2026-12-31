@@ -37,7 +37,7 @@ Two facts shape everything below:
 
 | Box | Arch | Serving today | Kubernetes? |
 |---|---|---|---|
-| neo26 — RTX 5090, 32 GB | sm120 / amd64 | vLLM Qwen3.8-27B NVFP4-KV, GridBook | yes, the single Talos node |
+| node-a — RTX 5090, 32 GB | sm120 / amd64 | vLLM Qwen3.8-27B NVFP4-KV, GridBook | yes, the single Talos node |
 | DGX Spark GB10, 128 GB unified | sm121 / arm64 | vLLM Qwen3.8-27B, `:8010` | no — Docker host, cannot join a Talos cluster |
 | Mac M4 Max, 64 GB | Apple Silicon | nothing; kind + Docker Desktop available | only as its own kind cluster |
 | CPU (any box) | — | — | as simulator endpoints |
@@ -90,7 +90,7 @@ Deliverable: a page of "what the router actually does", with the
 scorer configuration and one decision trace. This is the part of llm-d that
 no amount of reading replaces.
 
-### Stage 1 — neo26 for real (experiment path, inert until enabled)
+### Stage 1 — node-a for real (experiment path, inert until enabled)
 
 Purpose: the router in front of the production RTX 5090 serve, with a
 measured number for what the extra hop costs.
@@ -101,7 +101,7 @@ measured number for what the extra hop costs.
 - Gateway API + GAIE CRDs on Talos; agentgateway as the inference
   `Gateway` — Traefik stays the ingress, the new Gateway is internal only.
 - `InferencePool` = the existing `vllm-qwen38` Pod (one label added) plus two
-  `llm-d-inference-sim` Pods on CPU. CPU requests on neo26 are at 99 %, so
+  `llm-d-inference-sim` Pods on CPU. CPU requests on node-a are at 99 %, so
   the sim Pods get `100m` each — they are decision fodder, not load.
 - Two measurements, same replay corpus, same 30 runs:
   - **TTFT and p99 latency**: direct to the vLLM Service vs. through
@@ -124,11 +124,11 @@ ships for endpoints that are not Pods.
 
 - `guides/no-kubernetes-deployment`: EPP + Envoy in Docker, endpoints from a
   file of literal addresses. Run it on the Mac (Docker) or on the Spark.
-- Endpoint file: neo26 vLLM (NodePort or the LiteLLM upstream address), Spark
+- Endpoint file: node-a vLLM (NodePort or the LiteLLM upstream address), Spark
   `:8010`, Mac vllm-metal `:8000`. Same model family on all three
   where possible (Qwen3.8-27B on the two NVIDIA boxes; whatever fits MLX on
   the Mac — the router does not care, the `InferenceObjective` does).
-- Alternative inside the cluster: proxy Pods on neo26 for the Spark and the
+- Alternative inside the cluster: proxy Pods on node-a for the Spark and the
   Mac, so the pool is a real `InferencePool`. Cleaner to show, uglier to
   explain; do the file-based one first.
 - Measure: with real, unequal endpoints the load scorer finally has work.

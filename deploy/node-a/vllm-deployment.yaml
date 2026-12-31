@@ -45,7 +45,7 @@ spec:
         prometheus.io/port: "8000"
     spec:
       nodeSelector:
-        kubernetes.io/hostname: neo26
+        kubernetes.io/hostname: node-a
       runtimeClassName: nvidia
       terminationGracePeriodSeconds: 180
       # Cap before load. After a node reboot the gpu-power-limit DaemonSet

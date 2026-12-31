@@ -1,4 +1,4 @@
-# neo26 — the RTX 5090 serving line on Kubernetes
+# node-a — the RTX 5090 serving line on Kubernetes
 
 The production vLLM serve from [`nodes/rtx-5090.md`](../../nodes/rtx-5090.md),
 as the Flux-managed objects that actually run it. The serve *command* and its
@@ -58,7 +58,7 @@ semaphores are a separate layer on top of this
 - First start on a cold cache compiles the sm120 kernels: the startupProbe
   allows 25 minutes for a reason. A warm start is much shorter; the number
   follows once measured.
-- `nodeSelector: kubernetes.io/hostname: neo26` — rename to your node.
+- `nodeSelector: kubernetes.io/hostname: node-a` — rename to your node.
 
 ## What is not in this directory
 

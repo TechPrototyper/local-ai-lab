@@ -31,7 +31,7 @@ spec:
         app: litellm
     spec:
       nodeSelector:
-        kubernetes.io/hostname: neo26
+        kubernetes.io/hostname: node-a
       terminationGracePeriodSeconds: 60
       containers:
       - name: litellm

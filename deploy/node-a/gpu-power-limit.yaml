@@ -30,7 +30,7 @@ spec:
         app: gpu-power-limit
     spec:
       nodeSelector:
-        kubernetes.io/hostname: neo26
+        kubernetes.io/hostname: node-a
       runtimeClassName: nvidia
       tolerations:
       - key: nvidia.com/gpu

@@ -21,7 +21,7 @@ clients (harnesses, IDEs, pipelines)
 LiteLLM  :4000  ── four callbacks on every request ──┐
         │                                            │
         ├─► llm-active ──► vLLM on the RTX 5090      latency tier, primary
-        │                  (../neo26/)               ~60 tok/s single, 262k, NVFP4-KV
+        │                  (../node-a/)               ~60 tok/s single, 262k, NVFP4-KV
         │
         ├─► *-overflow ──► vLLM on the DGX Spark     capacity tier, overflow
         │                  (nodes/dgx-spark-gb10.md) 128 GB unified, 262k

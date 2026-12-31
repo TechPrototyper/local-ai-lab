@@ -6,7 +6,7 @@
 # `fallbacks` block below covers the other case, the RTX being unreachable.
 # Clients only ever ask for the plain name.
 #
-# Hosts: llm-active is the engine switch in ../neo26/; spark and jetson are
+# Hosts: llm-active is the engine switch in ../node-a/; spark and jetson are
 # the other two boxes (nodes/). Replace the example.internal names.
 model_list:
 # --- RTX 5090, latency tier (via the llm-active switch) -------------------
