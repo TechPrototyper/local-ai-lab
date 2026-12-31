@@ -11,7 +11,7 @@ inference functions of the [gateway](gateway.md) over the network. The same mach
 servers described below, and it is also a small inference box: the embedders and rerankers that feed the
 knowledge layer run on it, and in a squeeze so do the speech models. Others use a Mac mini for this role and live
 with weak local inference; the point of an M4 Max is that the host is itself useful for inference. It is the
-reason the Apple ecosystem is reachable at all, and the reason the [concentrator](#the-mac-mcp-concentrator) is
+reason the Apple ecosystem is reachable at all, and the reason the [concentrator](#the-mac-mcp-stack-three-layers) is
 part of the core infrastructure rather than a convenience.
 
 ## Hermes, with a carry-patch line
@@ -51,34 +51,57 @@ an audit log. Authentication, per-tool rules and rate limits are being added as 
 is the [LiteLLM layer](gateway.md)'s job, not the door's. The identity chain that turns a user token into the right agent
 profile is consolidated onto it as well; JWT validation and claim routing are the first step of the [multi-user plan](infrastructure.md#multi-user-plan).
 
-## The Mac MCP concentrator
+## The Mac MCP stack: three layers
 
-Together with agentgateway, the concentrator is a core part of the infrastructure, and it is about to be written
-into the security concept.
+Reaching the tools takes three layers, and it helps to keep their jobs apart.
 
+1. **agentgateway (cluster)** is the only door for all agents: routing today, authentication and policies as they
+   are added.
+2. **The MCP concentrator (on the Mac)** bundles all the Mac's servers under one address and proxies them. Today it
+   is [tbxark/mcp-proxy](https://github.com/TBXark/mcp-proxy) under launchd, started through a small app bundle so
+   that macOS privacy permissions (TCC) attach to one identity, health-checked and auto-repaired by a second launch
+   agent. It sits behind agentgateway, which now talks to it directly. Together with agentgateway it is a core part of
+   the infrastructure and is about to be written into the security concept; access control as a role of the
+   concentrator is that target picture, not what it does today. Today it bundles and proxies.
+3. **The app servers** are the many individual MCP servers, one per application or data source. Each is a child
+   process with AppleScript or file access and no network port of its own, which is why something has to spawn them
+   and give them an HTTP face.
 
-Ten of the servers are macOS-only: OmniFocus, Mail, Calendar and Reminders, Messages, Photos, iCloud Drive,
-DEVONthink and a few of my own. They are child processes with AppleScript access and no network port, so
-something on the Mac has to spawn them and give them an HTTP face. That is a [tbxark/mcp-proxy](https://github.com/TBXark/mcp-proxy)
-instance under launchd, started through a small app bundle so that macOS privacy permissions attach to one
-identity (the part that otherwise silently fails), health-checked and auto-repaired by a second launch agent,
-and reached from the cluster as an external service. agentgateway now talks to it directly.
+The public repo [**mac-mcp-gateway**](https://github.com/TechPrototyper/mac-mcp-gateway) (experimental) contains
+layers 2 and 3 as a pattern you can rebuild: the Mac MCP stack, app servers plus concentrator. Properties of the software
+worth knowing: routes are registered only at start (a dead child stays `404` until a kick), and there is no health
+endpoint of its own; the repo adds a health check with auto-repair, and recommends binding to localhost or putting an
+authenticating gateway in front.
 
-The pattern, without the private parts, is the public repo
-[**mac-mcp-gateway**](https://github.com/TechPrototyper/mac-mcp-gateway) (experimental). Properties of the software worth
-knowing: routes are registered only at start (a dead child stays `404` until a kick), and there is no health endpoint of its own. The repo
-adds a health check with auto-repair, and recommends binding to localhost or putting an authenticating gateway in
-front.
+### The app servers
 
-## MCP servers in use
+On the Mac (layer 3), coupled to personal data and therefore never public as a service:
 
-| Where | Servers | Notes |
+| Server | Purpose | Upstream |
 |---|---|---|
-| Mac | OmniFocus, Calendar/Reminders, Mail, Messages, iCloud Drive, Photos, DEVONthink, a bookkeeping REST server, a link feed for the bookmark pipeline | mostly upstream community servers ([OmniFocus](https://github.com/jqlts1/omnifocus-mcp-enhanced), [Apple Events](https://github.com/FradSer/mcp-server-apple-events), [Apple Mail](https://github.com/patrickfreyer/apple-mail-mcp), [DEVONthink](https://github.com/dvcrn/mcp-server-devonthink)); all coupled to personal data |
-| Cluster | the bookmark system, a document pipeline, a GPU glossary, FPGA tool servers, a geo-services server, a tool-discovery server (tool RAG over a vector collection) | own code, except the FPGA servers, which repackage a vendor bundle |
+| Calendar and Reminders | events and tasks through EventKit | [FradSer/mcp-server-apple-events](https://github.com/FradSer/mcp-server-apple-events) |
+| Mail | search and read mail | [patrickfreyer/apple-mail-mcp](https://github.com/patrickfreyer/apple-mail-mcp) |
+| Messages | read and send iMessages | [carterlasalle/mac_messages_mcp](https://github.com/carterlasalle/mac_messages_mcp) |
+| Photos | read-only photo library | [maximbilan/photos-macos-mcp](https://github.com/maximbilan/photos-macos-mcp) |
+| iCloud Drive | files in a folder tree | [@modelcontextprotocol/server-filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) |
+| OmniFocus | task management | [jqlts1/omnifocus-mcp-enhanced](https://github.com/jqlts1/omnifocus-mcp-enhanced) |
+| DEVONthink | document and note databases | DEVONthink's own MCP server, behind a small compatibility shim; community alternative [dvcrn/mcp-server-devonthink](https://github.com/dvcrn/mcp-server-devonthink) |
+| Bookkeeping | read access to the accounting system | own code |
+| Link feed | links from messages into the bookmark pipeline | own code |
 
-I treat MCP as plumbing, not a product: 310 tools across thirteen collections in September, reachable
-all-or-nothing per collection. That number is the reason the per-tool rules are on the list.
+In the cluster, next to agentgateway:
+
+| Server | Purpose |
+|---|---|
+| Document pipeline | search and handle documents in [dmsLogics](knowledge-and-flows.md#dmslogics-one-document-system-several-channels) (about 70 tools) |
+| Bookmarks | the bookmark and tech-news system |
+| GPU glossary | a hybrid-search glossary with link-graph tools |
+| FPGA tools | two servers around a vendor FPGA toolchain |
+| Geo services | geocoding, routing, tiles |
+| Tool discovery | tool RAG: search over a vector collection of tool descriptions |
+
+I treat MCP as plumbing, not a product: 310 tools across thirteen collections in September, reachable all-or-nothing
+per collection. That number is the reason per-tool policies are on the list.
 
 ## The message bus: deployed, mostly idle
 

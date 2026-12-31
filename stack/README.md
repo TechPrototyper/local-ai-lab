@@ -23,7 +23,7 @@ graph TB
     subgraph L4["Doors"]
         AG["agentgateway (MCP)"]
         KC["Keycloak (identity)"]
-        MAC["Mac MCP concentrator"]
+        MAC["Mac MCP concentrator (+ app servers)"]
     end
     subgraph L3["Knowledge"]
         KA["Knowledge adapters"]
