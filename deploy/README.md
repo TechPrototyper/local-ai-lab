@@ -4,7 +4,7 @@ The lab's production serving line, as Kubernetes objects. Everything in
 [`nodes/`](../nodes/), [`recipes/`](../recipes/) and
 [`containers/`](../containers/) describes *what* runs and *why*; this
 directory is *how it is wired*: the Flux-managed manifests for the RTX 5090
-node (`neo26`) and the two-tier inference gateway in front of it and the GB10.
+node (`node-a`) and the two-tier inference gateway in front of it and the GB10.
 
 These are extracted from the private GitOps repository that Flux reconciles
 against the live cluster — not a mirror of it. The private repo carries dozens
@@ -24,9 +24,8 @@ inference production-grade, with the reasoning kept and the diary cut.
 | Downstream consumers by name | `downstream-worker` | the backpressure pattern is the point, not the tenant |
 | Model names hard-coded in callbacks | env-configurable, same defaults | so the gate is reusable without editing Python |
 
-`neo26` stays. It is the node's hostname label, it is the name used
-throughout this notebook, and a `nodeSelector` without a real key is not a
-reference.
+`node-a` is a neutral label for the RTX node. A `nodeSelector` without a key
+is not a reference, so the label is kept; set it to your node's hostname.
 
 ## Trust boundary
 
@@ -34,7 +33,7 @@ This is a single-operator LAN. The inference gateway in `inference-gateway/`
 is **keyless on purpose**: it is reachable only from inside the cluster
 network, and every caller that can reach it has already been admitted
 somewhere else. Authentication lives at the two places where an identity
-actually enters the system — the API gateway (JWT plan against the IdP) and
+actually enters the system — the gateway (JWT validation against the IdP, now agentgateway) and
 the cell identity chain in `identity/`, which turns a token into exactly one
 profile. Nothing between those hops and the model server re-checks who is
 calling; the model server sees a request, not a person. Keyless-internal is
@@ -51,7 +50,7 @@ regulated perimeter adds on top of this is spelled out in
 - Talos machine config, the Flux bootstrap, the vault and secret-operator
   wiring.
 - The llama.cpp fallback stack (passive, 0 replicas). The `llm-active`
-  switch in `neo26/` shows where it plugs in.
+  switch in `node-a/` shows where it plugs in.
 - Anything with a value that should not leave the house. Every file here was
   reviewed line by line for that before it landed.
 
@@ -60,15 +59,15 @@ regulated perimeter adds on top of this is spelled out in
 ```
 deploy/
 ├── flux-kustomization.yaml     the Flux Kustomization that reconciles this tree
-├── kustomization.yaml          → neo26 + inference-gateway
-├── neo26/                      the RTX 5090 serving line (vLLM on Kubernetes)
+├── kustomization.yaml          → node-a + inference-gateway
+├── node-a/                     the RTX 5090 serving line (vLLM on Kubernetes)
 ├── inference-gateway/          LiteLLM: two boxes, one endpoint, measured routing
 └── identity/                   the cell identity chain, verified with a first cell
                                 (other namespaces; built alone, not from the root)
 ```
 
 Apply order is Flux's business (`dependsOn`, `wait: true`). By hand it is
-`neo26` first — namespace, PVC, power-cap DaemonSet, serve — then the
+`node-a` first — namespace, PVC, power-cap DaemonSet, serve — then the
 gateway. `identity/` lives in the platform's namespaces and is reconciled
 by a different Flux Kustomization in the cluster; it is here because the
 [platform page](../platform/README.md) claims the chain works, and a claim

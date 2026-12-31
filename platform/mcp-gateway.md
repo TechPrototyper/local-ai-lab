@@ -176,7 +176,7 @@ the codebase better than we do.
 
 ## What happened next
 
-*Update, 2026-12-31.* The API gateway did not stay the front door. After the September decision record
+*Update, 2026-12-31.* The API-management gateway did not stay the front door; everything is consolidated onto agentgateway. After the September decision record
 (first gateway in front, agentgateway functional, Kong dismantled), the order of events was:
 
 - 2026-09-10: #3393 merged upstream (a day after it was opened).
@@ -190,9 +190,9 @@ What agentgateway does for us today, and what it does not: MCP federation by pat
 still not merged into one catalogue), `failClosed` and stateful sessions per route, SSE keep-alive, a JSON access
 log that records tool arguments and a correlation id, and a default-deny network policy around it. It is not yet
 doing JWT or OIDC authentication, per-tool CEL rules (the policy is `allow` everywhere), rate limits, LLM
-routing or A2A. The per-user identity chain and the LLM API still sit on the first-generation gateway; moving
-them over is open work, and the multi-user plan ([`infrastructure`](../stack/infrastructure.md#multi-user-plan))
-is the reason to do it.
+routing or A2A. The remaining functions of the old gateway (the per-user identity chain, the LLM API route) are consolidated
+onto agentgateway as well; JWT validation and claim routing there are the first pieces of the
+[multi-user plan](../stack/infrastructure.md#multi-user-plan).
 
 Of the original seven failure modes: #4 (keep-alive) and #7 (chained callback URLs, since agentgateway talks to
 the Mac directly) are closed; #5 and #6 are open until the auth and tool policies are written; #1 to #3 remain

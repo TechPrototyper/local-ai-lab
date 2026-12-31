@@ -3,6 +3,11 @@
 *What I have set out to do next. These are plans, not results; where an item has a measurement behind it, it is
 linked.*
 
+> **Placeholder.** A detailed plan for the agent layer is being written. Its first focus is multi-user, and it makes
+> the message bus (today mostly idle, see [agents](agents.md#the-message-bus-deployed-mostly-idle)) the backbone
+> between agents, connected to Temporal. This page will take the coarse outline from it; sections 3 and 4 below are
+> the current short form.
+
 ## 1. Local and cloud, working together
 
 The default stays: everything local, and a cloud model only through an explicit profile and only through a
@@ -45,5 +50,5 @@ the [multi-user plan](infrastructure.md#multi-user-plan).
 
 ## 5. The unglamorous list
 
-A durable-workflow implementation of the processing chains, a backup target for the local model store, retiring the
-old API gateway, bringing the public Hermes fork up to date, and putting the n8n hook out as a recipe.
+A durable-workflow implementation of the processing chains, a backup target for the local model store, finishing the consolidation onto
+agentgateway, bringing the public Hermes fork up to date, and putting the n8n hook out as a recipe.

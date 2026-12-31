@@ -86,7 +86,7 @@ Honest ledger, as of 2026-09-10. Profiles and the multiplex gateway are
 upstream Hermes features (since v2026.8.x). The cell architecture is
 decided (ADR). **The identity chain is built and verified end to end**
 since 2026-08-20, with a first cell: Keycloak issues a JWT carrying a
-per-user claim; the API gateway validates it against Keycloak's JWKS,
+per-user claim; the gateway validates it against Keycloak's JWKS,
 swaps the bearer for the cell's own key from a dictionary keyed by that
 claim, and rewrites the path to the cell's profile at the multiplex
 gateway — fail-closed at every hop (no claim → no route; unprovisioned
@@ -107,8 +107,7 @@ sits on is in [`deploy/`](../deploy/). Findings will show up in the
 
 ## Update, 2026-12-31
 
-The door changed: the MCP routes moved to agentgateway on 2026-12-29 and the first-generation API gateway is
-being retired ([what happened](mcp-gateway.md#what-happened-next)); the identity chain above still runs on it
-and is the next thing to port. The multi-user plan, with the Apple data plane for several people, is in
+The door changed: agentgateway is the one gateway. The MCP routes moved on 2026-12-29, and the identity chain
+above is consolidated onto it as well ([what happened](mcp-gateway.md#what-happened-next)). The multi-user plan, with the Apple data plane for several people, is in
 [`stack/infrastructure.md`](../stack/infrastructure.md#multi-user-plan). The overview of everything above the
 engines is [`stack/`](../stack/README.md).

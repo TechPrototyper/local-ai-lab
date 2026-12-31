@@ -3,6 +3,17 @@
 *What sits between the model and my own material: the agent, the door in front of the tools, the tools, and a
 frank word about the message bus. Private research; state of 2026-12-31.*
 
+## The Mac as the agent host
+
+Most of the agents do not run in the cluster. They run on a Mac, an M4 Max: Codex, Claude Code, Hermes (a launchd
+gateway), Qwen Code and Coderplus all live there next to the editor and the files they work on, and call the
+inference functions of the [gateway](gateway.md) over the network. The same machine hosts the macOS-only MCP
+servers described below, and it is also a small inference box: the embedders and rerankers that feed the
+knowledge layer run on it, and in a squeeze so do the speech models. Others use a Mac mini for this role and live
+with weak local inference; the point of an M4 Max is that the host is itself useful for inference. It is the
+reason the Apple ecosystem is reachable at all, and the reason the [concentrator](#the-mac-mcp-concentrator) is
+part of the core infrastructure rather than a convenience.
+
 ## Hermes, with a carry-patch line
 
 The general-purpose agent is [Hermes](https://github.com/NousResearch/hermes-agent), used heavily every day. My
@@ -38,12 +49,16 @@ two more, stateful sessions, `failClosed`, SSE keep-alive, a JSON access log wit
 correlation id, a default-deny network policy. A second listener proxies one cloud API with a path allowlist and
 an audit log. What it does **not** do yet: JWT/OIDC authentication, per-tool rules, rate limits, LLM routing
 (that is the [LiteLLM layer](gateway.md)), A2A. The identity chain that turns a user token into the right agent
-profile still runs on the previous gateway; its port is the next step of the [multi-user plan](infrastructure.md#multi-user-plan).
+profile is consolidated onto it as well; JWT validation and claim routing are the first step of the [multi-user plan](infrastructure.md#multi-user-plan).
 
 ## The Mac MCP concentrator
 
-Ten of the servers are macOS-only: OmniFocus, Mail, Calendar and Reminders, Messages, Photos, iCloud Drive, Voice
-Memos, DEVONthink and a few of my own. They are child processes with AppleScript access and no network port, so
+Together with agentgateway, the concentrator is a core part of the infrastructure, and it is about to be written
+into the security concept (the first item there is authentication on the Mac routes).
+
+
+Ten of the servers are macOS-only: OmniFocus, Mail, Calendar and Reminders, Messages, Photos, iCloud Drive,
+DEVONthink and a few of my own. They are child processes with AppleScript access and no network port, so
 something on the Mac has to spawn them and give them an HTTP face. That is a [tbxark/mcp-proxy](https://github.com/TBXark/mcp-proxy)
 instance under launchd, started through a small app bundle so that macOS privacy permissions attach to one
 identity (the part that otherwise silently fails), health-checked and auto-repaired by a second launch agent,
@@ -59,7 +74,7 @@ item of the multi-user plan.
 
 | Where | Servers | Notes |
 |---|---|---|
-| Mac | OmniFocus, Calendar/Reminders, Mail, Messages, Voice Memos, iCloud Drive, Photos, DEVONthink, a bookkeeping REST server, a link feed for the bookmark pipeline | mostly upstream community servers ([OmniFocus](https://github.com/jqlts1/omnifocus-mcp-enhanced), [Apple Events](https://github.com/FradSer/mcp-server-apple-events), [Apple Mail](https://github.com/patrickfreyer/apple-mail-mcp), [DEVONthink](https://github.com/dvcrn/mcp-server-devonthink)); all coupled to personal data |
+| Mac | OmniFocus, Calendar/Reminders, Mail, Messages, iCloud Drive, Photos, DEVONthink, a bookkeeping REST server, a link feed for the bookmark pipeline | mostly upstream community servers ([OmniFocus](https://github.com/jqlts1/omnifocus-mcp-enhanced), [Apple Events](https://github.com/FradSer/mcp-server-apple-events), [Apple Mail](https://github.com/patrickfreyer/apple-mail-mcp), [DEVONthink](https://github.com/dvcrn/mcp-server-devonthink)); all coupled to personal data |
 | Cluster | the bookmark system, a document pipeline, a GPU glossary, FPGA tool servers, a geo-services server, a tool-discovery server (tool RAG over a vector collection) | own code, except the FPGA servers, which repackage a vendor bundle |
 
 I treat MCP as plumbing, not a product: 310 tools across thirteen collections in September, reachable

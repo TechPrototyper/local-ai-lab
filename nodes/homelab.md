@@ -40,7 +40,7 @@ graph TB
 - **Main node (RTX 5090)** — control plane and the cluster's workhorse: the
   fast second-opinion model with vision, plus the LiteLLM gateway that puts
   all inference backends behind one API, addressed by function ([profile](rtx-5090.md)). Also carries the
-  ingress, API management and the multi-user agent gateway.
+  ingress, agentgateway and the multi-user agent gateway.
 - **Two iMac workers** — see below.
 - **Edge node (planned)** — see below.
 - **DGX Spark (GB10)** — the rotating second model (auditor, reviewer, judge), alone on the
