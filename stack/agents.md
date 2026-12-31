@@ -97,7 +97,8 @@ On the gateway iMac (layer 3), coupled to personal data and therefore never publ
 | iCloud Drive | files in a folder tree | [@modelcontextprotocol/server-filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) |
 | OmniFocus | task management | [jqlts1/omnifocus-mcp-enhanced](https://github.com/jqlts1/omnifocus-mcp-enhanced) |
 | DEVONthink | document and note databases | DEVONthink's own MCP server, behind a small compatibility shim; community alternative [dvcrn/mcp-server-devonthink](https://github.com/dvcrn/mcp-server-devonthink) |
-| Bookkeeping | read access to the accounting system | own code |
+| Bookkeeping | read access to an accounting system | own code |
+| [Moneystar](moneystar.md) | money management: accounts, transactions, categories, imports, reports, payments (69 tools) | own code, stdio server used from agent profiles; publication planned |
 | Link feed | links from messages into the bookmark pipeline | own code |
 
 In the cluster, next to agentgateway:

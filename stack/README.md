@@ -70,6 +70,7 @@ graph TB
 | 1 Models | What runs where, the recipes, what I published | [models](models.md) |
 | 2 Gateway | One endpoint, functions instead of models, guards | [gateway](gateway.md) |
 | 3–4 Agents | The M4 Max as agent host, Hermes, Coderplus, agentgateway, MCP servers, the concentrator on the gateway iMac | [agents](agents.md), [Coderplus](coderplus.md) |
+| Apps | Moneystar, a money-management tool built agent-first | [Moneystar](moneystar.md) |
 | 3 Data | Knowledge adapters, flows, dmsLogics, the legal-source adapter, what feeds the agents | [knowledge and flows](knowledge-and-flows.md) |
 | Plumbing | Cluster, model supply, identity, n8n, multi-user plan | [infrastructure](infrastructure.md) |
 | Next | What 2027 is for | [outlook](outlook-2027.md) |
