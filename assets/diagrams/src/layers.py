@@ -143,9 +143,11 @@ def build_inference(theme: str) -> str:
     for (x, y, w, d, h) in [(1.5, 9.0, 5.0, 5.0, 3.0), (8.2, 9.6, 3.6, 3.4, 2.4), (8.2, 2.6, 3.6, 3.4, 2.4),
                             (15.2, 2.4, 4.4, 4.0, 2.2), (15.4, 10.0, 5.2, 3.4, 0.6)]:
         sc.ghost_box("base", x, y, 0, w, d, h, gh, dash="4 4", sw=1.2, fill_op=0.05)
-    for (px, py, z0) in [(1.9, 13.6, 3.0), (6.1, 13.6, 3.0), (6.1, 9.4, 3.0), (8.6, 12.6, 2.4), (11.4, 12.6, 2.4),
-                         (15.6, 6.0, 2.2), (19.2, 6.0, 2.2), (15.8, 13.0, 0.6), (20.2, 13.0, 0.6)]:
-        sc.line("base", P(px, py, z0), P(px, py, Z1), mix(t["inference"], t["shade_light"], 0.1), sw=3.4, op=0.55)
+    for (px, py, z0, pc) in [(1.9, 13.6, 3.0, t["gpu"]), (6.1, 13.6, 3.0, t["gpu"]), (6.1, 9.4, 3.0, t["gpu"]),
+                             (8.6, 12.6, 2.4, t["cluster"]), (11.4, 12.6, 2.4, t["cluster"]),
+                             (15.6, 6.0, 2.2, t["spark"]), (19.2, 6.0, 2.2, t["spark"]), (19.2, 2.8, 2.2, t["spark"]),
+                             (15.8, 13.0, 0.6, t["mac"]), (20.2, 13.0, 0.6, t["mac"])]:
+        sc.line("base", P(px, py, z0), P(px, py, Z1), pc, sw=3.6, op=0.75)
     sc.text("labels", (P(1.5, 14.0, 0)[0] - 18, P(1.5, 14.0, 0)[1] + 4), "node-a · RTX 5090", size=F2, weight=650,
             color=t["muted"], anchor="end")
     sc.text("labels", (P(20.6, 13.4, 0)[0] + 16, P(20.6, 13.4, 0)[1] + 8), "M4 Max", size=F2, weight=650,
@@ -159,7 +161,7 @@ def build_inference(theme: str) -> str:
     ll = sc.box("mid", 0.5, 0.2, z1, 21.0, 1.9, 1.3, t["gateway"])
     hg = sc.box("mid", 0.5, 0.2, z1 + 1.3, 21.0, 1.9, 1.0, mix(t["gateway"], t["agentic"], 0.35), shadow=False)
     # engines
-    e_sp = sc.box("mid", 15.2, 4.4, z1, 4.4, 3.0, 1.8, t["inference"])
+    e_sp = sc.box("mid", 15.2, 3.0, z1, 4.4, 3.6, 1.8, t["inference"])
     gpu_more = sc.ghost_box("mid", 8.2, 4.6, z1 + 0.02, 3.6, 2.8, 1.6, gh, dash="7 5", sw=1.6, fill_op=0.06)
     c1 = sc.cylinder("mid", 9.2, 11.4, z1, 1.0, 1.4, mix(t["inference"], t["infra"], 0.5))
     c2 = sc.cylinder("mid", 10.9, 11.4, z1, 1.0, 1.4, mix(t["inference"], t["infra"], 0.65))
@@ -173,17 +175,17 @@ def build_inference(theme: str) -> str:
     sc.path("top", f"M{a[0]:.1f},{a[1]:.1f} Q{mx:.1f},{my:.1f} {b[0]:.1f},{b[1]:.1f}", stroke=gh, sw=2.6,
             dash="8 6", marker="arrow")
     # face labels on the bands
-    sc.face_text("labels", P(1.2, 2.1, z1 + 0.28), "LITELLM · FUNCTIONS, NOT MODELS", 15, "#ffffff", axis="x",
+    sc.face_text("labels", P(1.2, 2.1, z1 + 0.28), "LITELLM · FUNCTIONS, NOT MODELS", 13, "#ffffff", axis="x",
                  weight=750, letter="0.8")
     sc.face_text("labels", P(1.2, 2.1, z1 + 1.52), "HARNESS-GATEWAY · GUARDS", 13, "#ffffff", axis="x",
                  weight=750, letter="0.8")
 
     # labels
     L = lambda xy, txt, **kw: sc.text("labels", xy, txt, **kw)  # noqa: E731
-    L((e_rtx[0], e_rtx[1] - 4), "Qwen4-35B-A3B", size=F1, weight=800)
-    L((e_rtx[0], e_rtx[1] + 16), "NVFP4 · vLLM", size=F2, weight=600, color=t["muted"])
-    L((e_sp[0], e_sp[1] - 4), "second model", size=F1, weight=800)
-    L((e_sp[0], e_sp[1] + 16), "SGLang / vLLM", size=F2, weight=600, color=t["muted"])
+    L((e_rtx[0], e_rtx[1] - 4), "RTX: Qwen4-35B-A3B", size=F1, weight=800, bg=True)
+    L((e_rtx[0], e_rtx[1] + 16), "NVFP4 · vLLM", size=F2, weight=650, bg=True)
+    L((e_sp[0], e_sp[1] + 14), "Spark", size=F1, weight=800, bg=True)
+    L((e_sp[0], e_sp[1] + 34), "Glimmer · Mistral · Inkling", size=F2, weight=650, bg=True)
     L(((c1[0] + c2[0]) / 2 + 14, c1[1] + 60), "olah · olah-local", size=F2, weight=700)
     L((gpu_more[0], gpu_more[1] - 2), "more GPUs?", size=F2, weight=650, color=t["muted"])
     callout(sc, (mx, my + 14), (60, 236), "llm-d pilot · a vision",
@@ -191,7 +193,8 @@ def build_inference(theme: str) -> str:
     callout(sc, (m_emb[0], m_emb[1] - 6), (P(23, 10, z1)[0] + 40, P(23, 10, z1)[1] - 40), "Mac helpers",
             "4 embedders · 2 rerankers · speech on demand", anchor="start")
     callout(sc, (e_sp[0] + 40, e_sp[1] - 16), (P(23, 0, z1)[0] + 40, P(23, 0, z1)[1] - 40),
-            "rotating slot on the Spark", "Inkling 2 Mini · Mistral 5 Nano · Glimmer 1.5", anchor="start")
+            "rotating slot on the Spark", ["Inkling 2 Mini · Mistral 5 Nano · Glimmer 1.5", "SGLang / vLLM"],
+            anchor="start")
     callout(sc, P(1.5, 12.0, z1 + 1.0), (60, 470), "base model on the RTX",
             "860k tokens per request · vision · own build", anchor="start")
     callout(sc, (c1[0] - 14, c1[1] + 30), (60, 760), "model supply",
@@ -199,7 +202,7 @@ def build_inference(theme: str) -> str:
     # function map panel
     px, py = 1100, 150
     rows = [("local-main · local-code", "RTX · Qwen4", t["inference"]),
-            ("local-review · local-judge", "Spark · second model", t["inference"]),
+            ("local-review · local-judge", "Spark · rotating slot", t["inference"]),
             ("embed · rerank", "Mac helpers", mix(t["inference"], t["mac"], 0.35)),
             ("box being swapped", "honest 503, no stand-in", t["net"])]
     sc.text("labels", (px, py), "functions → boxes", size=F1, weight=800, anchor="start", halo=False)
@@ -285,10 +288,10 @@ def build_agentic(theme: str) -> str:
 
     # labels
     L = lambda xy, txt, **kw: sc.text("labels", xy, txt, **kw)  # noqa: E731
-    L((door[0], door[1] - 8), "agentgateway", size=20, weight=800)
-    L((door[0], door[1] + 14), "the only door", size=F2, weight=650, color=t["muted"])
-    L((blk["know"][0] - 20, blk["know"][1] + 2), "knowledge", size=F1, weight=800)
-    L((blk["know"][0] - 20, blk["know"][1] + 20), "adapters", size=F2, weight=650, color=t["muted"])
+    L((door[0] + 10, door[1] - 8), "agentgateway", size=20, weight=800, bg=True)
+    L((door[0] + 10, door[1] + 14), "the only door", size=F2, weight=650, color=t["muted"], bg=True)
+    L((blk["know"][0] - 34, blk["know"][1] + 8), "knowledge", size=F1, weight=800, bg=True)
+    L((blk["know"][0] - 34, blk["know"][1] + 26), "adapters", size=F2, weight=650, color=t["muted"], bg=True)
     br = P((bx0 + bx1) / 2, 5.4, zb)
     L((br[0] + 4, br[1] - 18), "bridge · MCP", size=F1, weight=800, color=t["door"])
 

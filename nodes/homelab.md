@@ -54,8 +54,9 @@ graph TB
   Notes & Co. to agents via MCP
   ([mac-mcp-gateway](https://github.com/TechPrototyper/mac-mcp-gateway)),
   so cluster-side agents can act on Apple-side data without anything Apple
-  running in the cluster. A third iMac, separate from the two workers below: it
-  stays macOS and never becomes a Talos node.
+  running in the cluster. It is an iMac of its own that runs macOS (launchd
+  services, Time Machine), not one of the two Talos workers below, and it never
+  becomes a Talos node.
 - **M4 Max Mac** — the agent host (Codex, Claude Code, Hermes, Qwen Code,
   Coderplus). Since 2026-11-02 it also serves the helper fleet (embedders,
   rerankers, Whisper) behind the gateway, loaded on demand

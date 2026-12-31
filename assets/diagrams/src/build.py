@@ -104,8 +104,8 @@ def tower(sc: Scene, tx, ty, tw, td, ztop, plates, plate_labels=None, label_size
 
 def build_overview(theme: str) -> str:
     t = THEMES[theme]
-    W, H = 1600, 1290
-    sc = Scene(t, W, H, s=16, ox=600, oy=700,
+    W, H = 1600, 1420
+    sc = Scene(t, W, H, s=16, ox=590, oy=790,
                title="local-ai-lab: the stack as a building (overview)",
                desc=("Isometric overview of the private lab. Ground floor, infrastructure: an isolated network behind "
                      "two router and firewall pairs, a Kubernetes cluster with three nodes (node-a carries the RTX "
@@ -124,18 +124,18 @@ def build_overview(theme: str) -> str:
     Z1, Z2, TH = 15.0, 30.0, 0.9
     A = t["agentic"]
     # ---------------- ground: network
-    network_ground(sc, -2, -2, 40, 17, inset=1.6)
-    cl = P(47.5, 0.0, 0)
-    sc.cloud("top", (cl[0], cl[1] - 60), 32, t["net"], "Internet")
-    g1 = sc.box("mid", 38.8, 0.4, 0, 1.4, 1.8, 1.3, mix(t["net"], t["infra"], 0.55))
-    g2 = sc.box("mid", 37.2, 4.4, 0, 1.4, 1.8, 1.3, mix(t["net"], t["infra"], 0.55))
+    network_ground(sc, -2, -2, 44, 17, inset=2.0)
+    cl = P(50.5, -2.0, 0)
+    sc.cloud("top", (cl[0], cl[1] - 50), 32, t["net"], "Internet")
+    g1 = sc.box("mid", 42.8, 0.6, 0, 1.4, 1.8, 1.3, mix(t["net"], t["infra"], 0.55))
+    g2 = sc.box("mid", 41.3, 9.0, 0, 1.4, 1.8, 1.3, mix(t["net"], t["infra"], 0.55))
     sc.shield("top", (g1[0], g1[1] - 6), 11, t["net"])
     sc.shield("top", (g2[0], g2[1] - 6), 11, t["net"])
     sc.path("base", f"M{cl[0] - 30:.1f},{cl[1] - 44:.1f} L{g1[0]:.1f},{g1[1] + 6:.1f}", stroke=t["net"], sw=2.2)
     sc.path("base", f"M{g1[0]:.1f},{g1[1] + 8:.1f} L{g2[0]:.1f},{g2[1] + 8:.1f}", stroke=t["net"], sw=2.2)
     swc = sc.box("mid", 24.5, 6.6, 0, 3.0, 1.6, 0.7, t["infra"])
     hub = (26.0, 7.4)
-    for (bx, by) in [(6.5, 11.0), (11.5, 11.2), (11.5, 3.8), (19.4, 4.2), (20.4, 11.2), (33.0, 6.8), (37.2, 5.3)]:
+    for (bx, by) in [(6.5, 11.0), (11.5, 11.2), (11.5, 3.8), (19.4, 4.2), (20.4, 11.2), (33.0, 6.8), (41.3, 9.9)]:
         sc.line("base", P(hub[0], hub[1], 0.04), P(bx, by, 0.04), t["line"], sw=1.4, op=0.75)
     rect_outline(sc, "base", 0.5, 0.5, 13.0, 14.5, 0.02, t["cluster"], dash="8 5", sw=1.8, fill_op=0.07)
     na = sc.box("mid", 1.5, 8.5, 0, 5.0, 5.0, 3.4, t["cluster"])
@@ -146,13 +146,15 @@ def build_overview(theme: str) -> str:
     mac = sc.box("mid", 15.0, 9.6, 0, 5.4, 3.6, 0.9, t["mac"])
 
     # ---------------- level 1: inference
-    for (px, py, z0) in [(1.9, 13.1, 3.4), (6.1, 13.1, 3.4), (6.1, 8.9, 3.4), (8.4, 12.6, 2.6), (11.1, 12.6, 2.6),
-                         (15.4, 5.8, 2.4), (19.0, 5.8, 2.4), (15.4, 12.8, 0.9), (20.0, 12.8, 0.9)]:
-        sc.line("mid", P(px, py, z0), P(px, py, Z1), mix(t["inference"], t["shade_light"], 0.1), sw=3, op=0.5)
+    for (px, py, z0, pc) in [(1.9, 13.1, 3.4, t["gpu"]), (6.1, 13.1, 3.4, t["gpu"]), (6.1, 8.9, 3.4, t["gpu"]),
+                             (8.4, 12.6, 2.6, t["cluster"]), (11.1, 12.6, 2.6, t["cluster"]),
+                             (15.4, 5.8, 2.4, t["spark"]), (19.0, 5.8, 2.4, t["spark"]), (19.0, 2.6, 2.4, t["spark"]),
+                             (15.4, 12.8, 0.9, t["mac"]), (20.0, 12.8, 0.9, t["mac"])]:
+        sc.line("mid", P(px, py, z0), P(px, py, Z1), pc, sw=3.4, op=0.7)
     sc.slab("mid", -1.0, -1.0, Z1, 23.0, 16.5, TH, t["inference"])
     z1 = Z1 + TH
     gw = sc.box("mid", 0.5, 0.2, z1, 21.0, 1.9, 1.4, t["gateway"])
-    e_sp = sc.box("mid", 15.0, 3.0, z1, 4.4, 3.4, 1.6, t["inference"])
+    e_sp = sc.box("mid", 15.0, 2.2, z1, 4.4, 4.0, 1.6, t["inference"])
     olah = sc.box("mid", 8.0, 9.6, z1, 3.5, 3.4, 1.0, mix(t["inference"], t["infra"], 0.5))
     e_rtx = sc.box("mid", 1.5, 8.5, z1, 5.0, 5.0, 1.8, t["inference"])
     e_mac = sc.box("mid", 15.0, 9.6, z1, 5.4, 3.6, 1.2, mix(t["inference"], t["mac"], 0.35))
@@ -199,37 +201,55 @@ def build_overview(theme: str) -> str:
     L((na[0] - 112, na[1] + 128), "node-a · RTX 5090", size=F1, weight=700, anchor="end")
     L((na[0] - 112, na[1] + 148), "Kubernetes control plane", size=F2, weight=500, anchor="end", color=t["muted"])
     sc.path("labels", f"M{na[0] - 108:.1f},{na[1] + 122:.1f} L{na[0] - 30:.1f},{na[1] + 46:.1f}", stroke=t["line"], sw=1.3)
-    L((nb[0] - 6, nb[1] + 84), "node-b · node-c", size=F1, weight=700)
-    L((nb[0] - 6, nb[1] + 104), "storage workers", size=F2, weight=500, color=t["muted"])
+    nbl = (na[0] - 112, na[1] + 196)
+    L(nbl, "node-b · node-c", size=F1, weight=700, anchor="end")
+    L((nbl[0], nbl[1] + 20), "storage workers", size=F2, weight=500, anchor="end", color=t["muted"])
+    sc.path("labels", f"M{nbl[0] + 4:.1f},{nbl[1] - 6:.1f} L{nb[0] - 20:.1f},{nb[1] + 40:.1f}", stroke=t["line"], sw=1.3)
     L((sp[0] + 78, sp[1] + 6), "DGX Spark", size=F1, weight=700, anchor="start")
     L((sp[0] + 78, sp[1] + 26), "outside the cluster", size=F2, weight=500, anchor="start", color=t["muted"])
     L((mac[0] + 44, mac[1] + 66), "M4 Max Mac", size=F1, weight=700)
     L((mac[0] + 44, mac[1] + 86), "agent host", size=F2, weight=500, color=t["muted"])
-    L((g1[0] - 20, g1[1] - 30), "router + firewall (outer)", size=F2, weight=700, color=t["net"], anchor="start")
-    L((g2[0] + 24, g2[1] + 26), "router + firewall (inner)", size=F2, weight=700, color=t["net"], anchor="start")
-    il = P(40, 15.5, 0)
+    L((cl[0], cl[1] - 112), "outer router + firewall", size=F2, weight=700, color=t["net"], bg=True)
+    L((cl[0], cl[1] - 92), "at the Internet edge", size=F2, weight=500, color=t["net"], bg=True)
+    L((g2[0] + 26, g2[1] + 30), "inner router + firewall", size=F2, weight=700, color=t["net"], anchor="start",
+      bg=True)
+    tzl = P(44, 13.5, 0)
+    L((tzl[0] + 12, tzl[1] + 6), "transfer zone", size=F2, weight=650, color=t["net"], anchor="start")
+    il = P(44, 15.5, 0)
     L((il[0] - 10, il[1] + 44), "isolated lab network · no inbound path", size=F2, weight=700, color=t["net"],
       anchor="end")
     kz = P(0.5, 14.5, 0)
     L((kz[0] - 16, kz[1] + 2), "Kubernetes cluster", size=F2, weight=700, color=t["cluster"], anchor="end")
     # level 1
-    gf = P(1.6, 2.1, z1 + 0.25)
-    sc.face_text("labels", gf, "LITELLM · HARNESS-GATEWAY", 13, "#ffffff", axis="x", weight=750, letter="0.6")
-    L((e_rtx[0], e_rtx[1] + 2), "Qwen4 · vLLM", size=F1, weight=750)
-    L((e_sp[0] + 6, e_sp[1] + 2), "second model", size=F1, weight=750)
-    L((e_mac[0], e_mac[1] + 2), "embed · rerank", size=F2, weight=700)
-    L((olah[0], olah[1] + 6), "olah", size=F2, weight=700)
-    L((mx + 4, my + 40), "llm-d pilot", size=F2, weight=700, color=t["muted"])
+    L((e_rtx[0], e_rtx[1] - 4), "RTX: Qwen4", size=F1, weight=800, bg=True)
+    L((e_rtx[0], e_rtx[1] + 16), "vLLM", size=F2, weight=650, bg=True)
+    L((e_sp[0] + 6, e_sp[1] - 4), "Spark", size=F1, weight=800, bg=True)
+    L((e_sp[0] + 6, e_sp[1] + 16), "Glimmer · Mistral · Inkling", size=F2, weight=650, bg=True)
+    L((e_mac[0], e_mac[1] + 4), "M4 Max: embed · rerank", size=F2, weight=700, bg=True)
+    L((olah[0], olah[1] + 6), "olah", size=F2, weight=700, bg=True)
+    L((mx + 4, my + 40), "llm-d pilot", size=F2, weight=700, color=t["muted"], bg=True)
+    L((60, 700), "LiteLLM · harness-gateway", size=F1, weight=750, anchor="start", color=t["gateway"], bg=True)
+    L((60, 720), "functions, not models", size=F2, weight=500, anchor="start", color=t["muted"])
+    gb = P(0.5, 2.1, z1 + 0.7)
+    sc.path("labels", f"M{gb[0]:.1f},{gb[1]:.1f} L{60 + 230:.1f},{694:.1f}", stroke=t["line"], sw=1.3)
+    sc.add("labels", f'<circle cx="{gb[0]:.1f}" cy="{gb[1]:.1f}" r="3" fill="{t["line"]}"/>')
     # level 2
-    L((flows[1][0] - 20, flows[1][1] - 34), "Temporal · dmsLogics · CRM", size=F1, weight=750)
-    L(((ident[0][0] + ident[1][0]) / 2, ident[0][1] - 10), "Keycloak · n8n", size=F1, weight=750)
-    L(((data[0][0] + data[1][0]) / 2, data[0][1] + 8), "knowledge · legal", size=F1, weight=750)
-    L((mcpc[0], mcpc[1] + 6), "cluster MCP servers", size=F2, weight=700)
-    L((door[0], door[1] - 8), "agentgateway", size=19, weight=800)
-    L((door[0], door[1] + 14), "the only door", size=F2, weight=600, color=t["muted"])
-    L((host[0] + 10, host[1] + 6), "agents (M4 Max)", size=F1, weight=750)
+    def lead(target, at, title, anchor="start"):
+        L(at, title, size=F1, weight=750, anchor=anchor, bg=True)
+        w = len(title) * F1 * 0.6
+        ex = at[0] + (w if anchor == "start" else 0) if anchor == "start" else at[0] - w
+        ex = at[0] - 8 if anchor == "start" else at[0] + 8
+        sc.path("labels", f"M{target[0]:.1f},{target[1]:.1f} L{ex:.1f},{at[1] - 6:.1f}", stroke=t["line"], sw=1.3)
+        sc.add("labels", f'<circle cx="{target[0]:.1f}" cy="{target[1]:.1f}" r="3" fill="{t["line"]}"/>')
+    lead(flows[1], (flows[1][0] - 40, flows[1][1] - 90), "Temporal · dmsLogics · Twenty CRM", anchor="end")
+    lead(((ident[0][0] + ident[1][0]) / 2, ident[0][1]), (ident[1][0] + 60, ident[1][1] - 70), "Keycloak · n8n")
+    lead(((data[0][0] + data[1][0]) / 2, data[0][1]), (60, 480), "knowledge · legal adapters")
+    lead(mcpc, (60, 530), "cluster MCP servers")
+    L((door[0], door[1] - 8), "agentgateway", size=19, weight=800, bg=True)
+    L((door[0], door[1] + 14), "the only door", size=F2, weight=600, color=t["muted"], bg=True)
+    L((host[0] + 10, host[1] + 8), "agents on the M4 Max", size=F1, weight=750, bg=True)
     pn = P(0.4, 15.0, z2 + 0.5)
-    L((pn[0] - 14, pn[1] + 4), "NATS · 2027", size=F2, weight=700, color=t["muted"], anchor="end")
+    L((pn[0] - 14, pn[1] + 10), "NATS · 2027", size=F2, weight=700, color=t["muted"], anchor="end", bg=True)
     # tower
     tt = P(tx + tw + 0.25, ty - 0.25, z2 + 1.4)
     L((tt[0] + 18, tt[1] - 4), "gateway iMac (macOS)", size=19, weight=800, anchor="start", color=t["tower"])

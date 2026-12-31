@@ -142,7 +142,7 @@ class Scene:
         )
 
     def text(self, layer, xy, txt, size=16, weight=500, anchor="middle", color=None, halo=True, family=None,
-             italic=False, op=1.0, letter=None):
+             italic=False, op=1.0, letter=None, bg=False):
         color = color or self.t["text"]
         fam = family or FONT
         lines = txt.split("\n") if isinstance(txt, str) else txt
@@ -153,6 +153,11 @@ class Scene:
             ls = f' letter-spacing="{letter}"' if letter else ""
             common = (f'x="{xy[0]:.1f}" y="{y:.1f}" font-family="{fam}" font-size="{size}" font-weight="{weight}" '
                       f'text-anchor="{anchor}"{style}{ls}')
+            if bg:
+                w = len(ln) * size * (0.54 if weight >= 650 else 0.5) + 14
+                x0 = xy[0] - w / 2 if anchor == "middle" else (xy[0] - 7 if anchor == "start" else xy[0] - w + 7)
+                out.append(f'<rect x="{x0:.1f}" y="{y - size * 0.95:.1f}" width="{w:.1f}" height="{size * 1.3:.1f}" '
+                           f'rx="5" fill="{self.t["halo"]}" fill-opacity="0.82"/>')
             if halo:
                 out.append(f'<text {common} fill="none" stroke="{self.t["halo"]}" stroke-width="4" '
                            f'stroke-linejoin="round" stroke-opacity="0.9">{escape(ln)}</text>')
