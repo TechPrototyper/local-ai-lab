@@ -85,9 +85,9 @@ deployed).
 14. **[Coderplus: pair comparison v2](../stack/coderplus.md)** (2026-12-29/30): the same coder with two
     different auditors on hidden-test tasks, 98.7 % against 96.5 %, and the audit replay where the picture
     reverses. Harness v2, v2.1 and v2.2 with every new switch off.
-15. **[Glimmer 1.5, recipe in progress](../stack/models.md#glimmer-15-recipe-in-progress)** (2026-12-30/31):
-    placeholder chapter. Carrier, drafter and the refusal-steering method are named; the numbers follow with the
-    last measurement.
+15. **[Glimmer 1.5 on the Spark](../notes/glimmer-15-on-the-spark-2026-12-31.md)** (2026-12-30/31): my own
+    quantization builds only tie the vendor's, a community weight-only build is the carrier, Meta's drafter runs
+    unchanged, and refusal steering works as a one-sided runtime clamp. Numbers for every step.
 16. **[The stack from inference upwards](../stack/README.md)** (2026-12-31): the map of everything above the
     engines: gateway, agents, MCP, flows, model supply, identity, multi-user plan and the 2027 outlook.
 

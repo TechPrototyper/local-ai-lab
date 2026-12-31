@@ -90,7 +90,7 @@ repeated.
 ## Next
 
 - A capability suite, Mistral against Inkling: German, tool-call chains, deep reasoning, reverse engineering.
-- Then the [Glimmer 1.5 recipe](models.md#glimmer-15-recipe-in-progress), already wired as a coder and as an auditor arm.
+- Then the [Glimmer 1.5 chapter](../notes/glimmer-15-on-the-spark-2026-12-31.md), already wired as a coder and as an auditor arm.
 - **Siblings.** Coderplus stays the developer. On a shared core, other agents (research reports, concepts,
   hardware plans, model work) get their own roles; the [gateway](gateway.md) supplies roles, budgets and telemetry.
 - Prompt and rule optimisation from failures with GEPA, a locked grader for the gateway evaluation, and a

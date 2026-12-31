@@ -5,6 +5,7 @@ per change to this repo. Newest first.
 
 | Date | Change | Why | Detail |
 |---|---|---|---|
+| 2026-12-31 | **Glimmer 1.5 chapter written** (`notes/glimmer-15-on-the-spark-2026-12-31.md`), replacing the placeholder in `stack/models.md`. | The measurements behind carrier, drafter and refusal steering are complete; the 1M-token window numbers follow. | [`notes/glimmer-15-on-the-spark-2026-12-31.md`](../notes/glimmer-15-on-the-spark-2026-12-31.md) |
 | 2026-12-31 | **`stack/` and `chronicle/` added; front page turned into a portal.** The stack from inference upwards (models and recipes, gateways, agent layer, Coderplus, knowledge and flows, infrastructure, outlook), the findings and the changelog moved out of the front page, internal handoffs and PR drafts removed, German notes translated, the MCP gateway note brought up to date. | The notebook had grown from one bottleneck into a stack, and the front page still described one box. | [`stack/`](../stack/README.md) · [`chronicle/`](README.md) |
 | 2026-12-31 | **Moneystar page added** (`stack/moneystar.md`): layers, 69-capability contract, what is implemented and what is planned. | A tool built agent-first is the best example of what the agent layer needs from an application. | [`stack/moneystar.md`](../stack/moneystar.md) |
 | 2026-12-29 | MCP routes moved to agentgateway (eighteen routes, path-prefix cut-over, old route kept as fallback). | The gateway that answers six of seven failure modes now carries the traffic. | [`platform/mcp-gateway.md`](../platform/mcp-gateway.md#what-happened-next) |

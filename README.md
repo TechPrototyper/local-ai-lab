@@ -80,8 +80,9 @@ When a result kills a nice idea, the idea stays dead and the numbers stay up.
 The working set, updated 2026-12-31. Items graduate into the [findings](chronicle/FINDINGS.md) when the numbers
 are in.
 
-- **Glimmer 1.5 on the Spark.** Carrier, drafter and the refusal-steering method are chosen; a code-calibration
-  fix and the last measurement are open. [Placeholder chapter](stack/models.md#glimmer-15-recipe-in-progress).
+- **Glimmer 1.5 on the Spark.** Chapter written: carrier, drafter, refusal steering and the tempo regression with its
+  fix. Open: the 256K to 1M window, German drafter, publication of the adapter package.
+  [The chapter](notes/glimmer-15-on-the-spark-2026-12-31.md).
 - **A capability suite for the second model** (German, tool-call chains, deep reasoning, reverse engineering):
   dry run only so far.
 - **Coderplus siblings** on a shared core, after the pair comparison; a central lesson store with confidentiality

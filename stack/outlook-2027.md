@@ -21,7 +21,7 @@ place.
 ## 2. Inference engines
 
 The measurements continue where [the findings](../chronicle/FINDINGS.md) stop: Glimmer 1.5 on the Spark (the
-[recipe chapter](models.md#glimmer-15-recipe-in-progress) follows its last measurement), a capability suite
+[chapter](../notes/glimmer-15-on-the-spark-2026-12-31.md) is written; the 1M-token window numbers follow), a capability suite
 (German, tool-call chains, deep reasoning, reverse engineering) for the second model, drafters for German prose
 (speculation acceptance is the weak spot on every model we tried), perplexity and KL of our builds against BF16, and
 better retrieval recall for the knowledge layer.
