@@ -103,4 +103,12 @@ the API definition with its two flow policies, the multiplex gateway,
 the grants pattern, the five-step runbook and the 401 matrix — is in
 [`deploy/identity/`](../deploy/identity/); the serving side the platform
 sits on is in [`deploy/`](../deploy/). Findings will show up in the
-[main table](../README.md#findings-so-far) as they become measurable.
+[main table](../chronicle/FINDINGS.md) as they become measurable.
+
+## Update, 2026-12-31
+
+The door changed: the MCP routes moved to agentgateway on 2026-12-29 and the first-generation API gateway is
+being retired ([what happened](mcp-gateway.md#what-happened-next)); the identity chain above still runs on it
+and is the next thing to port. The multi-user plan, with the Apple data plane for several people, is in
+[`stack/infrastructure.md`](../stack/infrastructure.md#multi-user-plan). The overview of everything above the
+engines is [`stack/`](../stack/README.md).

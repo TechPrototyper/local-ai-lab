@@ -7,6 +7,12 @@ profile behind one multiplex gateway, resolved from the caller's token. This
 directory is the declarative half of that chain as it runs, verified end to
 end with a first cell since 2026-08-20.
 
+> **Status, 2026-12-31.** The chain below runs as described, on the first-generation API gateway. That
+> gateway is being retired: the MCP routes moved to agentgateway on 2026-12-29
+> ([why and how](../../platform/mcp-gateway.md#what-happened-next)), and porting this chain (JWT validation,
+> claim-to-profile routing, per-cell key swap) to agentgateway is open work. The manifest is kept as the
+> reference for the chain's *logic*; its object type belongs to the old gateway.
+
 ## The chain
 
 ```

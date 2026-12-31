@@ -25,9 +25,9 @@ Seven failure modes, all measured on our own chain between 6 and 9 September:
 
 | # | Failure | Evidence |
 |---|---|---|
-| 1 | No reconnect after upstream loss | A pod restart dropped the `ttp` route out of the table. `404` until the proxy itself was restarted. |
+| 1 | No reconnect after upstream loss | A pod restart dropped one route out of the table. `404` until the proxy itself was restarted. |
 | 2 | No initialize timeout | A synchronous reindex tool blocked the upstream's event loop. The proxy logged `Connecting`, never `Connected`. The route was never mounted, and a rollout restart would not have helped. |
-| 3 | Health lies in both directions | 7 Sep: `status: ok`, serverCount 12, with the route dead. 9 Sep: `degraded, unhealthy: ["ttp"]` with the same route answering 200 and listing 18 tools, upstream idle at 2 millicores. |
+| 3 | Health lies in both directions | 7 Sep: `status: ok`, serverCount 12, with the route dead. 9 Sep: `degraded, unhealthy: ["<route>"]` with the same route answering 200 and listing 18 tools, upstream idle at 2 millicores. |
 | 4 | No SSE keep-alive | Two sessions held open for 300 s, one through the gateway and one direct. **124 bytes each** — the endpoint event and nothing else. |
 | 5 | No authentication | `KEY_LESS`, zero policies. All thirteen collections open to anything on the network. |
 | 6 | No per-tool rules | **310 tools across the thirteen collections** — 73 in the document pipeline, 59 in DEVONthink, 55 in the bookkeeping server. A client holds one collection at a time, and within it, all or nothing. |
@@ -48,22 +48,19 @@ construction.
 
 ## What we already owned, and why it did not help
 
-Two commercial gateways were already deployed. Neither could speak MCP for free.
+Two API gateways were already deployed. Neither could speak MCP for free.
 
-**Gravitee APIM 4.11.25.** The MCP plugins are installed and sitting there:
-`entrypoint-mcp-proxy` 2.2.3, `endpoint-mcp-proxy` 2.2.3, `mcp-tool-server` 2.0.2,
-and a `policy-mcp-acl` 1.0.4 that does exactly the per-tool rules we wanted. All of
-them declare `feature=apim-mcp-proxy-reactor` in their manifests, with classes under
-`com.graviteesource`. The free plugins carry no `feature` line and live under
-`io.gravitee`. The gateway logs `0 licenses synchronized`. Our MCP routes therefore
-run as plain HTTP pass-through — Gravitee is not acting as an MCP gateway at all,
-it is a reverse proxy with a good name.
+**The API-management gateway we ran first.** Its MCP plugins were installed and sitting there:
+an MCP entrypoint, an MCP endpoint, a tool server, and an ACL policy that does exactly the per-tool rules we
+wanted. All of them declared an enterprise feature flag (`apim-mcp-proxy-reactor`) in their manifests; the free
+plugins carry no such line. The gateway logged `0 licenses synchronized`. Our MCP routes therefore ran as plain
+HTTP pass-through: it was a reverse proxy with a good name, not an MCP gateway.
 
 **Kong 3.9.3, community image.** The AI plugins are present (`ai-proxy`,
 `ai-prompt-guard`, the transformers). There is no MCP plugin. Kong's
 [`ai-mcp-proxy`](https://developer.konghq.com/plugins/ai-mcp-proxy/) needs Kong 3.12
 or newer and AI Gateway Enterprise. Moving to Kong OSS would also have cost us the
-admin console and developer portal, which Gravitee ships for free.
+admin console and developer portal that the first gateway shipped for free.
 
 So: two gateways, both with the capability visibly installed or advertised, both
 gating it. That is the state of the commercial market as of September 2026.
@@ -177,16 +174,29 @@ gateway behind a load balancer has this bug and most have not measured it yet. T
 fix being upstream means we get it back with every release, tested by people who know
 the codebase better than we do.
 
-## What this does not solve
+## What happened next
 
-The API gateway stays. Of the ten APIs published on ours, only two are MCP — the other
-eight include LiteLLM and four geo services already running Keycloak-backed JWT plans.
-agentgateway replaces the *aggregator*, not the gateway, and anyone reading this note
-as "one tool replaced everything" is reading it wrong.
+*Update, 2026-12-31.* The API gateway did not stay the front door. After the September decision record
+(first gateway in front, agentgateway functional, Kong dismantled), the order of events was:
 
-Three of our seven are still open on our side: honest health reporting depends on
-metrics we have not wired, per-tool rules depend on a CEL policy we have not written,
-and the Mac adapter is still v0.43.2 with a 49 MB unrotated error log and a launch
-agent that retries a doomed second start every thirty seconds.
+- 2026-09-10: #3393 merged upstream (a day after it was opened).
+- 2026-10-09: Kong scaled to zero replicas. Measured at the time: no routes, no plugins, no consumers.
+- 2026-10-10: agentgateway v1.6.0 rolled out standalone, hot-reloaded flat config, one replica; the live config
+  uses `sseKeepAlive` on its MCP routes.
+- 2026-12-29: **the MCP paths moved to agentgateway**: eighteen routes copied one to one, selected by path
+  prefix at the ingress, with the old host-wide route kept as a fallback so no client URL changed.
 
-Those are ours to fix. This one was everyone's.
+What agentgateway does for us today, and what it does not: MCP federation by path namespacing (collections are
+still not merged into one catalogue), `failClosed` and stateful sessions per route, SSE keep-alive, a JSON access
+log that records tool arguments and a correlation id, and a default-deny network policy around it. It is not yet
+doing JWT or OIDC authentication, per-tool CEL rules (the policy is `allow` everywhere), rate limits, LLM
+routing or A2A. The per-user identity chain and the LLM API still sit on the first-generation gateway; moving
+them over is open work, and the multi-user plan ([`infrastructure`](../stack/infrastructure.md#multi-user-plan))
+is the reason to do it.
+
+Of the original seven failure modes: #4 (keep-alive) and #7 (chained callback URLs, since agentgateway talks to
+the Mac directly) are closed; #5 and #6 are open until the auth and tool policies are written; #1 to #3 remain
+properties of the Mac-side aggregator, whose routes are only registered at start. A dead child stays `404` until
+the service is kicked, and the aggregator listens on the LAN without authentication.
+
+This one was everyone's, and the rest is ours to fix.

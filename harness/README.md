@@ -9,8 +9,9 @@ without falling behind upstream.
 
 The fork lives at
 [**TechPrototyper/hermes-agent**](https://github.com/TechPrototyper/hermes-agent),
-default branch `consolidation`, currently based on **Hermes v0.21.0**
-(2026-08-31). Its README leads with what the fork does that upstream doesn't;
+default branch `consolidation`, last pushed on 2026-08-31 at **Hermes v0.21.0**. The gateway that actually runs is
+at upstream v1.0.2 plus the same patch line (merged 2026-12-11); bringing the public fork up to date is on the
+list. Its README leads with what the fork does that upstream doesn't;
 this report is the engineering story behind it.
 
 ## Upstream: landed
@@ -37,6 +38,9 @@ release. The current set:
 | CP-4 | **kaniko-compatible Docker chmod** | Build-portability fix for the serving images. |
 | CP-5 | **Base-skill reconciliation** | See below — the skills-update problem, solved. |
 | CP-6 | **Microsoft Graph API email adapter** | See below — a whole new gateway channel. |
+
+Two changes since the table was written (2026-12-09): CP-1 now leaves the gateway's functional `local-*` roles
+untouched, and CP-2's cap and cycle refusals ride upstream's own *steer* action instead of a parallel path.
 
 `consolidation = upstream release + carry patches`, verified before it
 becomes the deployed line. Custom settings (config, persona, escalation

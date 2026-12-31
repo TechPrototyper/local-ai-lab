@@ -1,5 +1,6 @@
 ---
-# The identity chain, declaratively: /agents/hermes -> the cell's profile
+# REFERENCE for the first-generation API gateway, which is being retired (2026-12-31); the logic is what
+# carries over to the agentgateway port. The identity chain, declaratively: /agents/hermes -> the cell's profile
 # at the multiplex gateway. This is the one API definition that serves
 # every cell of the specialist; adding a user changes nothing here.
 #
