@@ -1,9 +1,9 @@
 # The edge node: Jetson Orin Nano
 
-> **Status 2026-11-02:** both embedders described below moved to a Mac behind
-> the same gateway names
-> ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)). This
-> page describes the setup until then.
+> **Status 2026-12-31:** the Jetson is an **edge-AI test box with no fixed role**: not a cluster node, free for
+> experiments, and nothing in the cluster depends on it. Both embedders described below moved to a Mac behind the
+> same gateway names on 2026-11-02
+> ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)); the page describes the setup until then.
 
 The lab's smallest box — 8 GB, ARM64, JetPack R36 — with a deliberately
 narrow job: embeddings, always on, off the main GPUs' budgets.
@@ -27,9 +27,9 @@ The division of labor this buys: embedding queries never touch the RTX or
 the GB10, so retrieval stays warm while the big boxes benchmark, reboot,
 or serve at full memory budget. The switch makes the hop free in practice.
 
-## Next role
+## An idea, not a job
 
-The Orin is the designated platform for the lab's **out-of-band management
+The Orin is a candidate platform for an **out-of-band management
 tool** — a controller that watches and manages the inference boxes from
 *outside* their own failure domain. The lab has had exactly the incidents
 that motivate one (PSU transients presenting as driver crashes, earlyoom

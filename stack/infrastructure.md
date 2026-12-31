@@ -20,7 +20,8 @@ A small Kubernetes cluster on [Talos Linux](https://github.com/siderolabs/talos)
 [Longhorn](https://github.com/longhorn/longhorn) volumes, the
 [external-secrets operator](https://github.com/external-secrets/external-secrets) for secrets and
 [Traefik](https://github.com/traefik/traefik) as ingress. The RTX 5090 sits in the main node; the DGX Spark is
-deliberately not a cluster node (explicit memory budgets, no scheduler moving things mid-benchmark). A change to
+deliberately not a cluster node (explicit memory budgets, no scheduler moving things mid-benchmark). A Jetson Orin Nano
+is a free **edge-AI test box** on the LAN with no fixed job in the cluster. A change to
 the lab is a merge request; the `deploy/` directory is a sanitized extract of that repository.
 
 ## Model supply: olah and olah-local

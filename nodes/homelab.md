@@ -24,7 +24,7 @@ graph TB
 
     M4["M4 Max Mac<br/>agent host · helper fleet"]
 
-    JETSON["Jetson Orin Nano<br/>edge tier · embeddings, always on<br/>(nodes/jetson-orin-nano.md)"]
+    JETSON["Jetson Orin Nano<br/>edge-AI test box · no fixed role<br/>(nodes/jetson-orin-nano.md)"]
 
     CLIENTS --> MAIN
     MAIN <--> SW
@@ -61,11 +61,11 @@ graph TB
   Coderplus). Since 2026-11-02 it also serves the helper fleet (embedders,
   rerankers, Whisper) behind the gateway, loaded on demand
   ([note](../notes/functional-routing-and-reviewer-search-2026-11.md)).
-- **Jetson Orin Nano** — the edge tier. Its two embedders moved to the M4 Max on
-  2026-11-02; a small edge LLM stays on standby
-  ([profile](jetson-orin-nano.md)). Also the designated home of the planned
-  out-of-band watcher, which must live outside the failure domain it
-  watches.
+- **Jetson Orin Nano** — an edge-AI test box with no fixed role. It is not a
+  cluster node: it is a plain machine on the LAN, free for experiments with
+  small models on a tiny GPU. It served the two embedders until they moved to
+  the M4 Max on 2026-11-02; since then nothing in the cluster depends on it
+  ([profile](jetson-orin-nano.md)).
 - **High-speed switch** — the reason two-stage retrieval (embed on one box,
   rerank on another) is latency-free in practice.
 
