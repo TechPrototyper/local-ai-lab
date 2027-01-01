@@ -8,12 +8,12 @@ fork, [TechPrototyper/hermes-agent](https://github.com/TechPrototyper/hermes-age
 | | |
 |---|---|
 | Version | upstream v1.0.2 plus six carry patches (merged 2026-12-11) |
-| Mode | a gateway under launchd on the M4 Max, multiplexing 17 profiles; an API server, task dispatch from a board, sub-agents one level deep |
+| Mode | a gateway under launchd on the M4 Max, multiplexing more than a dozen profiles; an API server, task dispatch from a board, sub-agents one level deep |
 | Primary model | `local-main` (Qwen4 on the RTX), window 860,160 tokens |
 | Second model | Glimmer 1.5 on the Spark, window 1,048,576 tokens; chosen explicitly, never a fallback |
 | Helper functions | `local-vision`; `local-summary` for compression, web extraction and session search; `local-fast` for approvals, titles and triage; `local-review` for background review and the skill curator |
 | Compression | starts at 70 % of the window |
-| Usage | about 37,000 sessions and 538,000 messages since April 2026; about 14,000 sessions on `local-main` in December alone |
+| Usage | tens of thousands of sessions and several hundred thousand messages since April 2026 |
 
 Long context is used, not just configured: the largest sessions average more than half a million input tokens per
 call. That only works because the prompt is not filled with tool schemas first

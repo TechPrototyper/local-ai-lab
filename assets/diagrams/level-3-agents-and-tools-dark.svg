@@ -111,8 +111,8 @@
 <path d="M380.0,321.2 L406.0,321.2 L630.0,344.7" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="630.0" cy="344.7" r="3.2" fill="#0d1117" stroke="#6e7b88" stroke-width="1.4"/>
 <text x="370.0" y="413.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="end" fill="#d6499a" fill-opacity="1.00">skill and tool lookup</text>
-<text x="370.0" y="431.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="end" fill="#9aa7b4" fill-opacity="1.00">three bridge tools instead of about</text>
-<text x="370.0" y="449.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="end" fill="#9aa7b4" fill-opacity="1.00">400 schemas: load on demand</text>
+<text x="370.0" y="431.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="end" fill="#9aa7b4" fill-opacity="1.00">three bridge tools instead of</text>
+<text x="370.0" y="449.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="end" fill="#9aa7b4" fill-opacity="1.00">hundreds of schemas: load on demand</text>
 <path d="M380.0,408.6 L406.0,408.6 L738.2,419.7" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="738.2" cy="419.7" r="3.2" fill="#0d1117" stroke="#6e7b88" stroke-width="1.4"/>
 <text x="370.0" y="590.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="end" fill="#14a6a6" fill-opacity="1.00">model functions</text>

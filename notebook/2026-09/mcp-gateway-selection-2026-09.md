@@ -176,7 +176,11 @@ the codebase better than we do.
 
 ## What happened next
 
-*Update, 2026-12-31.* The API-management gateway did not stay the front door; everything is consolidated onto agentgateway. After the September decision record
+*Correction, 2027-01-01.* The update below said that everything is consolidated onto agentgateway. That is the
+direction, not yet the state: the MCP routes run on agentgateway, while the per-user identity chain still runs on the
+API-management gateway, which is being replaced.
+
+*Update, 2026-12-31.* The API-management gateway did not stay the front door; everything is being consolidated onto agentgateway. After the September decision record
 (first gateway in front, agentgateway functional, Kong dismantled), the order of events was:
 
 - 2026-09-10: #3393 merged upstream (a day after it was opened).
@@ -189,8 +193,8 @@ the codebase better than we do.
 What agentgateway does for us today, and what it does not: MCP federation by path namespacing (collections are
 still not merged into one catalogue), `failClosed` and stateful sessions per route, SSE keep-alive, a JSON access
 log that records tool arguments and a correlation id, and a default-deny network policy around it. Authentication,
-per-tool policies and rate limits are being added as part of the security concept. The remaining functions of the old gateway (the per-user identity chain, the LLM API route) are consolidated
-onto agentgateway as well; JWT validation and claim routing there are the first pieces of the
+per-tool policies and rate limits are being added as part of the security concept. The remaining functions of the old gateway (the per-user identity chain, the LLM API route) are being moved
+onto agentgateway as well; until that is done the old gateway keeps running; JWT validation and claim routing there are the first pieces of the
 [multi-user plan](../../stack/roadmap-2027.md#multi-user-first).
 
 Of the original seven failure modes: #4 (keep-alive) and #7 (chained callback URLs, since agentgateway talks to

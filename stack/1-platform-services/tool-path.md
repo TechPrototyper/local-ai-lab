@@ -12,7 +12,7 @@ Reaching a tool takes three layers, and it helps to keep their jobs apart.
 
 | Layer | Where | Job |
 |---|---|---|
-| 1. **agentgateway** | Kubernetes | the only gateway for all agents: routing by path, sessions, access log; authentication and per-tool policies as they are added |
+| 1. **agentgateway** | Kubernetes | the gateway every agent uses to reach a tool: routing by path, sessions, access log; authentication and per-tool policies as they are added |
 | 2. **MCP concentrator** | the gateway iMac | bundles all of that Mac's servers under one address and proxies them |
 | 3. **App MCP servers** | the gateway iMac, or the cluster | one server per application or data source |
 
@@ -60,7 +60,7 @@ why something has to spawn them and give them an HTTP face.
 
 ## MCP is plumbing, not a product
 
-About 400 tools are reachable today. No agent sees 400 schemas: what lands in the prompt is decided one level up, in
+Several hundred tools are reachable today. No agent sees several hundred schemas: what lands in the prompt is decided one level up, in
 [memory and context](../3-agents-and-tools/memory-and-context.md#skill-and-tool-lookup).
 
 ## Next

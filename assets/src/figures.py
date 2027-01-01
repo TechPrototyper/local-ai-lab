@@ -407,16 +407,16 @@ def fig_knowledge(theme):
 def fig_tool_context(theme):
     f = Fig(theme, 1480, 366, "Context economy: tool schemas in the prompt",
             ("Horizontal bars, tokens of the prompt spent on tool definitions in Hermes on 2027-01-01. All schemas up "
-             "front, about 400 tools: about 265 thousand tokens. With tool lookup, three bridge tools plus a listing: "
-             "about 4 thousand tokens. Five to sixteen core tools stay visible; everything else is found by search "
+             "front, several hundred tools: roughly a quarter of a million tokens. With tool lookup, three bridge tools plus a listing: "
+             "a few thousand tokens. A handful of core tools stay visible; everything else is found by search "
              "and described on demand."),
-            "Context economy: 400 tools without 265,000 tokens of schemas",
-            "Hermes, measured from the agent log on 2027-01-01 · tools are found by search and loaded on demand")
-    f.hbars(40, 150, 330, 700, [("every schema in the prompt (≈ 400 tools)", 265000, -1), ("tool lookup: 3 bridge tools + listing", 4000, 0)],
-            290000, lambda v: "≈ " + f"{v:,.0f}".replace(",", " ") + " tokens", highlight=1, bar_h=24, gap=22)
+            "Context economy: hundreds of tools without their schemas in the prompt",
+            "Hermes, orders of magnitude from the agent log on 2027-01-01 · tools are found by search and loaded on demand")
+    f.hbars(40, 150, 390, 640, [("every schema in the prompt (several hundred tools)", 250000, -1), ("tool lookup: 3 bridge tools + listing", 4000, 0)],
+            290000, lambda v: "≈ 250k tokens" if v > 100000 else "a few thousand tokens", highlight=1, bar_h=24, gap=22)
     x = 40
-    facts = [("≈ 98 %", "of the tool-schema cost removed"), ("339 skills", "indexed; full text loaded on demand"),
-             ("2,861 files", "in the local memory tree, about 6k tokens active")]
+    facts = [("≈ 98 %", "of the tool-schema cost removed"), ("hundreds of skills", "indexed; full text loaded on demand"),
+             ("thousands of files", "in the local memory tree, a few thousand tokens active")]
     for i, (big, small) in enumerate(facts):
         f.t_((x + i * 470, 290), big, size=26, weight=750)
         f.t_((x + i * 470, 314), small, size=13.5, muted=True)

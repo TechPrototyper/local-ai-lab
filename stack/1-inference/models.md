@@ -11,7 +11,8 @@ chapters in the [notebook](../../notebook/README.md) are the evidence; this page
 | DGX Spark (GB10, 128 GB unified) | **Glimmer 1.5** (Meta's Muse Glimmer 1.5, 30B dense), Rob Tand's PrismaQuant 5-bit build, refusal-steered, text only | second model since 2027-01-01: judge, reviewer, auditor and second coder, text fallback | [Glimmer 1.5 on the Spark](glimmer-15-on-the-spark.md) |
 | M4 Max | four embedders, two rerankers, speech models when needed | retrieval and audio | [agents and tools](../3-agents-and-tools/README.md#the-m4-max-as-the-agent-host) |
 
-Every model in the lab today is refusal-steered. That is a deliberate choice for private work on my own material,
+Every chat and reasoning model in the lab today is refusal-steered; the embedders, rerankers and speech models are
+used as released. That is a deliberate choice for private work on my own material,
 it is disclosed in every model entry of the gateway, and what it costs is measured and published with each recipe.
 
 ## On standby

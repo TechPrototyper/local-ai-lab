@@ -21,7 +21,7 @@ State of 2027-01-01.*
 
 | Service | Job | State |
 |---|---|---|
-| [agentgateway](https://github.com/agentgateway/agentgateway) | **the tool gateway**: the only gateway in the lab for tools. MCP federation by path, stateful sessions, an access log with agent and correlation id | runs; 20 routes |
+| [agentgateway](https://github.com/agentgateway/agentgateway) | **the tool gateway**: every agent reaches its tools through it. MCP federation by path, stateful sessions, an access log with agent and correlation id | runs; 20 routes |
 | [Keycloak](https://github.com/keycloak/keycloak) | the one identity provider: people, services, one service account per agent | runs; signs people into n8n and the file cloud |
 | [Temporal](https://github.com/temporalio/temporal) | durable execution: the document pipeline runs as workflows | runs; about 3,800 workflow runs in three days |
 | [NATS](https://github.com/nats-io/nats-server) JetStream | message bus | runs, nearly idle; planned as the backbone between agents |
@@ -32,8 +32,8 @@ State of 2027-01-01.*
 ## The tool gateway
 
 Agents reach their tools through agentgateway (Apache-2.0, Linux Foundation), running standalone with a flat,
-hot-reloaded configuration. It is the **only** gateway for tools: the API-management product that used to carry part
-of the traffic is gone, and the identity chain is consolidated onto agentgateway.
+hot-reloaded configuration. It is **taking over** from an API-management gateway that is being replaced: all MCP
+traffic runs through agentgateway since December 2026, and moving the identity chain onto it is work in progress.
 
 What it does today: MCP federation by path namespacing (`/mcp/<collection>`), stateful sessions, fail-closed
 behaviour, SSE keep-alive, a JSON access log with tool arguments and a correlation id, and a default-deny network
@@ -52,7 +52,7 @@ agent's profile, and a service account per agent. Identity has no floor of its o
 | Step | Where | Today |
 |---|---|---|
 | A person or service gets a token | Keycloak | runs |
-| The token selects the agent profile | tool gateway → agent | runs for the first cell |
+| The token selects the agent profile | gateway → agent | runs for the first cell; moving onto agentgateway |
 | Per-tool rules and rate limits | tool gateway | part of the security concept, being added |
 | Person in the path equals person in the token | Mac routes on the concentrator | planned ([roadmap](../roadmap-2027.md#multi-user-first)) |
 | Allowlist per client | LLM gateway | planned |

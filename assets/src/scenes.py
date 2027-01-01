@@ -597,7 +597,7 @@ def build_agents(theme: str, view) -> Scene:
                                          "each with profile, skills, model functions"], A),
         (mem, "agent memory", ["a local, curated context tree", "(ByteRover): queried before a turn,",
                                "curated after it"], A),
-        (look, "skill and tool lookup", ["three bridge tools instead of about", "400 schemas: load on demand"], A),
+        (look, "skill and tool lookup", ["three bridge tools instead of", "hundreds of schemas: load on demand"], A),
         (P(4.0, 11.4, -3.8), "model functions", ["to the LLM gateway"], t["inference"]),
     ]
     right = [
