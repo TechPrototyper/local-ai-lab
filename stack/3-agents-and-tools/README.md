@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/level-3-agents-and-tools-dark.svg">
-  <img alt="The top floor in three zones. Agents: Codex, Claude Code, Hermes, Qwen Code and Coderplus on the M4 Max, and a small block for the first multi-user cells in the cluster. Memory and context: the agent memory (a local curated context tree, ByteRover), skill and tool lookup that loads schemas on demand, and the lesson store of Coderplus. Tool collections: what an agent can reach. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions, an orange one to the tool gateway for tools via MCP." src="../../assets/diagrams/level-3-agents-and-tools-light.svg" width="100%">
+  <img alt="The top floor in three zones. Agents: Codex, Claude Code, Hermes, Qwen Code and Coderplus on the M4 Max, and a small block for the first multi-user cells in the cluster. Memory and context: the agent memory (a local curated context tree, ByteRover), skill and tool lookup that loads schemas on demand, and the lesson store of Coderplus. Tool collections: what an agent can reach; one of them, highlighted, is dmsLogics, the document system, both a tool collection and a retrieval source. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions, an orange one to the tool gateway for tools via MCP." src="../../assets/diagrams/level-3-agents-and-tools-light.svg" width="100%">
 </picture>
 
 ## On this level
@@ -24,7 +24,7 @@ An agent is a model plus tools plus memory plus configuration. The floor is draw
 |---|---|---|
 | **Agents** | who acts? | Codex, Claude Code, Hermes, Qwen Code, Coderplus; each with a profile, skills and a mapping from function to model |
 | **Memory and context** | what lands in the prompt? | what the agent knows permanently, what it loads on demand, what a run taught it |
-| **Tool collections** | what is reachable? | MCP collections as the agent sees them, one path per collection |
+| **Tool collections** | what is reachable? | MCP collections as the agent sees them, one path per collection; the largest application behind them is [dmsLogics](../2-apps-and-data/dmslogics.md), a tool collection and a retrieval source at once |
 
 Two lines leave the floor: **model functions** to the [LLM gateway](../1-inference/gateways.md), and **tools via
 MCP** to the [tool gateway](../1-platform-services/tool-path.md).

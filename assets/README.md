@@ -20,7 +20,7 @@ beside the scene for that reason, and each scene is scaled into the space betwee
 | `diagrams/level-0-infrastructure-*.svg` | hardware, the isolated network, cluster foundations, the backup leaving outbound |
 | `diagrams/level-1-inference-*.svg` | engines on their boxes, standby models, model supply, the LLM gateway, the riser |
 | `diagrams/level-1-platform-services-*.svg` | tool gateway, identity, Temporal, NATS, n8n, stores; the bridge and the tower with its app servers |
-| `diagrams/level-2-apps-and-data-*.svg` | dmsLogics with its channels, Bookmarks, CRM, Moneystar, legal sources, knowledge adapters |
+| `diagrams/level-2-apps-and-data-*.svg` | dmsLogics (case file, fax, post, e-mail, scans, CRM sync, retrieval, MCP), Bookmarks, Moneystar, legal sources, knowledge adapters |
 | `diagrams/level-3-agents-and-tools-*.svg` | agents, memory and context, tool collections |
 
 Reading rules: same height means siblings; pillar colour says what something runs on; teal is "model functions",

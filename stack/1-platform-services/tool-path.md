@@ -51,7 +51,7 @@ why something has to spawn them and give them an HTTP face.
 
 | Server | Purpose |
 |---|---|
-| Document pipeline | search and handle documents in [dmsLogics](../2-apps-and-data/README.md#dmslogics-one-document-system-several-channels) (about 70 tools) |
+| [dmsLogics](../2-apps-and-data/dmslogics.md) | the document system as one tool collection: search and read, cases and case notes, deadlines, outgoing letters, rules, pipeline control (more than seventy tools) |
 | Bookmarks | the bookmark and tech-news system |
 | GPU glossary | a hybrid-search glossary with link-graph tools |
 | FPGA tools | two servers around a vendor FPGA toolchain |

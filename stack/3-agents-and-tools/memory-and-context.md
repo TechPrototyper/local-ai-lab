@@ -23,6 +23,7 @@ There is no central memory service in the lab, and that is deliberate. The test 
 | Skill and tool lookup | the agent | in the agent, when it needs a capability |
 | Lesson store | the developer harness | in every prompt of a run |
 | Tool discovery | a service for all | [platform services](../1-platform-services/README.md) |
+| Document retrieval | an application | [dmsLogics](../2-apps-and-data/dmslogics.md#retrieval-the-archive-as-a-knowledge-source): every document embedded, semantic and hybrid search as MCP tools; runs |
 | Knowledge injection | the gateway | on the model call ([knowledge adapters](../2-apps-and-data/knowledge-adapters.md)); built, switched off |
 
 Claude Code and Codex do not share Hermes' memory. Each agent has its own, and the separate memories are the

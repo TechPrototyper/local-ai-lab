@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 980" width="1720" height="980" role="img" aria-labelledby="t d">
   <title id="t">local-ai-lab, height 3: agents and tools</title>
-  <desc id="d">Isometric view of the top floor in three zones. Agents: Codex, Claude Code, Hermes, Qwen Code and Coderplus, hosted on the M4 Max, with a small block for the first multi-user cells in the cluster. Memory and context: the agent memory, a local curated context tree (ByteRover); skill and tool lookup that loads schemas on demand instead of putting about four hundred tools into the prompt; and the lesson store of the developer harness. Tool collections: what an agent can reach. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions and an orange one to the tool gateway for tools via MCP.</desc>
+  <desc id="d">Isometric view of the top floor in three zones. Agents: Codex, Claude Code, Hermes, Qwen Code and Coderplus, hosted on the M4 Max, with a small block for the first multi-user cells in the cluster. Memory and context: the agent memory, a local curated context tree (ByteRover); skill and tool lookup that loads schemas on demand instead of putting hundreds of tools into the prompt; and the lesson store of the developer harness. Tool collections: what an agent can reach; one of them, highlighted, is dmsLogics, the document system, which is both a tool collection and a retrieval source. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions and an orange one to the tool gateway for tools via MCP.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -65,9 +65,9 @@
 <line x1="811.3" y1="383.8" x2="770.7" y2="407.2" stroke="#6e7b88" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
 <line x1="919.5" y1="446.3" x2="878.9" y2="469.7" stroke="#6e7b88" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
 <polygon points="979.1,558.7 1025.1,585.3 984.5,608.7 938.5,582.2" fill="#000000" fill-opacity="0.45" filter="url(#blur)"/>
-<polygon points="938.5,544.7 984.5,571.2 984.5,590.0 938.5,563.4" fill="#dc5662" fill-opacity="1.00" stroke="#792f36" stroke-width="1.0" stroke-linejoin="round" />
-<polygon points="1025.1,547.8 984.5,571.2 984.5,590.0 1025.1,566.6" fill="#9e3e47" fill-opacity="1.00" stroke="#792f36" stroke-width="1.0" stroke-linejoin="round" />
-<polygon points="979.1,521.2 1025.1,547.8 984.5,571.2 938.5,544.7" fill="#e47b85" fill-opacity="1.00" stroke="#792f36" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="938.5,535.3 984.5,561.9 984.5,590.0 938.5,563.4" fill="#8a70e6" fill-opacity="1.00" stroke="#4c3e7e" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="1025.1,538.4 984.5,561.9 984.5,590.0 1025.1,566.6" fill="#6351a6" fill-opacity="1.00" stroke="#4c3e7e" stroke-width="1.0" stroke-linejoin="round" />
+<polygon points="979.1,511.9 1025.1,538.4 984.5,561.9 938.5,535.3" fill="#a48fec" fill-opacity="1.00" stroke="#4c3e7e" stroke-width="1.0" stroke-linejoin="round" />
 <polygon points="1038.6,593.1 1084.6,619.7 1044.0,643.1 998.0,616.5" fill="#000000" fill-opacity="0.45" filter="url(#blur)"/>
 <polygon points="998.0,579.1 1044.0,605.6 1044.0,624.4 998.0,597.8" fill="#dc5662" fill-opacity="1.00" stroke="#792f36" stroke-width="1.0" stroke-linejoin="round" />
 <polygon points="1084.6,582.2 1044.0,605.6 1044.0,624.4 1084.6,600.9" fill="#9e3e47" fill-opacity="1.00" stroke="#792f36" stroke-width="1.0" stroke-linejoin="round" />
@@ -139,10 +139,15 @@
 <text x="1350.0" y="600.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">acting for one user</text>
 <path d="M1340.0,560.0 L1314.0,560.0 L1184.7,536.9" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1184.7" cy="536.9" r="3.2" fill="#0d1117" stroke="#6e7b88" stroke-width="1.4"/>
-<text x="1350.0" y="634.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#e2622a" fill-opacity="1.00">tool collections</text>
-<text x="1350.0" y="652.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">what an agent can reach,</text>
-<text x="1350.0" y="670.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">one collection per path</text>
-<path d="M1340.0,629.6 L1314.0,629.6 L1100.8,615.0" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1350.0" y="634.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#8a70e6" fill-opacity="1.00">dmsLogics</text>
+<text x="1350.0" y="652.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">the document system as a tool</text>
+<text x="1350.0" y="670.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">collection and a retrieval source</text>
+<path d="M1340.0,629.6 L1314.0,629.6 L981.8,536.9" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="981.8" cy="536.9" r="3.2" fill="#0d1117" stroke="#6e7b88" stroke-width="1.4"/>
+<text x="1350.0" y="704.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#e2622a" fill-opacity="1.00">tool collections</text>
+<text x="1350.0" y="722.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">what an agent can reach,</text>
+<text x="1350.0" y="740.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">one collection per path</text>
+<path d="M1340.0,699.3 L1314.0,699.3 L1100.8,615.0" fill="none" stroke="#6e7b88" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1100.8" cy="615.0" r="3.2" fill="#0d1117" stroke="#6e7b88" stroke-width="1.4"/>
 <text x="1350.0" y="796.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#e2622a" fill-opacity="1.00">tools via MCP</text>
 <text x="1350.0" y="814.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">to the tool gateway</text>

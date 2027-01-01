@@ -29,7 +29,7 @@ check is planned.
 | Height | Area | What it is | Runs on | Page |
 |---|---|---|---|---|
 | 3 | **Agents and tools** | the agents with profile and skills; memory and context; the tool collections an agent can reach | M4 Max, a few cells in the cluster | [3-agents-and-tools](3-agents-and-tools/README.md) |
-| 2 | **Apps and data** | applications that own content: documents, bookmarks, money, legal sources, knowledge | Kubernetes, one app on the Mac | [2-apps-and-data](2-apps-and-data/README.md) |
+| 2 | **Apps and data** | applications that own content: [dmsLogics](2-apps-and-data/dmslogics.md) (documents, case file, fax, post, e-mail), bookmarks, money, legal sources, knowledge | Kubernetes, one app on the Mac | [2-apps-and-data](2-apps-and-data/README.md) |
 | 1 | **Inference** | engines, model supply, and the gateway that turns boxes into functions | RTX 5090 in the cluster, DGX Spark, M4 Max | [1-inference](1-inference/README.md) |
 | 1 | **Platform services** | tool gateway, identity, durable execution, message bus, automation, shared stores | Kubernetes | [1-platform-services](1-platform-services/README.md) |
 | 0 | **Infrastructure** | hardware, the isolated network, cluster foundations, backup | the ground | [0-infrastructure](0-infrastructure/README.md) |

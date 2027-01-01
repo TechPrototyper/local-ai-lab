@@ -9,7 +9,7 @@ content which must not leave the machine can be recognized downstream.
 ## Sources behind the same contract
 
 - **Offline encyclopedias**: Wikipedia and Grokipedia corpora with BM25, dense vectors and a reranker.
-- **Document management**: a personal document archive reachable as a search source.
+- **Document management**: the [dmsLogics](dmslogics.md#retrieval-the-archive-as-a-knowledge-source) archive, reachable as a search source.
 - **Other knowledge bases**: [Bookmarks](README.md#bookmarks), a note application, a vault of linked notes behind a
   read-only API.
 

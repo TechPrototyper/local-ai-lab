@@ -127,7 +127,7 @@ def fig_request_path(theme):
     f.t_((300, y1 - 14), "“local-main”: a function, not a model name", size=13, muted=True)
     # tool lane
     f.node(300, y2, 230, bh, "agentgateway", ("the tool gateway: path routing,", "sessions, access log"), door)
-    f.node(600, y2 - 56, 260, 70, "app MCP servers in the cluster", ("documents · Bookmarks · glossary · …",), t["apps"])
+    f.node(600, y2 - 56, 260, 70, "app MCP servers in the cluster", ("dmsLogics · Bookmarks · glossary · …",), t["apps"])
     f.node(600, y2 + 56, 260, 70, "MCP concentrator", ("on the gateway iMac:", "bundles and proxies"), tow)
     f.node(950, y2 + 56, 300, 70, "app MCP servers on the Mac", ("calendar · mail · photos · tasks ·", "notes · Moneystar · …"), tow)
     f.arrow((230, y1 + 200), (296, y2 + 40), door, sw=2.6, marker="arrow-door")

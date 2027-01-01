@@ -64,7 +64,7 @@ the specialist's profile. The first cell has run end to end since August 2026.
 
 ## Temporal
 
-Temporal (Postgres-backed) runs the [document pipeline](../2-apps-and-data/README.md#dmslogics-one-document-system-several-channels):
+Temporal (Postgres-backed) runs the [document pipeline](../2-apps-and-data/dmslogics.md#the-pipeline):
 intake, duplicate check, OCR ensemble, entity resolution, embedding as a child workflow, rules for cases and
 deadlines. All workers poll, there is no backlog.
 

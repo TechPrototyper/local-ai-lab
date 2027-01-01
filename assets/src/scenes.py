@@ -142,7 +142,7 @@ def build_overview(theme: str, view) -> Scene:
                      "two thirds of the floor (Qwen4 on the RTX, Glimmer 1.5 on the Spark, helpers on the M4 Max, "
                      "model supply, and the LLM gateway that turns boxes into functions) and platform services on one "
                      "third (tool gateway, identity, durable execution, message bus, automation, shared stores). "
-                     "Height 2: apps and data. Height 3: agents and tools, with memory and context. A teal riser "
+                     "Height 2: apps and data, with dmsLogics, the document system, as a labelled block of its own. Height 3: agents and tools, with memory and context. A teal riser "
                      "carries model functions from the LLM gateway up to apps and agents; an orange line carries tool "
                      "calls from the agents down to the tool gateway and across a bridge to the gateway iMac, a tower "
                      "with the MCP concentrator on top and the app MCP servers below. Lock markers show where "
@@ -232,7 +232,8 @@ def build_overview(theme: str, view) -> Scene:
         (mem, "memory and context", ["agent memory · skill and tool", "lookup · lesson store"], None),
         (P(rx, ry, Z2 + 6), "model functions", ["local-main, local-review, …", "from the LLM gateway upwards"],
          t["inference"]),
-        (a_dms, "2 · Apps and data", ["dmsLogics · Bookmarks ·", "Moneystar"], t["apps"]),
+        (P(19.0, 4.6, z2 - 0.4), "2 · Apps and data", ["applications that own content"], t["apps"]),
+        (a_dms, "dmsLogics", ["documents and e-file · fax, post,", "e-mail · RAG source · MCP tools"], t["apps"]),
         (a_kn, "knowledge and legal sources", ["adapters with provenance"], None),
         (e_sp, "1 · Inference", ["Spark: Glimmer 1.5 · RTX: Qwen4", "M4 Max: embedders, rerankers"], t["inference"]),
         (P(3.0, 13.4, z1 + 0.6), "LLM gateway", ["harness-gateway → LiteLLM:", "functions, not models"], t["gateway"]),
@@ -245,7 +246,7 @@ def build_overview(theme: str, view) -> Scene:
     right = [
         (tools, "tool collections", ["what an agent can reach"], None),
         (P(tx_, ty_, Z3 - 4), "tools via MCP", ["agents → tool gateway → apps", "and the gateway iMac"], t["door"]),
-        (a_ms, "Moneystar · CRM · file cloud", ["apps with their own data"], None),
+        (a_ms, "Bookmarks · Moneystar · CRM", ["apps with their own data"], None),
         (ident, "1 · Platform services", ["Keycloak · Temporal · NATS ·", "n8n · shared stores"], t["platform"]),
         (tg, "agentgateway", ["the tool gateway"], t["door"]),
         (cap, "gateway iMac (macOS)", ["MCP concentrator on top,", "app MCP servers below"], t["tower"]),
@@ -497,8 +498,11 @@ def build_apps(theme: str, view) -> Scene:
     sc = Scene(t, W, H, *view,
                title="local-ai-lab, height 2: apps and data",
                desc=("Isometric view of the apps and data floor: applications that own content. dmsLogics, the "
-                     "document system, with four channel blocks in front of it: post and fax automation and scans "
-                     "running, e-mail dashed because it is in development; Twenty CRM kept in sync by dmsLogics; "
+                     "document management system, is the largest block: an electronic case file with case notes "
+                     "sits on top of it, four channel blocks stand in front of it (fax, post, e-mail, scans), an "
+                     "arrow leads to Twenty CRM, which it keeps in sync, a second arrow leads to the knowledge "
+                     "adapters because its documents are a retrieval source, and an orange line from the tool "
+                     "gateway ends at its MCP server; "
                      "Bookmarks; Moneystar, a money-management tool built agent-first; the legal-source adapter with "
                      "its unified data model; knowledge adapters and corpora; a file cloud. Small orange tabs mark "
                      "the apps that bring their own MCP server. A teal riser delivers model functions for OCR, "
@@ -509,11 +513,11 @@ def build_apps(theme: str, view) -> Scene:
            "Applications that own content and data; agents reach them through the tool gateway, they reach models through the riser")
     A = t["apps"]
     sc.slab("mid", 0, 0, -0.8, 21.0, 13.0, 0.8, A)
-    dms = sc.box("mid", 1.0, 1.2, 0, 6.0, 4.6, 2.4, A)
+    dms = sc.box("mid", 1.0, 1.2, 0, 6.0, 4.6, 2.6, A)
+    efile = sc.box("top", 1.6, 1.9, 2.6, 3.4, 3.0, 0.7, mix(A, t["shade_light"], 0.3))
     ch = []
-    for i, nm in enumerate(["post", "fax", "scans"]):
+    for i, nm in enumerate(["fax", "post", "e-mail", "scans"]):
         ch.append(sc.box("mid", 1.0 + i * 1.6, 6.4, 0, 1.3, 1.3, 0.8, mix(A, t["shade_light"], 0.2)))
-    ch.append(sc.ghost_box("mid", 1.0 + 3 * 1.6, 6.4, 0, 1.3, 1.3, 0.8, t["planned"]))
     crm = sc.box("mid", 8.4, 1.2, 0, 3.4, 3.2, 1.4, A)
     sc.line("mid", P(7.0, 2.8, 1.0), P(8.4, 2.8, 1.0), t["line"], sw=2.4, marker="arrow")
     bm = sc.box("mid", 13.2, 1.2, 0, 3.4, 3.2, 1.6, A)
@@ -522,26 +526,29 @@ def build_apps(theme: str, view) -> Scene:
     kn = sc.box("mid", 1.0, 9.2, 0, 8.6, 3.0, 1.0, mix(A, t["shade_light"], 0.12))
     fc = sc.box("mid", 15.0, 6.0, 0, 3.6, 3.0, 1.0, mix(A, t["infra"], 0.35))
     # MCP tabs on apps that bring a server
-    for (x, y, z) in [(6.2, 1.2, 2.4), (15.8, 1.2, 1.6), (19.4, 1.2, 1.9), (12.6, 6.0, 1.7)]:
+    for (x, y, z) in [(6.2, 1.2, 2.6), (15.8, 1.2, 1.6), (19.4, 1.2, 1.9), (12.6, 6.0, 1.7)]:
         sc.box("top", x, y, z, 0.7, 0.7, 0.35, t["door"], shadow=False)
     pipe(sc, "top", [(12.0, 11.4, -4.0), (12.0, 11.4, 0.4), (9.2, 10.4, 0.4)], t["inference"], sw=6, marker="arrow-fn")
     a, b = P(9.6, 11.6, 1.0), P(12.0, 11.4, -2.0)
     sc.path("top", f"M{a[0]:.1f},{a[1]:.1f} Q{b[0] + 60:.1f},{a[1] + 10:.1f} {b[0] + 4:.1f},{b[1]:.1f}", stroke=t["off"],
             sw=2.4, dash="2 5", marker="arrow")
-    pipe(sc, "top", [(19.8, 8.0, 6.0), (19.8, 8.0, 2.6)], t["door"], sw=6, marker="arrow-door")
+    pipe(sc, "top", [(4.2, 5.8, 1.9), (4.2, 8.4, 1.9), (4.2, 10.2, 1.05)], mix(A, t["text"], 0.45), sw=4, marker="arrow")
+    pipe(sc, "top", [(7.6, 0.3, 7.4), (7.6, 0.3, 3.1), (6.9, 1.4, 3.1)], t["door"], sw=6, marker="arrow-door")
     left = [
-        (dms, "dmsLogics", ["one document system, one pipeline:", "OCR ensemble, entities, embedding,",
-                            "rules for cases and deadlines"], A),
-        (ch[0], "channels in", ["post and fax automation · scans;", "dashed: e-mail, in development"], None),
+        (dms, "dmsLogics", ["document management: every document", "goes through one pipeline (OCR,",
+                            "entities, embedding, case rules)"], A),
+        (efile, "electronic case file", ["cases, matters, deadlines and", "case notes; documents linked to them"], A),
+        (ch[0], "channels", ["fax · post · e-mail · scans:", "one pipeline behind all of them"], None),
+        (P(4.2, 8.0, 1.9), "retrieval source", ["every document is embedded:", "semantic and hybrid search, RAG"], A),
         (kn, "knowledge adapters and corpora", ["one read-only contract; every hit", "carries source class and provenance"], A),
         ((a[0] + 6, a[1] + 8), "knowledge injection", ["built, switched off, unmeasured"], t["off"]),
         (P(12.0, 11.4, -3.6), "model functions", ["OCR · tagging · embedding", "from the LLM gateway"], t["inference"]),
     ]
     right = [
-        (P(19.8, 8.0, 5.8), "tools via MCP", ["from the tool gateway"], t["door"]),
+        (P(7.6, 0.3, 7.0), "dmsLogics over MCP", ["more than seventy tools: agents search,", "file, annotate and send"], t["door"]),
+        (crm, "Twenty CRM", ["kept in sync by dmsLogics: documents", "linked to companies and contacts"], A),
         (bm, "Bookmarks", ["link feed → archive → tags →", "embedding; a dated knowledge source"], A),
         (P(20.2, 2.4, 1.9), "Moneystar", ["money management, agent-first:", "OpenAPI · MCP · command line · headless"], A),
-        (crm, "Twenty CRM", ["kept in sync by dmsLogics"], A),
         (fc, "file cloud", ["signed in through Keycloak"], None),
         (P(13.4, 9.0, 1.0), "legal sources", ["unified data model: NeuRIS,", "OpenLegalData, state portals,", "own documents"], A),
     ]
@@ -550,7 +557,7 @@ def build_apps(theme: str, view) -> Scene:
     legend(sc, 48, H - 30, [
         ("solid", A, "application with its own data"), ("solid", t["door"], "brings an MCP server"),
         ("line", t["inference"], "model functions"), ("line", t["door"], "tools via MCP"),
-        ("dashed", t["planned"], "in development"), ("off", t["off"], "built, switched off"),
+        ("off", t["off"], "built, switched off"),
     ])
     return sc
 
@@ -566,9 +573,10 @@ def build_agents(theme: str, view) -> Scene:
                desc=("Isometric view of the top floor in three zones. Agents: Codex, Claude Code, Hermes, Qwen Code "
                      "and Coderplus, hosted on the M4 Max, with a small block for the first multi-user cells in the "
                      "cluster. Memory and context: the agent memory, a local curated context tree (ByteRover); skill "
-                     "and tool lookup that loads schemas on demand instead of putting about four hundred tools into "
+                     "and tool lookup that loads schemas on demand instead of putting hundreds of tools into "
                      "the prompt; and the lesson store of the developer harness. Tool collections: what an agent can "
-                     "reach. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions "
+                     "reach; one of them, highlighted, is dmsLogics, the document system, which is both a tool "
+                     "collection and a retrieval source. Two lines leave the floor downwards: a teal one to the LLM gateway for model functions "
                      "and an orange one to the tool gateway for tools via MCP."))
     P = sc.P
     header(sc, "Height 3 · agents and tools",
@@ -588,7 +596,8 @@ def build_agents(theme: str, view) -> Scene:
     for i in range(3):
         sc.line("mid", P(2.2 + i * 4.0, 4.0, 0.3), P(2.2 + i * 4.0, 5.5, 0.3), t["line"], sw=2, marker="arrow")
     T = mix(A, t["door"], 0.5)
-    tc = [sc.box("mid", 14.0 + (i % 3) * 2.2, 5.6 + (i // 3) * 2.0, 0, 1.7, 1.5, 0.6, T) for i in range(6)]
+    tc = [sc.box("mid", 14.0 + (i % 3) * 2.2, 5.6 + (i // 3) * 2.0, 0, 1.7, 1.5, 0.9 if i == 0 else 0.6,
+                 t["apps"] if i == 0 else T) for i in range(6)]
     sc.line("mid", P(8.4, 7.2, 0.5), P(13.9, 7.2, 0.5), t["door"], sw=2.4, marker="arrow-door")
     pipe(sc, "top", [(4.0, 11.4, 0.4), (4.0, 11.4, -4.2)], t["inference"], sw=6, marker="arrow-fn")
     pipe(sc, "top", [(17.2, 11.4, 0.4), (17.2, 11.4, -4.2)], t["door"], sw=6, marker="arrow-door")
@@ -606,6 +615,7 @@ def build_agents(theme: str, view) -> Scene:
         (cells, "first multi-user cells", ["in the cluster: one specialist", "acting for one user"], None),
         (less, "lesson store", ["Coderplus: pinned lessons plus", "the best matches in every prompt"], A),
         (tc[2], "tool collections", ["what an agent can reach,", "one collection per path"], t["door"]),
+        (tc[0], "dmsLogics", ["the document system as a tool", "collection and a retrieval source"], t["apps"]),
         (P(17.2, 11.4, -3.8), "tools via MCP", ["to the tool gateway"], t["door"]),
     ]
     sc.callouts("left", GL - 30, left, y0=170, y1=H - 80)

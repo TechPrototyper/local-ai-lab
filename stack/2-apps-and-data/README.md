@@ -6,14 +6,15 @@ State of 2027-01-01.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/level-2-apps-and-data-dark.svg">
-  <img alt="The apps and data floor: dmsLogics, the document system, with channel blocks for post, fax and scans and a dashed one for e-mail, which is in development; Twenty CRM kept in sync by dmsLogics; Bookmarks; Moneystar; the legal-source adapter; knowledge adapters and corpora; a file cloud. Orange tabs mark the apps that bring their own MCP server. A teal riser delivers model functions for OCR, tagging and embedding; a dotted line marks knowledge injection, built but switched off." src="../../assets/diagrams/level-2-apps-and-data-light.svg" width="100%">
+  <img alt="The apps and data floor. dmsLogics, the document management system, is the largest block: an electronic case file with case notes on top, channel blocks for fax, post, e-mail and scans in front, an arrow to Twenty CRM, which it keeps in sync, a connector to the knowledge adapters because its documents are a retrieval source, and an orange line from the tool gateway that ends at its MCP server. Beside it: Bookmarks; Moneystar; the legal-source adapter; knowledge adapters and corpora; a file cloud. Orange tabs mark the apps that bring their own MCP server. A teal riser delivers model functions for OCR, tagging and embedding; a dotted line marks knowledge injection, built but switched off." src="../../assets/diagrams/level-2-apps-and-data-light.svg" width="100%">
 </picture>
 
 ## On this level
 
 | Page | What |
 |---|---|
-| this page | dmsLogics and its channels, Bookmarks, the CRM sync |
+| [dmsLogics](dmslogics.md) | document management with an electronic case file, fax, post and e-mail, CRM sync, retrieval, a full MCP tool set |
+| this page | the overview, and Bookmarks |
 | [Moneystar](moneystar.md) | a money-management tool built agent-first |
 | [Legal sources](legal-sources.md) | one adapter family, one unified data model |
 | [Knowledge adapters](knowledge-adapters.md) | one read-only contract for every knowledge source |
@@ -22,7 +23,7 @@ State of 2027-01-01.*
 
 | App | What it is | Agents reach it through | State |
 |---|---|---|---|
-| **dmsLogics** | the document system: several channels in, one pipeline | its own MCP server (about 70 tools) | runs |
+| [**dmsLogics**](dmslogics.md) | document management with an electronic case file; fax, post, e-mail and scans; case notes; retrieval over every document | its own MCP server (more than seventy tools) | runs |
 | **Twenty CRM** | a self-hosted [Twenty](https://github.com/twentyhq/twenty) CRM | kept in sync by dmsLogics | runs |
 | **Bookmarks** | the bookmark and tech-news system | its own MCP server | runs |
 | [**Moneystar**](moneystar.md) | money management: OpenAPI, MCP, command line, headless | its own MCP server (69 tools) | private, publication planned |
@@ -30,23 +31,19 @@ State of 2027-01-01.*
 | [**Knowledge adapters**](knowledge-adapters.md) | corpora, archives and note stores behind one contract | the adapter contract; tools | corpora run; injection is off |
 | File cloud | files, signed in through Keycloak | — | runs |
 
-## dmsLogics: one document system, several channels
+## dmsLogics: the document system
 
-The interesting part of a document system is not storage. It is the **channels** into it. Every channel ends in the
-same pipeline, so a document is handled the same way however it arrived.
+dmsLogics is the largest application on this level and the one most of the rest connects to.
 
-| Channel | State |
+| | |
 |---|---|
-| **Post automation** | running: incoming letters are pulled from a letter-service portal; outgoing letters are ingested and can be sent through the same service |
-| **Fax automation** | running: received faxes are fetched from the fax box, copied, verified and only then deleted at the source; sending exists as a workflow |
-| **Scans** | running: a watcher on the scan share feeds the same pipeline |
-| **E-mail** | **in development**: an ingest workflow and a design exist and it has run on a few messages; it does not count as an automated channel yet |
-| **CRM sync** | running: results are synchronized into Twenty CRM, and documents are linked to company and contact objects |
+| **Documents and case file** | one pipeline for every document; cases, matters, deadlines and case notes on top |
+| **Channels** | fax, post, e-mail and scans |
+| **CRM** | keeps Twenty CRM in sync and links documents to companies and contacts |
+| **Retrieval** | every document is embedded; semantic and hybrid search; a source for RAG |
+| **Agents** | more than seventy MCP tools: search, file, annotate, draft and send |
 
-**The pipeline.** Duplicate check on the text layer → OCR ensemble → entity and sender resolution → embedding → rules
-for cases and deadlines. Targets are a vector database, the CRM and the document archive. Everything runs as
-[Temporal](../1-platform-services/README.md#temporal) workflows. About 3,800 workflow runs in three days is the honest
-size of it: a personal system, not a service.
+→ [dmsLogics in detail](dmslogics.md)
 
 ## Bookmarks
 
