@@ -9,6 +9,8 @@ describes shapes and states, not content. State of 2027-01-01.*
   <img alt="The apps and data floor with dmsLogics as the largest block: an electronic case file on top of it, channel blocks for fax, post, e-mail and scans in front of it, an arrow to Twenty CRM, a connector to the knowledge adapters because its documents are a retrieval source, and an orange line from the tool gateway that ends at its MCP server." src="../../assets/diagrams/level-2-apps-and-data-light.svg" width="100%">
 </picture>
 
+> **Availability.** dmsLogics is not a public repository at the moment, but I am happy to share it. If you are interested, send me a message (for example via GitHub or LinkedIn). In the long run I would like to release the tool as open source.
+
 ## What it does
 
 | Capability | What it means here |

@@ -13,7 +13,7 @@ State of 2027-01-01.*
 
 | Page | What |
 |---|---|
-| [dmsLogics](dmslogics.md) | document management with an electronic case file, fax, post and e-mail, CRM sync, retrieval, a full MCP tool set |
+| [dmsLogics](dmslogics.md) | document management with an electronic case file, fax, post and e-mail, CRM sync, retrieval, a full MCP tool set; not public yet, shared on request, open source planned |
 | this page | the overview, and Bookmarks |
 | [Moneystar](moneystar.md) | a money-management tool built agent-first |
 | [Legal sources](legal-sources.md) | one adapter family, one unified data model |
