@@ -1,89 +1,79 @@
-# Knowledge and flows
+# Height 2 · Apps and data
 
-*How my own material gets to the agents, and how long-running processing is kept alive. Everything here runs
-on private data, so this page describes shapes and states, not content.*
+*Applications that own content and data. Agents reach them through the tool gateway; they reach models through the
+riser. Everything here runs on private data, so these pages describe shapes and states, not content.
+State of 2027-01-01.*
 
-## Knowledge adapters (briefly)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/level-2-apps-and-data-dark.svg">
+  <img alt="The apps and data floor: dmsLogics, the document system, with channel blocks for post, fax and scans and a dashed one for e-mail, which is in development; Twenty CRM kept in sync by dmsLogics; Bookmarks; Moneystar; the legal-source adapter; knowledge adapters and corpora; a file cloud. Orange tabs mark the apps that bring their own MCP server. A teal riser delivers model functions for OCR, tagging and embedding; a dotted line marks knowledge injection, built but switched off." src="../../assets/diagrams/level-2-apps-and-data-light.svg" width="100%">
+</picture>
 
-A knowledge adapter is a uniform, read-only service that the [gateway](../1-inference/gateways.md) can ask for passages. The
-contract is small (search, source list, titles, a taint check) and every hit carries its source class and
-provenance, so that content which must not leave the machine can be recognised downstream. Examples of sources
-behind the same contract:
+## On this level
 
-- **my own world views**: offline encyclopedia corpora (Wikipedia, Grokipedia) with BM25, dense vectors and a
-  reranker; the [knowledge-injection chapter](../../notebook/2026-12/knowledge-injection-2026-12.md) measured a small model
-  going from 10 % to 58 % on SimpleQA with such a library;
-- **document management**: a personal document archive reachable as a search source;
-- **other knowledge bases**: bookmarks, a note app such as DEVONthink, an Obsidian vault (kept as a link graph
-  behind a read-only API).
+| Page | What |
+|---|---|
+| this page | dmsLogics and its channels, Bookmarks, the CRM sync |
+| [Moneystar](moneystar.md) | a money-management tool built agent-first |
+| [Legal sources](legal-sources.md) | one adapter family, one unified data model |
+| [Knowledge adapters](knowledge-adapters.md) | one read-only contract for every knowledge source |
 
-**Build your own source.** A source for your own research, documents you have collected or open official data is
-an adapter like any other: implement the four endpoints, give every hit a source class and a provenance mark, and
-put the source in the class that decides whether its content may ever leave the machine. That is the whole recipe.
+## The apps
 
-Status, honestly: the corpora and the glossary server run; the adapter contract exists; **injection through the
-gateway is switched off and unmeasured** (the only measurement is the earlier prototype: 10.0 % to 22.8 %).
-Private sources answer only when the query names their own case or title.
+| App | What it is | Agents reach it through | State |
+|---|---|---|---|
+| **dmsLogics** | the document system: several channels in, one pipeline | its own MCP server (about 70 tools) | runs |
+| **Twenty CRM** | a self-hosted [Twenty](https://github.com/twentyhq/twenty) CRM | kept in sync by dmsLogics | runs |
+| **Bookmarks** | the bookmark and tech-news system | its own MCP server | runs |
+| [**Moneystar**](moneystar.md) | money management: OpenAPI, MCP, command line, headless | its own MCP server (69 tools) | private, publication planned |
+| [**Legal sources**](legal-sources.md) | public legal sources behind one data model | an MCP server and a CLI | private code |
+| [**Knowledge adapters**](knowledge-adapters.md) | corpora, archives and note stores behind one contract | the adapter contract; tools | corpora run; injection is off |
+| File cloud | files, signed in through Keycloak | — | runs |
 
 ## dmsLogics: one document system, several channels
 
-dmsLogics is my document system, and the interesting part is not storage but the **channels** into it. Every channel
-ends in the same pipeline (text-layer duplicate check, OCR ensemble, entity and sender resolution, embedding,
-rules for cases and deadlines), so a document is handled the same way however it arrived.
+The interesting part of a document system is not storage. It is the **channels** into it. Every channel ends in the
+same pipeline, so a document is handled the same way however it arrived.
 
-| Channel | State on 2026-12-31 |
+| Channel | State |
 |---|---|
-| **Post** | running: incoming letters are pulled from a letter-service portal, outgoing letters are ingested and can be sent through the same service |
-| **Fax** | running: received faxes are fetched from the router's fax box, copied, verified and only then deleted at the source, and enter as scans; sending exists as a workflow |
+| **Post automation** | running: incoming letters are pulled from a letter-service portal; outgoing letters are ingested and can be sent through the same service |
+| **Fax automation** | running: received faxes are fetched from the fax box, copied, verified and only then deleted at the source; sending exists as a workflow |
 | **Scans** | running: a watcher on the scan share feeds the same pipeline |
-| **E-mail** | **in development.** An ingest workflow and a design exist and it has run on a few messages; I do not count it as an automated channel yet |
-| **CRM** | running: results are synchronized into a self-hosted [Twenty](https://github.com/twentyhq/twenty) CRM, which dmsLogics keeps up to date |
+| **E-mail** | **in development**: an ingest workflow and a design exist and it has run on a few messages; it does not count as an automated channel yet |
+| **CRM sync** | running: results are synchronized into Twenty CRM, and documents are linked to company and contact objects |
 
-Everything runs as Temporal workflows (below) with an OCR worker and a vector database behind it. About 3,800 workflow
-runs in the last three days is the honest size of it: a personal system, not a service.
+**The pipeline.** Duplicate check on the text layer → OCR ensemble → entity and sender resolution → embedding → rules
+for cases and deadlines. Targets are a vector database, the CRM and the document archive. Everything runs as
+[Temporal](../1-platform-services/README.md#temporal) workflows. About 3,800 workflow runs in three days is the honest
+size of it: a personal system, not a service.
 
-## A unified model for legal sources
+## Bookmarks
 
-A second adapter family speaks to legal sources. I describe it at the level of design: it is private code, and
-I publish no repository for it yet. It **concentrates only public, clean sources**: [NeuRIS](https://docs.rechtsinformationen.bund.de/) (the federal
-legal information portal), [OpenLegalData](https://de.openlegaldata.io/) and the legal portals of the German
-states. It also has an **import for your own research**: documents you have collected go in through an
-own-documents source with OCR, metadata extraction and provenance per field, and are then found, ranked and merged like
-any other source.
+A link that arrives in a message becomes a dated, searchable record.
 
-The strong part is the **unified data model**. Whatever a source delivers, it becomes one `LegalDocument`: a stable
-identifier, the **ECLI** where there is one, file number, date, court and jurisdiction, document type (case law,
-statute, regulation, commentary, literature), the content split into holding, facts, reasoning, headnotes and full
-text with explicit truncation flags (a cut is never silent), cited laws and cited cases, and a **provenance block
-that says, field by field, which source delivered what**, plus a per-source quality mark. On top of that:
+| Step | What happens |
+|---|---|
+| Link feed | a small server on the Mac hands links from messages to the pipeline |
+| Fetch and archive | the page is fetched and archived |
+| Tagging | a local model (`local-fast`) tags it |
+| Chunking and embedding | text is cut into chunks and embedded |
+| Store | files plus vectors; a web UI and an MCP server on top |
 
-- lookups by ECLI or file number are authoritative; free-text recall only adds context;
-- the same decision from several sources is merged by ECLI, or by court, file number and date when a source has none;
-  commentary and articles are never merged into the decision they discuss;
-- each source sits behind one HTTP contract compatible with the NeuRIS API, so adding a source is writing an adapter;
-- the front end is an MCP server and a CLI, with a local cache (full-text and vector search).
+Today Bookmarks is a single pod with an extractor loop and a cursor. It does **not** use Temporal: there is no status
+per item and nothing can be parked.
 
-Standards, stated only where the code implements them: **ECLI** (identifier, lookup, deduplication) and the
-**NeuRIS API contract**. Akoma Ntoso / LegalDocML is *not* implemented; I would add it as an export rather than as the
-internal model.
+**The plan** is written: one workflow per bookmark, with an identifier derived from the normalized URL, eight steps
+from resolve to finalize, unlimited retries for transient errors, and **parking** for an expired login or a paywall
+until a person decides. The rollout is at least fourteen days of shadow mode with daily parity checks, then a
+switch-over by merge request. What it enables: every bookmark becomes a durable, dated record with provenance, and an
+event tells downstream knowledge consumers that something new exists.
+→ [Roadmap](../roadmap-2027.md#apps-and-data)
 
-## Flows
+## What these apps need from the levels below
 
-**Temporal** (server 1.25, Postgres-backed, in the cluster since early summer) runs the document pipeline: intake
-from scans, mail, fax and a letter-service portal, a duplicate check on the text layer, an OCR ensemble, entity
-resolution, embedding as a child workflow, then rules for cases and deadlines, with targets in a vector database,
-a CRM and a document archive. About 3,800 workflow runs in the last three days, all workers polling, no backlog.
-
-**Bookmarks do not use Temporal.** The bookmark system is a single pod with a web UI, an extractor loop with a
-cursor, and an MCP server: link feed from the Mac → fetch and archive → tagging by a local model → embedding →
-files. Moving it to a workflow is on the list.
-
-**The durable-execution principle** (every chain is a workflow; retries unbounded with backoff; permanent errors
-park and wait for a signal; task queues as per-resource semaphores) is [written down](../1-platform-services/durable-execution.md)
-and decided. **Implementation status: not yet.** The pipeline still uses bounded retries; the durable branch is
-not merged. I keep this line here so nobody reads the principle as a description of what runs.
-
-**n8n** handles glue workflows. It runs the stock image, pinned by digest, with a home-made OIDC login hook
-(see [infrastructure](../0-infrastructure/README.md#n8n-with-single-sign-on)). Argo, Airflow and Flowise are not in use.
-**Nightly guards:** an hourly job reads the existing alarms and judges them in dry-run mode, deliberately without
-write rights.
+- **Model functions** for OCR, tagging and embedding, by function name ([inference](../1-inference/gateways.md)).
+- **Durable execution** so that a chain stops where a service is missing and continues when it is back
+  ([principle](../1-platform-services/durable-execution.md)).
+- **Identity** for people, and the **tool gateway** for agents ([platform services](../1-platform-services/README.md)).
+- **Backup** for everything they hold ([backup](../0-infrastructure/backup.md)).

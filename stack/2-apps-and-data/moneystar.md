@@ -67,7 +67,7 @@ Verified against the code (eight Rust crates in one workspace, 19 database migra
 
 ## Why it is in this notebook
 
-Moneystar is the clearest example in the lab of what the [agent layer](../3-agents-and-tools/README.md) needs from an application: a single
+Moneystar is the clearest example in the lab of what [agents](../3-agents-and-tools/README.md) need from an application: a single
 contract that humans (UI), scripts (OpenAPI) and agents (MCP) all go through, no business logic in the UI, and a
 headless mode that makes it testable by machines. Two Hermes profiles drive it against different local models as part
-of the [model comparisons](../1-inference/models.md). It is one of the "apps and data" in the [map](../README.md).
+of the [model comparisons](../1-inference/models.md). It is one of the apps on [this level](README.md).
