@@ -1,5 +1,9 @@
 # Design principle: processing chains as durable workflows
 
+> **Implementation status (2027-01-01): decided, not yet implemented.** The document pipeline still uses bounded
+> retries. The first chain planned to follow this principle end to end is [Bookmarks](../2-apps-and-data/README.md#bookmarks).
+> Context: [platform services](README.md#temporal).
+
 *As of 2026-10-01 · Status: decided · Applies to every application in the lab
 that calls inference or another service as part of a chain: the document
 pipeline including its CRM sync, the

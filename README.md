@@ -56,7 +56,7 @@ serves a dense 30B model with a 1M-token window. The weights fit either way; the
 → [Inference](stack/1-inference/README.md) · [findings, newest first](notebook/FINDINGS.md)
 
 **Infrastructure.** A small cluster run like a real one: GitOps, admission policies that refuse to delete storage, a
-registry with an image scanner of my own, and a backup chain whose last stage cannot be deleted for thirty days, each
+registry whose images are scanned by two engines through an adapter of my own, and a backup chain whose last stage cannot be deleted for thirty days, each
 stage watched from outside the cluster.
 
 → [Infrastructure](stack/0-infrastructure/README.md) · [the backup chain](stack/0-infrastructure/backup.md)

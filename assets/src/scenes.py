@@ -345,7 +345,7 @@ def build_infra(theme: str, view) -> Scene:
 def build_inference(theme: str, view) -> Scene:
     t = THEMES[theme]
     GL, GR = 380, 390
-    W, H = 1720, 960
+    W, H = 1720, 900
     sc = Scene(t, W, H, *view,
                title="local-ai-lab, height 1: inference",
                desc=("Isometric view of the inference floor. Each engine stands on its box: Glimmer 1.5 under vLLM on "
@@ -372,13 +372,15 @@ def build_inference(theme: str, view) -> Scene:
     hg = sc.box("mid", 0.4, 12.0, Z, 19.0, 1.5, 1.4, mix(t["gateway"], t["shade_dark"], 0.18))
     for (x, tgt) in [(3.1, 9.0), (10.0, 9.2), (17.1, 9.6)]:
         sc.line("mid", P(x, 10.2, 0.6), P(x, tgt, 0.6), t["gateway"], sw=2.4, marker="arrow", op=0.9)
-    pipe(sc, "top", [(9.8, 12.8, 1.4), (9.8, 12.8, 6.5)], t["inference"], sw=6, marker="arrow-fn")
+    pipe(sc, "top", [(1.4, 12.8, 1.4), (1.4, 12.8, 8.5)], t["inference"], sw=6, marker="arrow-fn")
     sc.lock("labels", (P(18.4, 12.8, 1.4)[0], P(18.4, 12.8, 1.4)[1] - 14), 8, t["text"], planned=True)
     # llm-d concept arc
     a, b = P(5.4, 6.0, 1.6), P(14.6, 6.4, 2.0)
     sc.path("top", f"M{a[0]:.1f},{a[1]:.1f} Q{(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2 - 70:.1f} {b[0]:.1f},{b[1]:.1f}",
             stroke=t["planned"], sw=2.2, dash="7 6", marker="arrow")
     left = [
+        (P(1.4, 12.8, 8.0), "model functions", ["the riser to apps and agents;", "nothing above names a model"],
+         t["inference"]),
         (ghosts[0], "standby, not routed", ["Inkling 2 Mini · Mistral 5 Nano ·", "Qwen3.8 Flash-Next"], t["muted"]),
         (e_sp, "DGX Spark · Glimmer 1.5", ["second model: judge, reviewer,", "auditor, text fallback ·",
                                            "1M tokens per request"], t["inference"]),
@@ -388,8 +390,6 @@ def build_inference(theme: str, view) -> Scene:
         (P(0.4, 13.5, 0.7), "harness-gateway", ["stream, tool-call and loop guards", "in front of the proxy"], t["gateway"]),
     ]
     right = [
-        (P(9.8, 12.8, 6.3), "model functions", ["the riser to apps and agents;", "nothing above names a model"],
-         t["inference"]),
         ((P(10, 6.2, 0)[0], (a[1] + b[1]) / 2 - 36), "llm-d concept", ["prefill on the Spark,", "decode on the RTX (not deployed)"],
          t["muted"]),
         (olahl, "model supply", ["olah: Hugging Face mirror ·", "olah-local: own builds, immutable"], None),
@@ -540,10 +540,10 @@ def build_apps(theme: str, view) -> Scene:
     right = [
         (P(19.8, 8.0, 5.8), "tools via MCP", ["from the tool gateway"], t["door"]),
         (bm, "Bookmarks", ["link feed → archive → tags →", "embedding; a dated knowledge source"], A),
-        (ms, "Moneystar", ["money management, agent-first:", "OpenAPI · MCP · command line · headless"], A),
+        (P(20.2, 2.4, 1.9), "Moneystar", ["money management, agent-first:", "OpenAPI · MCP · command line · headless"], A),
         (crm, "Twenty CRM", ["kept in sync by dmsLogics"], A),
         (fc, "file cloud", ["signed in through Keycloak"], None),
-        (P(13.4, 6.4, 1.7), "legal sources", ["unified data model: NeuRIS,", "OpenLegalData, state portals,", "own documents"], A),
+        (P(13.4, 9.0, 1.0), "legal sources", ["unified data model: NeuRIS,", "OpenLegalData, state portals,", "own documents"], A),
     ]
     sc.callouts("left", GL - 30, left, y0=170, y1=H - 80)
     sc.callouts("right", W - GR + 30, right, y0=150, y1=H - 80)

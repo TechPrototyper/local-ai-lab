@@ -126,17 +126,17 @@
 <text x="1340.0" y="559.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">from the tool gateway</text>
 <path d="M1330.0,536.5 L1304.0,536.5 L1061.1,510.3" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1061.1" cy="510.3" r="3.2" fill="#f6f8fb" stroke="#8c959f" stroke-width="1.4"/>
-<text x="1340.0" y="593.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#6d4fc4" fill-opacity="1.00">legal sources</text>
-<text x="1340.0" y="611.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">unified data model: NeuRIS,</text>
-<text x="1340.0" y="629.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">OpenLegalData, state portals,</text>
-<text x="1340.0" y="646.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">own documents</text>
-<path d="M1330.0,588.3 L1304.0,588.3 L931.2,513.4" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="931.2" cy="513.4" r="3.2" fill="#f6f8fb" stroke="#8c959f" stroke-width="1.4"/>
-<text x="1340.0" y="680.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#6d4fc4" fill-opacity="1.00">Moneystar</text>
-<text x="1340.0" y="698.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">money management, agent-first:</text>
-<text x="1340.0" y="716.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">OpenAPI · MCP · command line · headless</text>
-<path d="M1330.0,675.7 L1304.0,675.7 L1169.3,532.2" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="1169.3" cy="532.2" r="3.2" fill="#f6f8fb" stroke="#8c959f" stroke-width="1.4"/>
+<text x="1340.0" y="593.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#6d4fc4" fill-opacity="1.00">Moneystar</text>
+<text x="1340.0" y="611.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">money management, agent-first:</text>
+<text x="1340.0" y="629.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">OpenAPI · MCP · command line · headless</text>
+<path d="M1330.0,588.3 L1304.0,588.3 L1223.4,550.9" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1223.4" cy="550.9" r="3.2" fill="#f6f8fb" stroke="#8c959f" stroke-width="1.4"/>
+<text x="1340.0" y="663.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#6d4fc4" fill-opacity="1.00">legal sources</text>
+<text x="1340.0" y="680.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">unified data model: NeuRIS,</text>
+<text x="1340.0" y="698.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">OpenLegalData, state portals,</text>
+<text x="1340.0" y="716.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">own documents</text>
+<path d="M1330.0,657.9 L1304.0,657.9 L860.8,575.9" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="860.8" cy="575.9" r="3.2" fill="#f6f8fb" stroke="#8c959f" stroke-width="1.4"/>
 <text x="1340.0" y="750.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">file cloud</text>
 <text x="1340.0" y="768.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">signed in through Keycloak</text>
 <path d="M1330.0,745.4 L1304.0,745.4 L993.4,605.6" fill="none" stroke="#8c959f" stroke-width="1.2" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>

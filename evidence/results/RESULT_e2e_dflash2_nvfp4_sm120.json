@@ -108,6 +108,6 @@
       "vs_spark_prod (~42)": "clearly above."
     },
     "verdict_current": "§17c OOB FIXED (96d4568e7); DFlash2 + NVFP4-KV spec-decode SERVES end-to-end on RTX5090/sm120 with coherence PASS, greedy determinism PASS, acceptance 0.539 / mean ~4.77, and a real single-stream speedup over no-spec. The earlier '_the_one_gap' non-causal-NVFP4 seam (952ed2fe2) plus this selector-gather clamp are the two fixes between the §16 NotImplementedError and a live spec endpoint.",
-    "cleanup": "All test pods (dflash2-serve, dflash2-preflight-clamp, dflash2-readpvc) deleted; GPU free; prod vllm-qwen38 0/0; node Ready/MemoryPressure=False. KEEP: overlay CM dflash2-overlay-v2 (14 keys, now with clamp), drafter+target on PVC, AOT/inductor caches (now incl. this run's max_model_len=32768 spec graph). heslab NOT touched. Commits branch-local, not pushed."
+    "cleanup": "All test pods (dflash2-serve, dflash2-preflight-clamp, dflash2-readpvc) deleted; GPU free; prod vllm-qwen38 0/0; node Ready/MemoryPressure=False. KEEP: overlay CM dflash2-overlay-v2 (14 keys, now with clamp), drafter+target on PVC, AOT/inductor caches (now incl. this run's max_model_len=32768 spec graph). Other lab VMs not touched. Commits branch-local, not pushed."
   }
 }
