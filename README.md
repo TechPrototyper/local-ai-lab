@@ -37,7 +37,7 @@ model supply         olah (HF cache) · olah-local (own builds)
 | Box | Model | Role |
 |---|---|---|
 | RTX 5090 (32 GB) | **Qwen4-35B-A3B**, our own NVFP4-W4A16 build with a published refusal edit ([HF](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-abliterated-vllm); the [unedited build](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm)), stock vLLM, NVFP4 KV | the base model since 2026-12-11: agents, code, tools, vision and video, 860,160 tokens per request |
-| DGX Spark (GB10, 128 GB) | a rotating, experimental slot: Inkling 2 Mini (in production since 12-11), Mistral 5 Nano (evaluated 12-25 to 12-30), Glimmer 1.5 (started 12-31) | the second opinion from another model family: auditor, reviewer, judge |
+| DGX Spark (GB10, 128 GB) | **Glimmer 1.5**, the second model in production since 2027-01-01 (Inkling 2 Mini, Mistral 5 Nano and Qwen3.8 Flash-Next on standby: kept, not routed) | the second opinion from another model family: auditor and second coder |
 | Mac (M4 Max) | host of the agents (Codex, Claude Code, Hermes, Qwen Code, Coderplus); four embedders, two rerankers, speech models when needed | agent host, retrieval and audio |
 
 Clients call a function (`local-main`, `local-review`, `local-judge`, …), not a model; the [gateways](stack/gateway.md)

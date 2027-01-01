@@ -5,7 +5,8 @@ Apache-2.0 licence. I wanted it on the DGX Spark as an experimental second model
 own speculative drafter and a measured, minimal change to its refusal behaviour. The route was not the one I planned.
 My own quantization builds only tied the vendor's, a community build beat both, and the refusal edit I started with
 was too expensive for the dialogues that matter. What ended up running is below, with the numbers that decided it.
-The model is **experimental and not in cluster production**.*
+The model was **experimental** when this chapter was written; since 2027-01-01 it is the second model in production
+(see the update at the end).*
 
 ## Starting point
 
@@ -169,12 +170,47 @@ and medicine articles is there because that is where a clamp tuned on probes cou
 
 ## How it runs
 
-Glimmer 1.5 runs on the Spark as an **experimental secondary model**, text only, with the carrier, Meta's NVFP4
-drafter and the clamp, behind a function name of its own. It is not part of the cluster's production routing. One
+Glimmer 1.5 runs on the Spark as the **secondary model**, text only, with the carrier, Meta's NVFP4
+drafter and the clamp, behind function names of its own (experimental on 2026-12-31, in production since 2027-01-01). One
 fix was needed for tool calls: the model's tool parser decoded a string-typed parameter that looked like a number
 into a number, which violates the tool schema, and the model then repeated the call 57 times; with string parameters
-preserved, the tool-chain test passes 4 of 4 with no format errors. The move from a 256K to a 1M-token window is in
-progress; I will add its numbers in a follow-up.
+preserved, the tool-chain test passes 4 of 4 with no format errors. The move from a 256K to a 1M-token window is
+described in the update below.
+
+## Update 2027-01-01: the second model in production
+
+**Decision.** After the first day of use and a first harness comparison I made Glimmer 1.5 the second model in
+production, next to Qwen4 on the RTX. Inkling 2 Mini, Mistral 5 Nano and Qwen3.8 Flash-Next go on **standby**: the
+containers, images, scripts and configurations stay, nothing is deleted, they are only no longer routed as the second
+model. A switch back is a short, written procedure. The GPU carries one engine at a time; the guard that would restart
+an older engine on its own stays silenced while Glimmer runs. Clients still never name a model, so the change was made
+in the gateway's function names and the model list, not in the clients. The refusal-steered build keeps its disclosure
+in every description. In line with that, it is not used as the strict judge; that role waits for an engine of its own.
+
+**1M-token window.** The engine now serves 1,048,576 tokens per request (KV pool about 4.2 million tokens in BF16, four
+full-length requests at once), with a step budget of 8,192 tokens of which a long prefill gets at most 512 while other
+requests are running, so short requests are not blocked behind a long one (a short request next to a 256K prefill gets
+its first token after four to nine seconds instead of waiting for the prefill). The price is that a long prefill
+crawls under constant load. Needle tests: 256K 2 of 2, 512K 3 of 3, 1M 3 of 3 (depth 10, 50, 90 %). Cold prefill: 255K
+in 384 s, 512K in about 16 minutes, 1M in about 49 minutes (under foreign load); a follow-up question on cached text
+takes two to five seconds.
+
+**Harness tendency.** One task (a small Rust tool with 53 acceptance tests), two runs per arm, a coder and an auditor
+model per arm, the harness version differing by one revision between arms: so **a tendency, not a result**.
+
+| Arm | Coder / auditor | Acceptance (run 1 / run 2) | False blockades / blocking findings |
+|---|---|---|---|
+| A | Qwen4 / Inkling 2 Mini | 51 / 46 | 2 of 7, 2 of 3 |
+| B | Qwen4 / Mistral 5 Nano (refusal-steered) | 52 / 52 | 2 of 4, 0 of 6 |
+| C | Qwen4 / **Glimmer 1.5** | 51 / 52 | **0 of 6, 0 of 5** |
+| D | **Glimmer 1.5** / Qwen4 | 51 / 52 | 4 of 4, none |
+
+As auditor, Glimmer blocked only real defects and was three to six times faster in the audit phase than the other two
+auditors (about 1,200 to 1,600 s against 2,600 to 8,000 s), under extra load from other clients on the same engine. As
+coder it landed in the same acceptance range as Qwen4. Arm D shows the coupling: in run 1 the Qwen4 auditor blocked
+four times for reasons that do not hold against the reference, which drove the Glimmer coder through twelve iterations
+and almost eight hours; in run 2 the same auditor blocked nothing. There is no Qwen4 + Qwen4 control arm, so what comes from
+the coder swap and what from the other auditor cannot be separated. The previous arms were not re-run.
 
 ## Publication
 

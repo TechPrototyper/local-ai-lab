@@ -1,6 +1,6 @@
 # Models and recipes
 
-*State of 2026-12-31. Private research on my own hardware; every recipe here is something I run or ran, with
+*State of 2027-01-01. Private research on my own hardware; every recipe here is something I run or ran, with
 the measurement that justified it. The dated chapters in [`notes/`](../notes/) are the evidence; this page is
 the map.*
 
@@ -9,12 +9,12 @@ the map.*
 | Box | Model | Role | Where to read more |
 |---|---|---|---|
 | RTX 5090 (32 GB) | **Qwen4-35B-A3B**, own NVFP4-W4A16 build, with a refusal-steered variant as the base model since 2026-12-11 | agents, code, tools, vision and video, 860,160 tokens per request | [Qwen4 chapter](../notes/qwen4-on-the-5090-2026-12.md), [steered variant](../notes/qwen4-abliterated-2026-12.md) |
-| DGX Spark (GB10, 128 GB unified) | a rotating slot, **experimental** since 2026-12-25: Inkling 2 Mini in production since 12-11, then Mistral 5 Nano under evaluation, then Glimmer 1.5 | second model: auditor, reviewer, judge | [Inkling on the Spark](../notes/inkling-on-the-spark-2026-12-11.md), [Mistral 5 Nano](#mistral-5-nano-on-the-spark), [Glimmer 1.5](#glimmer-15) |
+| DGX Spark (GB10, 128 GB unified) | **Glimmer 1.5** (refusal-steered, text only), the second model in production since 2027-01-01. Inkling 2 Mini, Mistral 5 Nano and Qwen3.8 Flash-Next are on **standby**: configurations, images and scripts are kept, they are only not routed as the second model | second model: auditor and second coder (the strict judge role is served by Inkling when it is switched back in) | [Glimmer 1.5](#glimmer-15), [Inkling on the Spark](../notes/inkling-on-the-spark-2026-12-11.md), [Mistral 5 Nano](#mistral-5-nano-on-the-spark) |
 | Mac (M4 Max) | agent host; embedders, rerankers, speech models when needed | retrieval and audio | [the Mac as host](agents.md#the-mac-as-the-agent-host) |
 
 Clients never name a model. They call a function (`local-main`, `local-review`, `local-judge`, ...) and the
 [gateway](gateway.md) decides. That is also why the Spark slot can rotate: a run that needs a model that is
-being swapped out gets an honest 503, not a different model that quietly takes the judge's place.
+being swapped out gets an honest 503, not a different model that quietly takes the judge's place. The rotation is slow on purpose: one engine on the GPU at a time, and a switch back to a standby model is a documented procedure, not an improvisation.
 
 ## Models I published
 
@@ -83,11 +83,11 @@ raises more false blockades on an audit replay. Default for single deep sessions
 
 ## Glimmer 1.5
 
-*Full chapter: [Glimmer 1.5 on the Spark](../notes/glimmer-15-on-the-spark-2026-12-31.md). Experimental, not in cluster
-production.*
+*Full chapter: [Glimmer 1.5 on the Spark](../notes/glimmer-15-on-the-spark-2026-12-31.md), with the decision and the
+harness tendency of 2027-01-01 at its end. In production as the second model since 2027-01-01.*
 
-Meta's dense 30B model with a 1M-token context and an Apache-2.0 licence, as an experimental second model on the
-Spark. The short version of the recipe:
+Meta's dense 30B model with a 1M-token context and an Apache-2.0 licence, as the second model on the Spark next to
+Qwen4 on the RTX. The short version of the recipe:
 
 - **Carrier.** Rob Tand's weight-only 5.00-bit build (18 GB, pinned revision): fidelity to BF16 of 99.6 % on English,
   German and code, tool-dialogue top-1 0.976. My own PrismaQuant builds through `compressed-tensors` only tied Meta's
@@ -98,6 +98,12 @@ Spark. The short version of the recipe:
   place of a linear projection that failed the quality gate: refusals on the probe 83 % → 51 %, KL +0.0007, ordinary
   tokens bit-identical. A tempo regression on code traced to thresholds calibrated without code, fixed by
   recalibration and a correction of the drafter's taps.
+- **Context.** 1,048,576 tokens per request since 2026-12-31 with fair scheduling for long prefills: needle tests pass
+  at 256K, 512K and 1M, a cold 1M prefill takes about 49 minutes, a follow-up question on cached text two to five seconds.
+- **Harness tendency (one task, two runs per arm, so only a tendency).** As auditor next to Qwen4 it raised no false
+  blockade on 11 blocking findings (the two earlier auditors: 2 of 10 and 4 of 10) and was three to six times faster in
+  the audit phase; as coder it reached the same acceptance range as Qwen4 (51 and 52 of 53 tests), but its result is coupled
+  to the quality of its auditor.
 - **Publication** of the adapter package is pending.
 
 ## Credits

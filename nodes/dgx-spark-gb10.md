@@ -1,8 +1,9 @@
 # The sm121 node: DGX Spark (GB10)
 
-> **Status 2026-12-31.** The slot is now a rotating, experimental second model: Inkling 2 Mini (in production since
-> 2026-12-11), Mistral 5 Nano (evaluated 12-25 to 12-30, never promoted), Glimmer 1.5 (started 12-31). While an
-> experiment owns the box, functions that depend on it answer 503. Models: [`stack/models.md`](../stack/models.md).
+> **Status 2027-01-01.** The slot carries one engine at a time. Since 2027-01-01 that is Glimmer 1.5, the second model in
+> production. Inkling 2 Mini (in production since 2026-12-11), Mistral 5 Nano (evaluated 12-25 to 12-30, never
+> promoted) and Qwen3.8 Flash-Next are on standby: kept, not routed. While the slot holds a different engine than a function
+> expects, that function answers 503. Models: [`stack/models.md`](../stack/models.md).
 > Sections below describe the profile as of the dates they carry.
 
 The lab's German-language model, retrieval and transcription box, and its
