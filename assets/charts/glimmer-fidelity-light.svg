@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 486" width="1480" height="486" role="img" aria-labelledby="t d">
+  <title id="t">Glimmer 1.5: five builds against the BF16 model</title>
+  <desc id="d">Two horizontal bar charts for five quantized builds of Glimmer 1.5, measured against the BF16 model on 250 held-out texts. Left, KL divergence over all texts, lower is better: Meta NVFP4 15 GB 0.113; own build 25 GB 0.107; own build with 16-bit activations 0.051; Rob Tand main 15.3 GB 0.037; Rob Tand 5.00-bit 18 GB 0.021, the carrier in production. Right, top-1 agreement on agent runs, the hardest group, higher is better: 0.780, 0.793, 0.861, 0.881 and 0.914 in the same order.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e8f8f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="486" rx="18" fill="url(#bg)"/>
+
+<line x1="280.0" y1="146.0" x2="280.0" y2="318.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="1010.0" y1="146.0" x2="1010.0" y2="318.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<path d="M280.0,150.0 h294.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-294.3 z" fill="#9aa4af"/>
+<path d="M280.0,186.0 h278.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-278.5 z" fill="#9aa4af"/>
+<path d="M280.0,222.0 h130.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-130.6 z" fill="#9aa4af"/>
+<path d="M280.0,258.0 h93.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-93.7 z" fill="#9aa4af"/>
+<path d="M280.0,294.0 h51.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-51.4 z" fill="#257de0"/>
+<path d="M1010.0,150.0 h253.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-253.4 z" fill="#9aa4af"/>
+<path d="M1010.0,186.0 h257.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-257.7 z" fill="#9aa4af"/>
+<path d="M1010.0,222.0 h280.1 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-280.1 z" fill="#9aa4af"/>
+<path d="M1010.0,258.0 h286.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-286.7 z" fill="#9aa4af"/>
+<path d="M1010.0,294.0 h297.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-297.6 z" fill="#257de0"/>
+
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">The carrier: five builds against BF16</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">Glimmer 1.5 on the Spark, 250 held-out texts, served, top-200 KL · the weight-only 5.00-bit build is the one in production</text>
+<text x="40.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">KL to BF16, all texts (lower is better)</text>
+<text x="270.0" y="164.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Meta NVFP4, 15 GB</text>
+<text x="586.3" y="164.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.113</text>
+<text x="270.0" y="200.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">own build, 25 GB</text>
+<text x="570.5" y="200.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.107</text>
+<text x="270.0" y="236.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">own build, 16-bit activations</text>
+<text x="422.6" y="236.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.051</text>
+<text x="270.0" y="272.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Rob Tand main, 15.3 GB</text>
+<text x="385.7" y="272.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.037</text>
+<text x="270.0" y="308.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Rob Tand 5.00-bit, 18 GB</text>
+<text x="343.4" y="308.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.021</text>
+<text x="770.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Top-1 agreement on agent runs (higher is better)</text>
+<text x="1000.0" y="164.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Meta NVFP4, 15 GB</text>
+<text x="1275.4" y="164.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.780</text>
+<text x="1000.0" y="200.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">own build, 25 GB</text>
+<text x="1279.7" y="200.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.793</text>
+<text x="1000.0" y="236.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">own build, 16-bit activations</text>
+<text x="1302.1" y="236.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.861</text>
+<text x="1000.0" y="272.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Rob Tand main, 15.3 GB</text>
+<text x="1308.7" y="272.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.881</text>
+<text x="1000.0" y="308.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328" fill-opacity="1.00">Rob Tand 5.00-bit, 18 GB</text>
+<text x="1319.6" y="308.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0.914</text>
+<text x="40.0" y="380.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Fidelity on English, German and code, 100·exp(−KL):</text>
+<text x="40.0" y="404.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">95.2 %  ·  95.6 %  ·  98.5 %  ·  98.8 %  ·  99.6 %  (same order; 99.56 % with refusal steering on)</text>
+<rect x="40.0" y="438.0" width="14.0" height="12.0" rx="3" fill="#257de0" fill-opacity="1.00"/>
+<text x="61.0" y="448.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">in production</text>
+<rect x="166.4" y="438.0" width="14.0" height="12.0" rx="3" fill="#9aa4af" fill-opacity="1.00"/>
+<text x="187.4" y="448.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">measured, not used</text>
+</svg>

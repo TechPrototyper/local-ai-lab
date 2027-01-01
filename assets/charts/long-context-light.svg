@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 436" width="1480" height="436" role="img" aria-labelledby="t d">
+  <title id="t">One million tokens on the Spark: what a cold prefill costs</title>
+  <desc id="d">Two panels. Left, horizontal bars of cold prefill time on Glimmer 1.5 by prompt length: 255 thousand tokens 6.4 minutes, 512 thousand about 16 minutes, one million about 49 minutes, measured under load from other clients. A follow-up question on cached text takes two to five seconds. Right, three facts: the KV pool holds about 4.2 million tokens, four full-length requests at once; a short request next to a 256 thousand token prefill gets its first token after four to nine seconds because a long prefill gets at most 512 tokens of each 8,192-token step while others run; needle tests pass at 256 thousand, 512 thousand and one million tokens.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e8f8f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="436" rx="18" fill="url(#bg)"/>
+
+<line x1="240.0" y1="146.0" x2="240.0" y2="288.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<path d="M240.0,150.0 h47.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-47.7 z" fill="#257de0"/>
+<path d="M240.0,188.0 h125.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-125.2 z" fill="#257de0"/>
+<path d="M240.0,226.0 h391.8 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-391.8 z" fill="#257de0"/>
+<path d="M240.0,264.0 h2.5 a2.5,2.5 0 0 1 2.5,2.5 v15.0 a2.5,2.5 0 0 1 -2.5,2.5 h-2.5 z" fill="#00b894"/>
+
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">1M tokens per request: slow to fill, quick to reuse</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">Glimmer 1.5 on the DGX Spark, 1,048,576 tokens per request, fair prefill scheduling · measured 2026-12-31</text>
+<text x="40.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Cold prefill, minutes (under load from other clients)</text>
+<text x="230.0" y="164.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">255K tokens</text>
+<text x="299.7" y="164.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">6.4 min</text>
+<text x="230.0" y="202.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">512K tokens</text>
+<text x="377.2" y="202.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">≈ 16 min</text>
+<text x="230.0" y="240.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">1M tokens</text>
+<text x="643.8" y="240.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">≈ 49 min</text>
+<text x="230.0" y="278.4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">follow-up on cached text</text>
+<text x="253.0" y="278.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">2–5 s</text>
+<text x="860.0" y="172.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">4.2 million tokens</text>
+<text x="860.0" y="196.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">in the KV pool: four full-length requests at once</text>
+<text x="860.0" y="256.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">4–9 seconds</text>
+<text x="860.0" y="280.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">to the first token for a short request beside a 256K prefill</text>
+<text x="860.0" y="340.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">8 of 8 needles</text>
+<text x="860.0" y="364.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">found at 256K, 512K and 1M tokens (depth 10, 50, 90 %)</text>
+<rect x="240.0" y="330.0" width="14.0" height="12.0" rx="3" fill="#257de0" fill-opacity="1.00"/>
+<text x="261.0" y="340.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">cold prefill</text>
+<rect x="353.0" y="330.0" width="14.0" height="12.0" rx="3" fill="#00b894" fill-opacity="1.00"/>
+<text x="374.0" y="340.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">prefix cache hit</text>
+</svg>

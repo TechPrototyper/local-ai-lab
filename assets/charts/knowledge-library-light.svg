@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 396" width="1480" height="396" role="img" aria-labelledby="t d">
+  <title id="t">A small model with a local library on SimpleQA</title>
+  <desc id="d">Two horizontal bar charts for Qwen4-35B-A3B on SimpleQA. Correct answers: closed book 10 percent; with automatic injection from the library 22.8 percent; with the library as a search tool 58 percent. Hallucinated answers: closed book 49 percent, with the search tool 4 percent.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e8f8f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="396" rx="18" fill="url(#bg)"/>
+
+<line x1="290.0" y1="146.0" x2="290.0" y2="256.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="1040.0" y1="146.0" x2="1040.0" y2="216.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<path d="M290.0,150.0 h54.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-54.5 z" fill="#9aa4af"/>
+<path d="M290.0,190.0 h129.3 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-129.3 z" fill="#00b894"/>
+<path d="M290.0,230.0 h335.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-335.1 z" fill="#257de0"/>
+<path d="M1040.0,150.0 h282.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-282.5 z" fill="#9aa4af"/>
+<path d="M1040.0,190.0 h19.4 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-19.4 z" fill="#257de0"/>
+
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">A 3B-active model with a local library</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">Qwen4-35B-A3B on SimpleQA · two offline encyclopedias (about 46 M passages), BM25 + embeddings + reranker · 2026-12-06</text>
+<text x="40.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Correct answers</text>
+<text x="280.0" y="165.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">closed book</text>
+<text x="356.5" y="166.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">10 %</text>
+<text x="280.0" y="205.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">automatic injection</text>
+<text x="431.3" y="206.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">22.8 %</text>
+<text x="280.0" y="245.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328" fill-opacity="1.00">library as a search tool</text>
+<text x="637.1" y="246.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">58 %</text>
+<text x="790.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Hallucinated answers</text>
+<text x="1030.0" y="165.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">closed book</text>
+<text x="1334.5" y="166.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">49 %</text>
+<text x="1030.0" y="205.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328" fill-opacity="1.00">library as a search tool</text>
+<text x="1071.4" y="206.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">4 %</text>
+</svg>

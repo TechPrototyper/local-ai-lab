@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 466" width="1480" height="466" role="img" aria-labelledby="t d">
+  <title id="t">Harness tendency: four coder and auditor pairs on one task</title>
+  <desc id="d">Dot plot, hidden acceptance tests passed out of 53, two runs per arm. Arm A, coder Qwen4 with auditor Inkling 2 Mini: 51 and 46. Arm B, Qwen4 with Mistral 5 Nano: 52 and 52. Arm C, Qwen4 with Glimmer 1.5 as auditor: 51 and 52. Arm D, Glimmer 1.5 as coder with Qwen4 as auditor: 51 and 52. False blockades among blocking findings: A 4 of 10, B 2 of 10, C 0 of 11, D 4 of 4. One task and two runs per arm: a tendency, not a result.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e8f8f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="466" rx="18" fill="url(#bg)"/>
+
+<line x1="400.0" y1="156.0" x2="400.0" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="464.4" y1="156.0" x2="464.4" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="528.9" y1="156.0" x2="528.9" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="593.3" y1="156.0" x2="593.3" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="657.8" y1="156.0" x2="657.8" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="722.2" y1="156.0" x2="722.2" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="786.7" y1="156.0" x2="786.7" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="851.1" y1="156.0" x2="851.1" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="915.6" y1="156.0" x2="915.6" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="980.0" y1="156.0" x2="980.0" y2="368.0" stroke="#d5dce5" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="528.9" y1="170.0" x2="851.1" y2="170.0" stroke="#9aa4af" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="915.6" y1="226.0" x2="915.6" y2="226.0" stroke="#9aa4af" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="851.1" y1="282.0" x2="915.6" y2="282.0" stroke="#9aa4af" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="851.1" y1="338.0" x2="915.6" y2="338.0" stroke="#9aa4af" stroke-width="2" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="851.1" cy="170.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="528.9" cy="170.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="910.6" cy="226.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="920.6" cy="226.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="851.1" cy="282.0" r="6.5" fill="#257de0" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="915.6" cy="282.0" r="6.5" fill="#257de0" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="851.1" cy="338.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<circle cx="915.6" cy="338.0" r="6.5" fill="#9aa4af" stroke="#f6f8fb" stroke-width="2"/>
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Harness tendency (n = 2 per arm: a tendency, not a result)</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">Coderplus, one task (a small Rust tool, 53 hidden acceptance tests), a coder and an auditor model per arm · 2026-12-30 to 2027-01-01</text>
+<text x="400.0" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">44</text>
+<text x="528.9" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">46</text>
+<text x="657.8" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">48</text>
+<text x="786.7" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">50</text>
+<text x="915.6" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">52</text>
+<text x="980.0" y="388.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">53</text>
+<text x="400.0" y="142.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Hidden tests passed, of 53 (each dot one run)</text>
+<text x="1130.0" y="142.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">False blockades / blocking findings</text>
+<text x="384.0" y="175.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">A · Qwen4 coder, Inkling 2 Mini auditor</text>
+<text x="1002.0" y="175.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">51 and 46</text>
+<text x="1130.0" y="175.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start" fill="#1f2328" fill-opacity="1.00">4 of 10</text>
+<text x="384.0" y="231.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">B · Qwen4 coder, Mistral 5 Nano auditor</text>
+<text x="1002.0" y="231.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">52 and 52</text>
+<text x="1130.0" y="231.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start" fill="#1f2328" fill-opacity="1.00">2 of 10</text>
+<text x="384.0" y="287.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328" fill-opacity="1.00">C · Qwen4 coder, Glimmer 1.5 auditor</text>
+<text x="1002.0" y="287.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">51 and 52</text>
+<text x="1130.0" y="287.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#1f2328" fill-opacity="1.00">0 of 11</text>
+<text x="384.0" y="343.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#1f2328" fill-opacity="1.00">D · Glimmer 1.5 coder, Qwen4 auditor</text>
+<text x="1002.0" y="343.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2328" fill-opacity="1.00">51 and 52</text>
+<text x="1130.0" y="343.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="start" fill="#1f2328" fill-opacity="1.00">4 of 4</text>
+</svg>

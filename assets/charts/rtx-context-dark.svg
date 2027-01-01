@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 406" width="1480" height="406" role="img" aria-labelledby="t d">
+  <title id="t">What one 32 GB card holds in its KV cache</title>
+  <desc id="d">Horizontal bars, tokens of context the RTX 5090 can hold, by milestone. August 2026, Qwen3.8-27B AQUA with 24 GB weights: 342,604 tokens in the pool. Late August, a 20 GB artifact: 477,569. October, GridBook 13 GB weights with NVFP4 KV on stock vLLM: 765,668. December, Qwen4-35B-A3B in our own NVFP4 build: 860,160 tokens per request with vision, and 992 thousand in the text-only maximum round.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#111a26"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7b88"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#14a6a6"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e2622a"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="406" rx="18" fill="url(#bg)"/>
+
+<line x1="400.0" y1="136.0" x2="400.0" y2="326.0" stroke="#243040" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<path d="M400.0,140.0 h270.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-270.1 z" fill="#6e7b88"/>
+<path d="M400.0,180.0 h378.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-378.1 z" fill="#6e7b88"/>
+<path d="M400.0,220.0 h608.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-608.5 z" fill="#6e7b88"/>
+<path d="M400.0,260.0 h684.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-684.1 z" fill="#338ced"/>
+<path d="M400.0,300.0 h789.6 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-789.6 z" fill="#00a888"/>
+
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">One 32 GB card: from 342k to 860k tokens</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">RTX 5090 · the weights fit either way, the KV cache decides what the card can serve</text>
+<text x="390.0" y="155.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">Aug · Qwen3.8 AQUA, 24 GB weights</text>
+<text x="682.1" y="156.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">342 604</text>
+<text x="390.0" y="195.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">Aug · 20 GB artifact</text>
+<text x="790.1" y="196.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">477 569</text>
+<text x="390.0" y="235.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">Oct · GridBook 13 GB, NVFP4 KV, stock vLLM</text>
+<text x="1020.5" y="236.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">765 668</text>
+<text x="390.0" y="275.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">Dec · Qwen4, own NVFP4 build, with vision</text>
+<text x="1096.1" y="276.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">860 160</text>
+<text x="390.0" y="315.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">Dec · Qwen4, text only (max round)</text>
+<text x="1201.6" y="316.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">≈ 992 000</text>
+<rect x="400.0" y="362.0" width="14.0" height="12.0" rx="3" fill="#6e7b88" fill-opacity="1.00"/>
+<text x="421.0" y="372.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">KV pool, earlier model lines</text>
+<rect x="620.8" y="362.0" width="14.0" height="12.0" rx="3" fill="#338ced" fill-opacity="1.00"/>
+<text x="641.8" y="372.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">per request, in production</text>
+<rect x="825.5" y="362.0" width="14.0" height="12.0" rx="3" fill="#00a888" fill-opacity="1.00"/>
+<text x="846.5" y="372.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">per request, measured maximum</text>
+</svg>

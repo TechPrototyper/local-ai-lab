@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 606" width="1480" height="606" role="img" aria-labelledby="t d">
+  <title id="t">Two paths from an agent: model functions and tools</title>
+  <desc id="d">Flow diagram with two lanes. Upper lane, a model call: an agent on the M4 Max asks for a function such as local-main; harness-gateway guards the stream, repairs tool calls and detects loops; the LiteLLM proxy maps the function to a box; the engine answers: Qwen4 on the RTX 5090 for local-main, Glimmer 1.5 on the DGX Spark for review and judge functions, the M4 Max for embedders and rerankers. If the box behind a strict function is down, the caller gets an error, not another model. Lower lane, a tool call: the agent calls a tool collection; agentgateway, the tool gateway, routes by path and logs the call; it reaches either an app MCP server in the cluster or the MCP concentrator on the gateway iMac, which proxies one of the app MCP servers there.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e8f8f"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="606" rx="18" fill="url(#bg)"/>
+
+
+<rect x="40.0" y="233.0" width="190.0" height="104.0" rx="10" fill="#ebd8e6" fill-opacity="1.00" stroke="#b0307a" stroke-width="1.8"/>
+<rect x="300.0" y="150.0" width="230.0" height="92.0" rx="10" fill="#d3e2ed" fill-opacity="1.00" stroke="#1d6fa5" stroke-width="1.8"/>
+<rect x="600.0" y="150.0" width="230.0" height="92.0" rx="10" fill="#d3e2ed" fill-opacity="1.00" stroke="#1d6fa5" stroke-width="1.8"/>
+<rect x="920.0" y="88.0" width="250.0" height="62.0" rx="10" fill="#d1e7ea" fill-opacity="1.00" stroke="#0e8f8f" stroke-width="1.8"/>
+<rect x="920.0" y="165.0" width="250.0" height="62.0" rx="10" fill="#d1e7ea" fill-opacity="1.00" stroke="#0e8f8f" stroke-width="1.8"/>
+<rect x="920.0" y="242.0" width="250.0" height="62.0" rx="10" fill="#d1e7ea" fill-opacity="1.00" stroke="#0e8f8f" stroke-width="1.8"/>
+<rect x="1240.0" y="165.0" width="200.0" height="62.0" rx="10" fill="#ebd6d7" fill-opacity="1.00" stroke="#b42318" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="300.0" y="420.0" width="230.0" height="92.0" rx="10" fill="#eedbd5" fill-opacity="1.00" stroke="#c2410c" stroke-width="1.8"/>
+<rect x="600.0" y="364.0" width="260.0" height="70.0" rx="10" fill="#e0ddf2" fill-opacity="1.00" stroke="#6d4fc4" stroke-width="1.8"/>
+<rect x="600.0" y="476.0" width="260.0" height="70.0" rx="10" fill="#ece4d8" fill-opacity="1.00" stroke="#b7791f" stroke-width="1.8"/>
+<rect x="950.0" y="476.0" width="300.0" height="70.0" rx="10" fill="#ece4d8" fill-opacity="1.00" stroke="#b7791f" stroke-width="1.8"/>
+<line x1="230.0" y1="310.0" x2="296.0" y2="210.0" stroke="#0e8f8f" stroke-width="2.6" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-fn)"/>
+<line x1="530.0" y1="196.0" x2="596.0" y2="196.0" stroke="#0e8f8f" stroke-width="2.6" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-fn)"/>
+<line x1="830.0" y1="196.0" x2="916.0" y2="119.0" stroke="#0e8f8f" stroke-width="2.2" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-fn)"/>
+<line x1="830.0" y1="196.0" x2="916.0" y2="196.0" stroke="#0e8f8f" stroke-width="2.2" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-fn)"/>
+<line x1="830.0" y1="196.0" x2="916.0" y2="273.0" stroke="#0e8f8f" stroke-width="2.2" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-fn)"/>
+<line x1="1170.0" y1="196.0" x2="1236.0" y2="196.0" stroke="#b42318" stroke-width="1.8" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<line x1="230.0" y1="350.0" x2="296.0" y2="460.0" stroke="#c2410c" stroke-width="2.6" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-door)"/>
+<line x1="530.0" y1="454.0" x2="596.0" y2="406.0" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-door)"/>
+<line x1="530.0" y1="478.0" x2="596.0" y2="508.0" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-door)"/>
+<line x1="860.0" y1="511.0" x2="946.0" y2="511.0" stroke="#c2410c" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow-door)"/>
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#1f2328" fill-opacity="1.00">Two paths from an agent</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#57606a" fill-opacity="1.00">A model call names a function, a tool call names a collection; neither names a machine</text>
+<text x="40.0" y="128.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="start" fill="#0e8f8f" fill-opacity="1.00">MODEL CALL</text>
+<text x="40.0" y="398.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="start" fill="#c2410c" fill-opacity="1.00">TOOL CALL</text>
+<text x="135.0" y="264.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">agent</text>
+<text x="135.0" y="283.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">Hermes · Coderplus ·</text>
+<text x="135.0" y="300.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">Codex · Claude Code ·</text>
+<text x="135.0" y="317.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">Qwen Code</text>
+<text x="415.0" y="184.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">harness-gateway</text>
+<text x="415.0" y="203.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">stream, tool-call and JSON guards,</text>
+<text x="415.0" y="220.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">loop rules</text>
+<text x="715.0" y="184.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">LiteLLM proxy</text>
+<text x="715.0" y="203.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">function → box,</text>
+<text x="715.0" y="220.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">reasoning level, output budget</text>
+<text x="1045.0" y="115.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">RTX 5090 · Qwen4</text>
+<text x="1045.0" y="134.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">local-main · code · vision</text>
+<text x="1045.0" y="192.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">DGX Spark · Glimmer 1.5</text>
+<text x="1045.0" y="211.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">local-review · local-judge</text>
+<text x="1045.0" y="269.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">M4 Max helpers</text>
+<text x="1045.0" y="288.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">embedders · rerankers · speech</text>
+<text x="1340.0" y="192.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">503, not a stand-in</text>
+<text x="1340.0" y="211.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">if a strict function is down</text>
+<text x="300.0" y="136.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">“local-main”: a function, not a model name</text>
+<text x="415.0" y="454.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">agentgateway</text>
+<text x="415.0" y="473.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">the tool gateway: path routing,</text>
+<text x="415.0" y="490.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">sessions, access log</text>
+<text x="730.0" y="395.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">app MCP servers in the cluster</text>
+<text x="730.0" y="414.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">documents · Bookmarks · glossary · …</text>
+<text x="730.0" y="499.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">MCP concentrator</text>
+<text x="730.0" y="518.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">on the gateway iMac:</text>
+<text x="730.0" y="535.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">bundles and proxies</text>
+<text x="1100.0" y="499.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#1f2328" fill-opacity="1.00">app MCP servers on the Mac</text>
+<text x="1100.0" y="518.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">calendar · mail · photos · tasks ·</text>
+<text x="1100.0" y="535.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#57606a" fill-opacity="1.00">notes · Moneystar · …</text>
+<text x="300.0" y="406.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#57606a" fill-opacity="1.00">“/mcp/&lt;collection&gt;”: a path, not a host</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 366" width="1480" height="366" role="img" aria-labelledby="t d">
+  <title id="t">Context economy: tool schemas in the prompt</title>
+  <desc id="d">Horizontal bars, tokens of the prompt spent on tool definitions in Hermes on 2027-01-01. All schemas up front, about 400 tools: about 265 thousand tokens. With tool lookup, three bridge tools plus a listing: about 4 thousand tokens. Five to sixteen core tools stay visible; everything else is found by search and described on demand.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#111a26"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7b88"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#14a6a6"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e2622a"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="366" rx="18" fill="url(#bg)"/>
+
+<line x1="370.0" y1="146.0" x2="370.0" y2="224.0" stroke="#243040" stroke-width="1" stroke-opacity="1.00" stroke-linecap="round"/>
+<path d="M370.0,150.0 h635.7 a4,4 0 0 1 4,4 v16.0 a4,4 0 0 1 -4,4 h-635.7 z" fill="#6e7b88"/>
+<path d="M370.0,196.0 h5.7 a4,4 0 0 1 4,4 v16.0 a4,4 0 0 1 -4,4 h-5.7 z" fill="#338ced"/>
+
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">Context economy: 400 tools without 265,000 tokens of schemas</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">Hermes, measured from the agent log on 2027-01-01 · tools are found by search and loaded on demand</text>
+<text x="360.0" y="167.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">every schema in the prompt (≈ 400 tools)</text>
+<text x="1017.7" y="167.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">≈ 265 000 tokens</text>
+<text x="360.0" y="213.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="end" fill="#e6edf3" fill-opacity="1.00">tool lookup: 3 bridge tools + listing</text>
+<text x="387.7" y="213.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">≈ 4 000 tokens</text>
+<text x="40.0" y="290.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">≈ 98 %</text>
+<text x="40.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">of the tool-schema cost removed</text>
+<text x="510.0" y="290.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">339 skills</text>
+<text x="510.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">indexed; full text loaded on demand</text>
+<text x="980.0" y="290.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">2,861 files</text>
+<text x="980.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">in the local memory tree, about 6k tokens active</text>
+</svg>

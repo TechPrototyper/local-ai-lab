@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 666" width="1480" height="666" role="img" aria-labelledby="t d">
+  <title id="t">The backup chain: from a volume to an immutable offsite copy</title>
+  <desc id="d">Flow diagram of the backup chain in three columns. In the cluster: application volumes on Longhorn and Postgres databases. Local protection on the same machines: Longhorn snapshots daily with three generations, and a second disk that receives a nightly copy of the offsite backups and an etcd snapshot with thirty generations. Offsite in object storage (Backblaze B2): Longhorn native backups daily with fourteen generations; hourly logical database dumps into a bucket with object lock for thirty days; and for the most important database a three-stage chain: a continuous write-ahead-log stream with a recovery point of about one minute, an hourly verified dump, and a daily full set whose key cannot delete and which is locked for thirty days. Outside the cluster a small watchdog asks the object store how old the newest object is in every bucket; inside, a sentinel checks row counts every fifteen minutes. Two restore drills are recorded: a volume pilot with matching checksums and a 4 GB database restored in about nine minutes with matching row counts.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#111a26"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7b88"/>
+    </marker>
+    <marker id="arrow-fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#14a6a6"/>
+    </marker>
+    <marker id="arrow-door" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e2622a"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="666" rx="18" fill="url(#bg)"/>
+
+
+<rect x="40.0" y="150.0" width="300.0" height="70.0" rx="10" fill="#1c3250" fill-opacity="1.00" stroke="#3f7fd6" stroke-width="1.8"/>
+<rect x="40.0" y="320.0" width="300.0" height="70.0" rx="10" fill="#1c3250" fill-opacity="1.00" stroke="#3f7fd6" stroke-width="1.8"/>
+<rect x="40.0" y="450.0" width="300.0" height="84.0" rx="10" fill="#1c3250" fill-opacity="1.00" stroke="#3f7fd6" stroke-width="1.8"/>
+<rect x="420.0" y="150.0" width="320.0" height="70.0" rx="10" fill="#29313c" fill-opacity="1.00" stroke="#6b7c93" stroke-width="1.8"/>
+<rect x="420.0" y="236.0" width="320.0" height="68.0" rx="10" fill="#29313c" fill-opacity="1.00" stroke="#6b7c93" stroke-width="1.8"/>
+<rect x="830.0" y="150.0" width="300.0" height="70.0" rx="10" fill="#16344c" fill-opacity="1.00" stroke="#2b84c6" stroke-width="1.8"/>
+<rect x="830.0" y="320.0" width="300.0" height="70.0" rx="10" fill="#16344c" fill-opacity="1.00" stroke="#2b84c6" stroke-width="1.8"/>
+<rect x="830.0" y="410.0" width="300.0" height="50.0" rx="10" fill="#16344c" fill-opacity="1.00" stroke="#2b84c6" stroke-width="1.8"/>
+<rect x="830.0" y="470.0" width="300.0" height="50.0" rx="10" fill="#16344c" fill-opacity="1.00" stroke="#2b84c6" stroke-width="1.8"/>
+<rect x="830.0" y="530.0" width="300.0" height="66.0" rx="10" fill="#16344c" fill-opacity="1.00" stroke="#2b84c6" stroke-width="1.8"/>
+<rect x="1200.0" y="150.0" width="240.0" height="100.0" rx="10" fill="#174235" fill-opacity="1.00" stroke="#2fb37a" stroke-width="1.8"/>
+<rect x="1200.0" y="310.0" width="240.0" height="84.0" rx="10" fill="#174235" fill-opacity="1.00" stroke="#2fb37a" stroke-width="1.8"/>
+<rect x="1200.0" y="450.0" width="240.0" height="146.0" rx="10" fill="#174235" fill-opacity="1.00" stroke="#2fb37a" stroke-width="1.8"/>
+<line x1="340.0" y1="185.0" x2="416.0" y2="185.0" stroke="#3f7fd6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="740.0" y1="185.0" x2="826.0" y2="185.0" stroke="#2b84c6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="340.0" y1="355.0" x2="826.0" y2="355.0" stroke="#2b84c6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="830.0" y1="222.0" x2="744.0" y2="262.0" stroke="#6b7c93" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<line x1="340.0" y1="492.0" x2="826.0" y2="435.0" stroke="#2b84c6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="340.0" y1="492.0" x2="826.0" y2="495.0" stroke="#2b84c6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="340.0" y1="492.0" x2="826.0" y2="563.0" stroke="#2b84c6" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1196.0" y1="190.0" x2="1134.0" y2="186.0" stroke="#2fb37a" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4" marker-end="url(#arrow)"/>
+<line x1="1196.0" y1="350.0" x2="1134.0" y2="354.0" stroke="#2fb37a" stroke-width="2.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4" marker-end="url(#arrow)"/>
+<text x="40.0" y="50.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" text-anchor="start" fill="#e6edf3" fill-opacity="1.00">The backup chain</text>
+<text x="40.0" y="76.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="450" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">Every volume with application data gets the full chain; every stage is watched from outside the cluster</text>
+<text x="40.0" y="122.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="start" fill="#3f7fd6" fill-opacity="1.00">IN THE CLUSTER</text>
+<text x="420.0" y="122.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="start" fill="#6b7c93" fill-opacity="1.00">LOCAL, SAME MACHINES</text>
+<text x="830.0" y="122.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="start" fill="#2b84c6" fill-opacity="1.00">OFFSITE · OBJECT STORAGE (BACKBLAZE B2)</text>
+<text x="190.0" y="173.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">application volumes</text>
+<text x="190.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">Longhorn, replicated</text>
+<text x="190.0" y="209.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">across the storage nodes</text>
+<text x="190.0" y="343.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">Postgres databases</text>
+<text x="190.0" y="362.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">one operator,</text>
+<text x="190.0" y="379.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">several clusters</text>
+<text x="190.0" y="480.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">the document database</text>
+<text x="190.0" y="499.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">the one that must</text>
+<text x="190.0" y="516.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">never lose a minute</text>
+<text x="580.0" y="173.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">Longhorn snapshots</text>
+<text x="580.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">daily · 3 generations</text>
+<text x="580.0" y="209.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">(caches: every 8 h)</text>
+<text x="580.0" y="258.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">second disk</text>
+<text x="580.0" y="277.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">nightly copy of offsite backups ·</text>
+<text x="580.0" y="294.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">etcd snapshot, 30 kept</text>
+<text x="980.0" y="173.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">volume backups</text>
+<text x="980.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">Longhorn native, incremental</text>
+<text x="980.0" y="209.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">daily · 14 generations</text>
+<text x="980.0" y="343.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">logical dumps</text>
+<text x="980.0" y="362.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">pg_dump, hourly</text>
+<text x="980.0" y="379.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">object lock 30 days</text>
+<text x="980.0" y="431.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">WAL stream</text>
+<text x="980.0" y="450.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">recovery point ≈ 1 minute</text>
+<text x="980.0" y="491.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">hourly dump, verified</text>
+<text x="980.0" y="510.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">signature · size · row counts</text>
+<text x="980.0" y="551.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">daily full set</text>
+<text x="980.0" y="570.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">key cannot delete ·</text>
+<text x="980.0" y="587.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">immutable for 30 days</text>
+<text x="1320.0" y="179.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">outside watchdog</text>
+<text x="1320.0" y="198.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">a small board outside the cluster</text>
+<text x="1320.0" y="215.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">asks: how old is the newest</text>
+<text x="1320.0" y="232.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">object per bucket?</text>
+<text x="1320.0" y="340.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">data-loss sentinel</text>
+<text x="1320.0" y="359.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">every 15 min: row counts;</text>
+<text x="1320.0" y="376.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">an empty database is an alarm</text>
+<text x="1320.0" y="485.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="750" text-anchor="middle" fill="#e6edf3" fill-opacity="1.00">restore drills</text>
+<text x="1320.0" y="504.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">volume pilot: checksums</text>
+<text x="1320.0" y="521.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">identical three times</text>
+<text x="1320.0" y="538.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">4 GB database: restored in</text>
+<text x="1320.0" y="555.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">about 9 minutes, row counts</text>
+<text x="1320.0" y="572.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#9aa7b4" fill-opacity="1.00">match production</text>
+<rect x="40.0" y="630.0" width="14.0" height="12.0" rx="3" fill="#3f7fd6" fill-opacity="1.00"/>
+<text x="61.0" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">live data</text>
+<rect x="139.7" y="630.0" width="14.0" height="12.0" rx="3" fill="#6b7c93" fill-opacity="1.00"/>
+<text x="160.7" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">local copies</text>
+<rect x="261.7" y="630.0" width="14.0" height="12.0" rx="3" fill="#2b84c6" fill-opacity="1.00"/>
+<text x="282.7" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">offsite</text>
+<rect x="346.6" y="630.0" width="14.0" height="12.0" rx="3" fill="#2fb37a" fill-opacity="1.00"/>
+<text x="367.6" y="640.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#9aa7b4" fill-opacity="1.00">checks that it worked</text>
+</svg>
