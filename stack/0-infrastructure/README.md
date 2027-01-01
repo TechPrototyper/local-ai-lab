@@ -46,8 +46,8 @@ The plinth under the three nodes: services nobody calls for their own sake, and 
 **Storage cannot be deleted by accident.** Nine fail-closed admission policies refuse `DELETE` on volume claims,
 volumes, storage classes and the storage system's own resources. They enforce the retain policy and lock automatic
 orphan cleanup off. The only way past is a short-lived break-glass group with a written checklist that includes a
-verified restore. The policies exist because GitOps pruning once came close to a volume (July 2026; no data was
-lost). The deletion policy of the GitOps source has been "orphan" ever since.
+verified restore. The policies exist because GitOps pruning and storage are a dangerous pair; for the same reason
+the deletion policy of the GitOps source is "orphan".
 
 **Experiments are directories, not branches.** Switching an experiment on is a one-line addition to the parent
 kustomization. Suspending the reconciler as a switch is not allowed. Branches are short-lived vehicles for a merge

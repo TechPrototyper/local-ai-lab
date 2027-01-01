@@ -43,8 +43,8 @@ A backup job that reports "complete" has proven nothing. Three independent check
   every hour, how old the newest object is per bucket and prefix. The limits run from fifteen minutes (the WAL
   stream) to twenty-six hours (volume backups). The cluster cannot tell it that everything is fine.
 - **A data-loss sentinel.** Every fifteen minutes it counts rows in core tables and fails loudly if a database that
-  must hold data is empty. It was built after a volume was re-created empty and the hourly dump kept faithfully
-  backing up an empty database for three days (August 2026): small, punctual, green, and worthless.
+  must hold data is empty. It exists because a dump job will faithfully back up an empty database: small,
+  punctual, green, and worthless.
 - **A coverage script.** It exits non-zero if any bound volume claim has no offsite backup younger than twenty-six
   hours. The night watch reads its verdict.
 
@@ -53,15 +53,15 @@ A backup job that reports "complete" has proven nothing. Three independent check
 | Date | What | Result |
 |---|---|---|
 | 2026-08-27 | pilot: a test volume backed up offsite and restored into a new volume | checksums identical in three runs |
-| 2026-11-07 | a 4.15 GB database volume restored from offsite | about 9 minutes; Postgres crash recovery succeeded; exact row counts matched production (for example 18,989 embedding rows) |
+| 2026-11-07 | a 4.15 GB database volume restored from offsite | about 9 minutes; Postgres crash recovery succeeded; exact row counts matched production |
 
 The drill taught one thing no manual says loudly. In this Longhorn version only a storage-class parameter triggers a
 restore from backup; the annotation on the claim does not. Every drill therefore gets its own dated storage class and
 an isolated namespace with egress blocked.
 
-One outage is part of the record, too. When the object store was unreachable for forty minutes in September, all
-five mechanisms failed and then healed by themselves, with no gap in the WAL. The lesson was not the outage. It was
-that nothing had said a word while it lasted, and that is what the outside watchdog is for.
+The design rule behind the outside watchdog: when the object store is unreachable, every mechanism inside the
+cluster fails at once and heals by itself afterwards. The dangerous part is not the outage, it is silence while it
+lasts. Something outside has to notice.
 
 ## Next
 
