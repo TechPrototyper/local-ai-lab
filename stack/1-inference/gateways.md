@@ -16,7 +16,7 @@ with reasoning level and output budget per function.
 
 The proxy runs without a database and as a single process, so its in-process semaphores work without a second
 service. About fourteen functional role names exist today.
-Objects and the September measurements: [`deploy/inference-gateway/`](../../deploy/inference-gateway/README.md).
+Objects and the September measurements: [`archive/deploy/inference-gateway/`](../../archive/deploy/inference-gateway/README.md).
 How the functions came about: [routes by function](../../notebook/2026-11/functional-routing-and-reviewer-search-2026-11.md).
 
 ## The small gateway in front of it

@@ -1,0 +1,1 @@
+This page moved to [`notebook/2026-12/glimmer-15-on-the-spark-2026-12-31.md`](../notebook/2026-12/glimmer-15-on-the-spark-2026-12-31.md). The current state of this model is on [`stack/1-inference/glimmer-15-on-the-spark.md`](../stack/1-inference/glimmer-15-on-the-spark.md).

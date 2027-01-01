@@ -79,7 +79,7 @@ the finding is now marked. And a job that reports "complete" has proven nothing,
 - The **gateway iMac** runs macOS because the Apple-side MCP servers need it.
 - The **Jetson Orin Nano** is a free edge-AI test box with no fixed role.
 
-Details: [hardware](hardware.md). The Kubernetes objects of the serving line are in [`deploy/`](../../deploy/README.md).
+Details: [hardware](hardware.md). The Kubernetes objects of the serving line, as of September 2026, are in [`archive/deploy/`](../../archive/deploy/README.md).
 
 ## Next
 

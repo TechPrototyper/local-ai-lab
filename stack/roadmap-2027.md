@@ -134,6 +134,6 @@ place.
 
 ## The unglamorous list
 
-A durable-workflow implementation of the processing chains; finishing authentication and per-tool policies on the
-tool gateway; bringing the public Hermes fork up to date; one image line for Hermes instead of two; the central
+A durable-workflow implementation of the processing chains; finishing the move from the earlier API-management gateway to the
+tool gateway, with authentication and per-tool policies; bringing the public Hermes fork up to date; one image line for Hermes instead of two; the central
 lesson store.

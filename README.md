@@ -1,4 +1,4 @@
-> 🇩🇪 **Sie wollen das lieber auf Deutsch lesen?** → [README.de.md](README.de.md)
+> 🇩🇪 **Sie wollen das lieber auf Deutsch lesen?** → [Deutsche Fassung](https://tim-walter.net/shell/github.com/TechPrototyper/local-ai-lab)
 
 # local-ai-lab
 
@@ -61,12 +61,12 @@ stage watched from outside the cluster.
 
 → [Infrastructure](stack/0-infrastructure/README.md) · [the backup chain](stack/0-infrastructure/backup.md)
 
-**Agents.** About 400 tools and 339 skills are reachable without putting their schemas into the prompt; the agent's
+**Agents.** Several hundred tools and hundreds of skills are reachable without putting their schemas into the prompt; the agent's
 memory is a local, curated tree; the developer harness keeps lessons from its own runs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/tool-context-dark.svg">
-  <img alt="Bar chart: tokens of the prompt spent on tool definitions in Hermes. Every schema in the prompt, about 400 tools: about 265,000 tokens. With tool lookup, three bridge tools plus a listing: about 4,000 tokens. Beside it: about 98 percent of the tool-schema cost removed, 339 skills indexed, 2,861 files in the local memory tree." src="assets/charts/tool-context-light.svg" width="100%">
+  <img alt="Bar chart: tokens of the prompt spent on tool definitions in Hermes. Every schema in the prompt, several hundred tools: roughly a quarter of a million tokens. With tool lookup, three bridge tools plus a listing: a few thousand tokens. Beside it: about 98 percent of the tool-schema cost removed, hundreds of skills indexed, thousands of files in the local memory tree." src="assets/charts/tool-context-light.svg" width="100%">
 </picture>
 
 → [Agents and tools](stack/3-agents-and-tools/README.md) · [memory and context](stack/3-agents-and-tools/memory-and-context.md)
@@ -78,9 +78,12 @@ memory is a local, curated tree; the developer harness keeps lessons from its ow
 | [`stack/`](stack/README.md) | **the state**: what runs now, one directory per level | rewritten when the state changes |
 | [`notebook/`](notebook/README.md) | **the record**: dated chapters by month, [findings](notebook/FINDINGS.md), [changelog](notebook/CHANGELOG.md), [upstream contributions](notebook/upstream-contributions.md) | only ever added to |
 | [`evidence/`](evidence/README.md) | raw results as measured, model-free probes, evaluation suites and build scripts | never edited after the fact |
-| [`containers/`](containers/README.md), [`deploy/`](deploy/README.md) | images with serve commands; Kubernetes objects of the serving line | reference material with a stated date |
-| [`archive/`](archive/README.md) | superseded recipes, node profiles and model pages, each with a banner | kept because other pages and model cards cite them |
+| [`containers/`](containers/README.md) | images with serve commands | reference material with a stated date |
+| [`archive/`](archive/README.md) | superseded recipes, node profiles, model pages and the September 2026 Kubernetes manifests ([`archive/deploy/`](archive/deploy/README.md)), each with a banner | kept because other pages and model cards cite them |
 | [`assets/`](assets/README.md) | every figure, generated from code, light and dark | a build fails if a label is clipped or overlaps |
+
+The folders of the earlier layout (`notes/`, `recipes/`, `nodes/`, `models/`, `harness/`, `platform/`, `articles/`,
+`chronicle/`, `deploy/`, `results/`, `probes/`, `scripts/`) hold one-line redirects only, so that old links keep working.
 
 If you own a 5090 or a Spark, start with [the two recipes](stack/1-inference/README.md#the-two-recipes-in-production).
 If you build agents, start with [the tool path](stack/1-platform-services/tool-path.md) and

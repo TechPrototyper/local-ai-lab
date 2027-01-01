@@ -102,13 +102,13 @@ for profile secrets); the grants-to-Keycloak sync; authentication on the MCP sid
 pseudonymization pipeline follows those. The chain's declarative half —
 the API definition with its two flow policies, the multiplex gateway,
 the grants pattern, the five-step runbook and the 401 matrix — is in
-[`deploy/identity/`](../../deploy/identity/); the serving side the platform
-sits on is in [`deploy/`](../../deploy/). Findings will show up in the
+[`deploy/identity/`](../deploy/identity/); the serving side the platform
+sits on is in [`deploy/`](../deploy/). Findings will show up in the
 [main table](../../notebook/FINDINGS.md) as they become measurable.
 
 ## Update, 2026-12-31
 
 The door changed: agentgateway is the one gateway. The MCP routes moved on 2026-12-29, and the identity chain
-above is consolidated onto it as well ([what happened](../../notebook/2026-09/mcp-gateway-selection-2026-09.md#what-happened-next)). The multi-user plan, with the Apple data plane for several people, is in
+above is being moved onto it as well ([what happened](../../notebook/2026-09/mcp-gateway-selection-2026-09.md#what-happened-next)). The multi-user plan, with the Apple data plane for several people, is in
 [`stack/infrastructure.md`](../../stack/roadmap-2027.md#multi-user-first). The overview of everything above the
 engines is [`stack/`](../../stack/README.md).
