@@ -184,8 +184,28 @@ production, next to Qwen4 on the RTX. Inkling 2 Mini, Mistral 5 Nano and Qwen3.8
 containers, images, scripts and configurations stay, nothing is deleted, they are only no longer routed as the second
 model. A switch back is a short, written procedure. The GPU carries one engine at a time; the guard that would restart
 an older engine on its own stays silenced while Glimmer runs. Clients still never name a model, so the change was made
-in the gateway's function names and the model list, not in the clients. The refusal-steered build keeps its disclosure
-in every description. In line with that, it is not used as the strict judge; that role waits for an engine of its own.
+in the gateway's function names and the model list, not in the clients. The refusal-steered build keeps its description
+in every model entry. The same day the judge and reviewer roles moved to Glimmer as well (they had been served by
+Inkling 2 Mini); the roles are routed strictly, so a missing Glimmer answers with an error instead of a silent switch
+to another model.
+
+### Why Glimmer became the secondary
+
+- **Fast, without overthinking.** Overall it is quick, it does not spend more thinking than the task needs, and the
+  results are mostly good. That was the deciding impression from the first day of daily use.
+- **Speed although it is dense.** Rob Tand's PrismaQuant 5-bit recipe keeps a dense 30B model fast on the Spark
+  (measured figures in the speed section above).
+- **Short answers.** The longest auditor answer in the harness runs stayed under 4,000 tokens.
+- **Auditor record.** In the harness tendency below it raised no false blockade against 11 blocking findings and was
+  three to six times faster in the audit phase at the same acceptance quality (two runs, one task: a tendency).
+- **Long context with room to spare.** 1M tokens per request, with space for about four full-length sequences in the
+  KV pool at once, and fair prefill scheduling: a short request gets its first token within seconds while a long
+  prefill is running.
+- **Drafter and steering fit together.** The engine uses Meta's DFlash-2 drafter unchanged; the only addition of mine
+  is that the drafter's taps receive the same steering as the target (TAPFIX), so draft acceptance holds (code
+  acceptance −3.6 %). Refusal steering reaches a fidelity of 99.56 % with a negligible top-1 change.
+- **One model for more roles.** Besides its work as auditor and coder in the harness it now also serves as judge and reviewer. Inkling 2 Mini,
+  Mistral 5 Nano and Flash-Next stay on standby and can be started again.
 
 **1M-token window.** The engine now serves 1,048,576 tokens per request (KV pool about 4.2 million tokens in BF16, four
 full-length requests at once), with a step budget of 8,192 tokens of which a long prefill gets at most 512 while other

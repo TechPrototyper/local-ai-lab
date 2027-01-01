@@ -98,6 +98,12 @@ Qwen4 on the RTX. The short version of the recipe:
   place of a linear projection that failed the quality gate: refusals on the probe 83 % → 51 %, KL +0.0007, ordinary
   tokens bit-identical. A tempo regression on code traced to thresholds calibrated without code, fixed by
   recalibration and a correction of the drafter's taps.
+
+**Why it became the secondary.** Fast overall, it does not overthink and mostly delivers good results; Rob Tand's 5-bit
+recipe keeps a dense model quick on the Spark; as auditor it raised no false blockade against 11 blocking findings
+and was three to six times faster in the audit phase (two runs, one task: a tendency); answers stay short; 1M tokens
+with room for about four full sequences and fair prefill scheduling; it now also serves as judge and reviewer. Inkling,
+Mistral and Flash-Next stay on standby.
 - **Context.** 1,048,576 tokens per request since 2026-12-31 with fair scheduling for long prefills: needle tests pass
   at 256K, 512K and 1M, a cold 1M prefill takes about 49 minutes, a follow-up question on cached text two to five seconds.
 - **Harness tendency (one task, two runs per arm, so only a tendency).** As auditor next to Qwen4 it raised no false
