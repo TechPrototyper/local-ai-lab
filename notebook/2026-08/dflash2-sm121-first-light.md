@@ -9,7 +9,7 @@ breaks tool-calling" position into something mechanistic. Two hard limits:
 DFlash2's non-causal drafter attention is incompatible with NVFP4 KV cache
 on the current FlashInfer sm12x path (fp8 KV required), and the gain
 inverts under concurrent load. Verdict-level quality gate (paired n=250,
-then n=1319 per [method](../../README.md#method)) still pending.
+then n=1319 per [method](../../stack/1-inference/README.md#method)) still pending.
 
 ## Why this experiment
 
@@ -65,10 +65,10 @@ block-diffusion drafter sidesteps that.
 
 | Arm | GSM8K (n=100) | Tool gate | Decode (512-tok probe) | Notes |
 |---|---|---|---|---|
-| Baseline, NVFP4 KV (prod) | 96/100 | PASS (reference canon) | 10.7 tok/s | [`results/RESULT_night_base38.json`](../../evidence/results/RESULT_night_base38.json) |
-| Baseline, fp8 KV (control) | 96/100 | — | 10.7 tok/s | KV dtype alone changes neither quality nor decode speed measurably — [`results/RESULT_night_base38_fp8kv.json`](../../evidence/results/RESULT_night_base38_fp8kv.json) |
+| Baseline, NVFP4 KV (prod) | 96/100 | PASS (reference canon) | 10.7 tok/s | [`evidence/results/RESULT_night_base38.json`](../../evidence/results/RESULT_night_base38.json) |
+| Baseline, fp8 KV (control) | 96/100 | — | 10.7 tok/s | KV dtype alone changes neither quality nor decode speed measurably — [`evidence/results/RESULT_night_base38_fp8kv.json`](../../evidence/results/RESULT_night_base38_fp8kv.json) |
 | ngram / prompt-lookup | — | **FAIL** | — | **Parser corruption:** chat-template fragments inside tool names, 0/5 chains complete; `logit_bias` rejected with HTTP 400 under spec decode. Disqualified for agent traffic. |
-| **DFlash2 (n=15 spec tokens, fp8 KV)** | 94/100 | **PASS** (4/5 byte-identical to the NVFP4 canon) | **23.3 tok/s**, peaks 26–31 | Acceptance length 5.2–7.1 single-stream — [`results/RESULT_night_dflash2_n15.json`](../../evidence/results/RESULT_night_dflash2_n15.json) |
+| **DFlash2 (n=15 spec tokens, fp8 KV)** | 94/100 | **PASS** (4/5 byte-identical to the NVFP4 canon) | **23.3 tok/s**, peaks 26–31 | Acceptance length 5.2–7.1 single-stream — [`evidence/results/RESULT_night_dflash2_n15.json`](../../evidence/results/RESULT_night_dflash2_n15.json) |
 
 n=100 is *below* even this lab's triage tier; 94 vs 96 is two greedy flips
 of the batch-numerics class (verified-lossless speculation cannot change

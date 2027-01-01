@@ -1,7 +1,7 @@
 # The inference gateway: two boxes, one endpoint
 
 *September 2026.* The RTX 5090 and the DGX Spark have opposite bottleneck
-orders ([the framing](../../README.md#the-framing)): one is memory-bound and
+orders ([the framing](../../stack/0-infrastructure/hardware.md#two-boxes-with-opposite-bottlenecks)): one is memory-bound and
 fast, the other memory-rich and slower. Clients should not have to know. A
 LiteLLM proxy in front of both makes them one OpenAI-compatible endpoint, and
 the interesting part is not the proxy — it is the policy that decides which

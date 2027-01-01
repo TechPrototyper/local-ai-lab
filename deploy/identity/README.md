@@ -152,7 +152,7 @@ the chain to prove both more often, and to write it down.
 
 The realm is `example`; the JWKS URL and the gateway target keep their
 cluster-internal DNS names because those *are* the reference. The image tag
-points at the public carry-patch fork ([`harness/`](../../archive/tracks/harness-engineering-2026-08.md));
+points at the public carry-patch fork ([`archive/tracks/harness-engineering-2026-08.md/`](../../archive/tracks/harness-engineering-2026-08.md));
 the cluster builds it in-cluster and pulls from a private registry. The
 default profile's config is trimmed to model, gateway, and guardrails; the
 escalation-ladder rungs are placeholders because they name subscription

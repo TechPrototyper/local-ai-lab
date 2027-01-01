@@ -222,4 +222,4 @@ once a minute.
   much room for a second large resident.
 
 Aggregates and the memory measurement:
-[`results/inkling-spark-2026-12-11/`](../../evidence/results/inkling-spark-2026-12-11/).
+[`evidence/results/inkling-spark-2026-12-11/`](../../evidence/results/inkling-spark-2026-12-11/).

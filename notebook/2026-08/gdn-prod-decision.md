@@ -7,7 +7,7 @@
 GDN (Gated-DeltaNet) prefill-kernel enablement for Qwen3.6's linear-
 attention layers, tested as a candidate 9th commit on top of the adopted
 8-commit ch2lab stack (see
-[`recipes/build-stack.md`](../../archive/recipes/build-stack.md)). Measured on GB10
+[`archive/recipes/build-stack.md`](../../archive/recipes/build-stack.md)). Measured on GB10
 (sm121), fleet down, box to itself, identical config across arms (util
 0.40, NVFP4-KV, prefix caching, MTP off) — only the GDN gate flipped.
 Kernel engagement confirmed per arm in the serving log:

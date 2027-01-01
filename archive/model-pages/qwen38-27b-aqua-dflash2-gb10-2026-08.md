@@ -1,5 +1,7 @@
 # Qwen3.8-27B PrismaAQUA · DFlash2 · DGX Spark (GB10) — state as of August 2026
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the [models page](../../stack/1-inference/models.md). [About the archive](../README.md).
+
 Background page for the model card. Every configuration state gets its own page in
 this directory; the card links here, the path to the configuration lives in the linked notes and in the recipe.
 
@@ -68,7 +70,7 @@ depends on content: reasoning ≈ 5.5, free prose ≈ 2.3 (→ ~20 tk/s).
 1. Container (ARM64) + build stack: [`containers/`](../../containers/README.md) — until #52816/#52883 are merged upstream, the [`dflash2-sm121`](https://github.com/TechPrototyper/vllm/tree/dflash2-sm121) branch is required (incl. the #53122 fixes for quantized drafters).
 2. Model + drafter from Hugging Face (not gated).
 3. Serve command, flags and boot discipline (warm-up single request!):
-   [`recipes/dgx-spark-sm121.md`](../recipes/dgx-spark-sm121.md).
+   [`archive/recipes/dgx-spark-sm121.md`](../recipes/dgx-spark-sm121.md).
 
 ## Tested quality
 

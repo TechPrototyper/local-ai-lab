@@ -68,7 +68,7 @@ The transferable lessons outrank the verdict:
    tasks: it removes the noise floor entirely and shows the real (here:
    small) effect.
 
-Raw: [`results/RESULT_kanban_ab_summary.json`](../../evidence/results/RESULT_kanban_ab_summary.json)
+Raw: [`evidence/results/RESULT_kanban_ab_summary.json`](../../evidence/results/RESULT_kanban_ab_summary.json)
 (per-arm aggregates + all pairwise discordance tables + per-item
 prediction/ground-truth label sets). The full per-item transcripts stay
 internal — the tasks are distilled from a real project board and the

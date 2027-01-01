@@ -1,5 +1,7 @@
 # Harness engineering
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: [Hermes](../../stack/3-agents-and-tools/hermes.md) and [platform services](../../stack/1-platform-services/README.md). [About the archive](../README.md).
+
 The inference lab makes tokens fast and correct; this track makes the
 **agent harness** that consumes them work well. The harness in use here is
 [Hermes](https://github.com/NousResearch/hermes-agent). The work falls into

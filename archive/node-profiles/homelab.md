@@ -1,5 +1,7 @@
 # The home lab, exposed
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the [hardware page](../../stack/0-infrastructure/hardware.md). [About the archive](../README.md).
+
 The topology the [node profiles](dgx-spark-gb10.md) live in. Everything at
 home hangs off one high-speed switch, and one node is joining from outside
 over the WAN. The role split is the interesting part.

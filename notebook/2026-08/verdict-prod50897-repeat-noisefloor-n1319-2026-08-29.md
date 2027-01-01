@@ -63,7 +63,7 @@ quality signal.
 
 ## Provenance
 
-- `results/RESULT_sm121-prod50897-nachlauf-n1319.json`
-- vs `results/RESULT_sm121-cutover-nvfp4kv-n1319.json` (the same-config pair)
+- `evidence/results/RESULT_sm121-prod50897-nachlauf-n1319.json`
+- vs `evidence/results/RESULT_sm121-cutover-nvfp4kv-n1319.json` (the same-config pair)
 - On-box `quality_battery.py`, full suite, concurrency 8, `--gsm8k-n 1319`,
   `spark_pc50897_arm.sh` (NVFP4-KV + DFlash2 + prefix caching, pc50897 tree).

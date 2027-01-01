@@ -1,5 +1,7 @@
 # Recipe: Qwen3.8-27B drafter-free MTP-Turbo on RTX 5090 (sm120)
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the recipes of the models in production: [Qwen4 on the RTX 5090](../../stack/1-inference/qwen4-on-the-rtx-5090.md) and [Glimmer 1.5 on the Spark](../../stack/1-inference/glimmer-15-on-the-spark.md). [About the archive](../README.md).
+
 > **Historical (August 2026).** Production left this stack on 2026-10-11. Current
 > image, serve commands and pitfalls: [`containers/stock-nightly/`](../../containers/stock-nightly/).
 > Kept for reproducing the August findings.
@@ -72,4 +74,4 @@ Env: `VLLM_ATTENTION_BACKEND=FLASHINFER`, HF cache/FlashInfer workspace mounted.
 - Optimum sampling/thinking for agentic tool calling: thinking-ON (sweep finding),
   the loop fix lies in the agent layer (guardrails/steering), not in sampling.
 
-See also the full cutover documentation: `notes/rtx-gridbook-mtp-cutover-2026-08-31.md`.
+See also the full cutover documentation: `notebook/2026-08/rtx-gridbook-mtp-cutover-2026-08-31.md`.

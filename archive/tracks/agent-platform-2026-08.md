@@ -1,5 +1,7 @@
 # Agent platform
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: [Hermes](../../stack/3-agents-and-tools/hermes.md) and [platform services](../../stack/1-platform-services/README.md). [About the archive](../README.md).
+
 Harness engineering ([previous track](harness-engineering-2026-08.md)) makes *one*
 agent run well. This track is about serving **many**: multiple humans,
 multiple specialist agents, one cluster — without the permission and
@@ -108,5 +110,5 @@ sits on is in [`deploy/`](../../deploy/). Findings will show up in the
 
 The door changed: agentgateway is the one gateway. The MCP routes moved on 2026-12-29, and the identity chain
 above is consolidated onto it as well ([what happened](../../notebook/2026-09/mcp-gateway-selection-2026-09.md#what-happened-next)). The multi-user plan, with the Apple data plane for several people, is in
-[`stack/infrastructure.md`](../../stack/0-infrastructure/README.md#multi-user-plan). The overview of everything above the
+[`stack/infrastructure.md`](../../stack/roadmap-2027.md#multi-user-first). The overview of everything above the
 engines is [`stack/`](../../stack/README.md).

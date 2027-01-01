@@ -16,7 +16,7 @@ evicted before generation. Prod restored + verified (chat smoke ok,
 fingerprint gf4c27c0da; Flux had reconciled `vllm-qwen38` back to replicas
 1 during the outage). No reboot/talosctl (guarded). See INCIDENT below;
 re-run is gated on Tim + root-causing the freeze. Local result:
-`results/RESULT_modelopt_uniform_fp8_serving.json`.
+`evidence/results/RESULT_modelopt_uniform_fp8_serving.json`.
 
 ## Why
 Before spending an overnight H2H arm on NVIDIA Model-Optimizer AutoQuantize
@@ -137,4 +137,4 @@ publish both per-layer bit-maps and report tok/s separately from quality.
 Artifacts (cluster, quant-results PVC):
 `/workspace/results/modelopt-spike/{RESULT_modelopt_spike.json,env.json,
 q1_serving.json,q2_autoquant.json,q3_format.json,export-autoquant/,run.log}`.
-Local: `results/RESULT_modelopt_autoquant_spike.json`.
+Local: `evidence/results/RESULT_modelopt_autoquant_spike.json`.

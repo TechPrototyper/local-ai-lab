@@ -76,7 +76,7 @@ follow that arch-aware contract, not an unconditional unswizzle.
 Node-safe by construction (Guaranteed 56Gi, warmup autotune off, PVC AOT
 caches; peak host RAM 32.04 GiB; control plane healthy throughout; production
 untouched at 0/0). Raw record:
-[`results/RESULT_e2e_dflash2_nvfp4_sm120.json`](../../evidence/results/RESULT_e2e_dflash2_nvfp4_sm120.json)
+[`evidence/results/RESULT_e2e_dflash2_nvfp4_sm120.json`](../../evidence/results/RESULT_e2e_dflash2_nvfp4_sm120.json)
 (§17/§18 sections).
 
 ## Upstream (2026-08-27, night)
@@ -101,4 +101,4 @@ drafts miss); sm121 prose **+72%**, count-to-200 **5.9×**, c=2 **+70%** —
 the first DFlash2+NVFP4-KV spec serve on sm121. Acceptance is strongly
 content-dependent; the earlier 82.5-tok/s prose figure reflects a more
 acceptance-friendly prose/thinking mix, not a stack difference. Raw:
-[`results/RESULT_nvfp4_spec_crossarch_revalidation.json`](../../evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json).
+[`evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json`](../../evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json).

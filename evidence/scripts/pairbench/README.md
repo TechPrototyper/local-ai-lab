@@ -1,7 +1,7 @@
 # pairbench
 
 Coder + auditor harness behind the coding section of
-[`notes/qwen4-on-the-5090-2026-12.md`](../../../notebook/2026-12/qwen4-on-the-5090-2026-12.md).
+[`notebook/2026-12/qwen4-on-the-5090-2026-12.md`](../../../notebook/2026-12/qwen4-on-the-5090-2026-12.md).
 
 `run_pair.py code <coder> <runs>` generates code once per coder; `audit <coder> <auditor> <runs>` reviews,
 revises and scores it against hidden tests; `report` prints the aggregates. `VERIFY=1` makes the auditor

@@ -1,7 +1,7 @@
 # A small model with a big library: why retrieval matters more than size for facts
 
 *December 2026. A short read; the full record is in
-[`notes/knowledge-injection-2026-12.md`](knowledge-injection-2026-12.md).*
+[`notebook/2026-12/knowledge-injection-2026-12.md`](knowledge-injection-2026-12.md).*
 
 ![SimpleQA: correct and hallucinated answers by arm](../../assets/img/simpleqa.png)
 

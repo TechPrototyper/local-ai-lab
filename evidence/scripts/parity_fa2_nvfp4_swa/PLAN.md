@@ -12,10 +12,10 @@ strong empirical evidence — but the formal probe is the upstream commitment. U
 "the next work item".**
 
 ## Tooling (available, local, CPU)
-- `results/byteorder_cpu_proof.py` — already mirrors vLLM's
+- `evidence/results/byteorder_cpu_proof.py` — already mirrors vLLM's
   `dequant_nvfp4_kv_cache` (tests/kernels/quantization/nvfp4_utils.py) and proves
   shim-vs-real-page agreement WITHOUT a GPU (pure torch 2.7 CPU on the Mac).
-- `results/RESULT_nvfp4_byteorder_verdict.json` — shows: vLLM stores block
+- `evidence/results/RESULT_nvfp4_byteorder_verdict.json` — shows: vLLM stores block
   scales 4x4-SWIZZLED; read linearly ⇒ wrong drafter KV. This is the
   basis on which the SWA/non-causal parity builds.
 - jethac `dequant_nvfp4_kv_cache(..., swizzle_sf=...)` @ `7a5cf143` (branch

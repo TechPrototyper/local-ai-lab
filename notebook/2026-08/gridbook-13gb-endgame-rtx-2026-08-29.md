@@ -115,9 +115,9 @@ pool), max-pool = nvfp4-KV no-spec.
 
 ## Provenance
 
-- Verdict: `results/RESULT_sm120-gridbook13-n1319.json` (paired vs the
+- Verdict: `evidence/results/RESULT_sm120-gridbook13-n1319.json` (paired vs the
   08-29 Scout/AQUA arms)
-- Sweeps: `results/SWEEP_TURBO.json`, `results/SWEEP_MAXPOOL.json`
+- Sweeps: `evidence/results/SWEEP_TURBO.json`, `evidence/results/SWEEP_MAXPOOL.json`
 - Companions: [`verdict-scout20gb-vs-aqua55-n1319-2026-08-29.md`](verdict-scout20gb-vs-aqua55-n1319-2026-08-29.md) ·
   [`verdict-prod50897-nachlauf-noisefloor-n1319-2026-08-29.md`](verdict-prod50897-repeat-noisefloor-n1319-2026-08-29.md) ·
   [`pc50897-sm120-cache-under-spec-2026-08-29.md`](pc50897-sm120-cache-under-spec-2026-08-29.md) ·

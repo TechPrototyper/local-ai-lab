@@ -1,6 +1,6 @@
 # Carry-patch registry
 
-> **Numbering:** this registry numbers patches by the layer they were first written for (LiteLLM-side CP-1/CP-2 …). The Hermes-side patch line is numbered in [`harness/README.md`](../../archive/tracks/harness-engineering-2026-08.md); CP-3, CP-5 and CP-6 are the same in both (CP-1, CP-2 and CP-4 differ).
+> **Numbering:** this registry numbers patches by the layer they were first written for (LiteLLM-side CP-1/CP-2 …). The Hermes-side patch line is numbered in [`archive/tracks/harness-engineering-2026-08.md`](../../archive/tracks/harness-engineering-2026-08.md); CP-3, CP-5 and CP-6 are the same in both (CP-1, CP-2 and CP-4 differ).
 
 Running index of all **carry patches** — our local modifications that we forward-port across
 updates/upgrades because they are not (yet) upstream or deliberately stay lab-specific. Every change to the
@@ -139,7 +139,7 @@ of carry patches — maintainability is a preference, not a veto against the opt
   fits — **but ~35 % slower** (CB dequant vs. AQUA's NVFP4+FP8 on sm121). On the
   bandwidth-limited Spark, speed is the top criterion after quality → **not adopted.**
 - **Consequence:** Spark stays on AQUA+DFlash2; Whisper → MacBook. Details:
-  [[spark-gridbook-eval-2026-08-31]] (`notes/spark-gridbook-eval-2026-08-31.md`).
+  [[spark-gridbook-eval-2026-08-31]] (`notebook/2026-08/spark-gridbook-eval-2026-08-31.md`).
   The fix scripts live on the Spark; #52883 remains the clean upstream path *if* the
   kernel speed disadvantage ever disappears.
 

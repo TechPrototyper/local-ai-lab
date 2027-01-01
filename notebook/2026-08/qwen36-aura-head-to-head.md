@@ -10,7 +10,7 @@ Producing it required fixing two bugs in PrismaQuant's layer-streaming forward t
 
 ## Measurements
 
-Paired battery, candidate vs. reference, served **sequentially** on the same GB10 under identical serving config (never co-tenant). Raw JSON: [`results/RESULT_cand-export27b.json`](../../evidence/results/RESULT_cand-export27b.json), [`results/RESULT_ref-prismaaura55.json`](../../evidence/results/RESULT_ref-prismaaura55.json), [`results/COMPARE_cand_vs_prismaaura55.json`](../../evidence/results/COMPARE_cand_vs_prismaaura55.json).
+Paired battery, candidate vs. reference, served **sequentially** on the same GB10 under identical serving config (never co-tenant). Raw JSON: [`evidence/results/RESULT_cand-export27b.json`](../../evidence/results/RESULT_cand-export27b.json), [`evidence/results/RESULT_ref-prismaaura55.json`](../../evidence/results/RESULT_ref-prismaaura55.json), [`evidence/results/COMPARE_cand_vs_prismaaura55.json`](../../evidence/results/COMPARE_cand_vs_prismaaura55.json).
 
 | Metric | Candidate (self-produced) | Reference (`prismaaura55`) |
 |---|---|---|
@@ -23,7 +23,7 @@ Paired battery, candidate vs. reference, served **sequentially** on the same GB1
 
 ## Read carefully
 
-- Per this repo's [method](../../README.md#method), **n=250 is triage, not a verdict** (±2.7 pp). The screening says: no red flag, direction +1.6 pp in the candidate's favor, campaign proceeds.
+- Per this repo's [method](../../stack/1-inference/README.md#method), **n=250 is triage, not a verdict** (±2.7 pp). The screening says: no red flag, direction +1.6 pp in the candidate's favor, campaign proceeds.
 
 ## Verdict (update 2026-08-15): full n=1319 — parity confirmed
 
@@ -41,9 +41,9 @@ Both arms, identical production serving config, sequential on the same GB10;
 
 The tools/determinism edges are single-digit samples — we read them as "no
 regression", nothing more. Raw JSONs:
-[`results/COMPARE_cand_vs_ref_1319.json`](../../evidence/results/COMPARE_cand_vs_ref_1319.json),
-[`results/RESULT_cand1319-export27b.json`](../../evidence/results/RESULT_cand1319-export27b.json),
-[`results/RESULT_ref1319-prismaaura55.json`](../../evidence/results/RESULT_ref1319-prismaaura55.json).
+[`evidence/results/COMPARE_cand_vs_ref_1319.json`](../../evidence/results/COMPARE_cand_vs_ref_1319.json),
+[`evidence/results/RESULT_cand1319-export27b.json`](../../evidence/results/RESULT_cand1319-export27b.json),
+[`evidence/results/RESULT_ref1319-prismaaura55.json`](../../evidence/results/RESULT_ref1319-prismaaura55.json).
 Verdict also posted on [PR #80](https://github.com/RobTand/prismaquant/pull/80).
 - The candidate serves **~7% slower**. That is an export-vs-export difference (different build, different allocation run), *not* a measured cost of the masking fix — attributing it would take a patch-on/off ablation on the same export, which hasn't been run.
 

@@ -16,7 +16,7 @@ reproduce.
 
 ¹ 19 requests instead of 24 (an offset mistake exhausted the question
 pool; the number is real but thinner —
-[`results/RESULT_sweep_nspec7_hi.json`](../../evidence/results/RESULT_sweep_nspec7_hi.json)).
+[`evidence/results/RESULT_sweep_nspec7_hi.json`](../../evidence/results/RESULT_sweep_nspec7_hi.json)).
 
 Readings:
 
@@ -44,12 +44,12 @@ the formal gap: **identical profile to n=15** — every tool case
 byte-identical to the non-speculative canon, fully deterministic; the
 only deviation is the no-tool plaintext case's wording (the same
 tie-flip the n=15 run shows —
-[`results/toolgate-n7.json`](../../evidence/results/toolgate-n7.json)).
+[`evidence/results/toolgate-n7.json`](../../evidence/results/toolgate-n7.json)).
 
 ## GDN first-step crash: repro attempt negative
 
 Two controlled cycles on the production engine
-([`results/RESULT_gdn_repro.json`](../../evidence/results/RESULT_gdn_repro.json)):
+([`evidence/results/RESULT_gdn_repro.json`](../../evidence/results/RESULT_gdn_repro.json)):
 restart **without** warmup + immediately 2 concurrent prefills → **no
 crash**; restart **with** warmup + same load → stable. So "first step ×
 concurrent prefills" alone does not reproduce the 08-20 incident (repro

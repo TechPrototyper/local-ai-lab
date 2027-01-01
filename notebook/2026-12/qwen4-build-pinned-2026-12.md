@@ -53,7 +53,7 @@ The two model revisions are certain (next section). The library versions were re
 build machine's only environment that contains ModelOpt, two days after the build. That this
 environment ran the build is likely and not logged.
 
-[`scripts/qwen4-eval/q4q_build.py`](../../evidence/scripts/qwen4-eval/q4q_build.py) now carries both model
+[`evidence/scripts/qwen4-eval/q4q_build.py`](../../evidence/scripts/qwen4-eval/q4q_build.py) now carries both model
 pins as defaults, takes paths and revisions as arguments or environment variables, refuses a
 branch or tag name where a commit hash belongs, fetches the FP8 release at its pinned revision if
 no local copy is given, and writes `build-info.json` (revisions, library versions) and

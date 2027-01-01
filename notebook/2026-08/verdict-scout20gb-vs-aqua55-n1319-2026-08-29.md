@@ -53,7 +53,7 @@ degradation this run was designed to catch did not appear.
 
 ## Provenance
 
-- Scout: `results/RESULT_sm120-scout20gb-n1319.json`
-- AQUA: `results/RESULT_sm120-aqua55-n1319.json`
+- Scout: `evidence/results/RESULT_sm120-scout20gb-n1319.json`
+- AQUA: `evidence/results/RESULT_sm120-aqua55-n1319.json`
 - Both via the cluster-internal `quality_battery.py` (concurrency 4,
   `--gsm8k-n 1319`), v4 image, KV NVFP4 pinned, no spec, greedy.

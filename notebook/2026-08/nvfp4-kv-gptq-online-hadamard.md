@@ -87,6 +87,6 @@ verdict: per-tensor amax observers are the wrong objective for 4-bit KV,
 and scale-1.0 serving remains the fallback. Bigger H is a real complement
 to scale-1.0 outlier preservation, not a fix for the amax path.
 
-Artifacts: `results/RESULT_nvfp4_gptq_ablation_probe.json`,
-`results/RESULT_nvfp4_online_hadamard_probe.json`;
-scripts in `probes/`.
+Artifacts: `evidence/results/RESULT_nvfp4_gptq_ablation_probe.json`,
+`evidence/results/RESULT_nvfp4_online_hadamard_probe.json`;
+scripts in `evidence/probes/`.

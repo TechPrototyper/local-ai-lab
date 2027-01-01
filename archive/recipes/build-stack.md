@@ -1,5 +1,7 @@
 # Build stack — sm12x custom vLLM image
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the recipes of the models in production: [Qwen4 on the RTX 5090](../../stack/1-inference/qwen4-on-the-rtx-5090.md) and [Glimmer 1.5 on the Spark](../../stack/1-inference/glimmer-15-on-the-spark.md). [About the archive](../README.md).
+
 > **Historical (August 2026).** Production left this stack on 2026-10-11. Current
 > image, serve commands and pitfalls: [`containers/stock-nightly/`](../../containers/stock-nightly/).
 > Kept for reproducing the August findings.
@@ -27,7 +29,7 @@ recipe built on this image is running.
 consumer-Blackwell NVFP4-KV enablement work), **without** the GDN
 (Gated-DeltaNet) prefill-kernel commit — GDN was measured as a 9th-commit
 candidate and discarded for production; see
-[`../notes/gdn-prod-decision.md`](../../notebook/2026-08/gdn-prod-decision.md).
+[`notebook/2026-08/gdn-prod-decision.md`](../../notebook/2026-08/gdn-prod-decision.md).
 
 ## FlashInfer pins
 

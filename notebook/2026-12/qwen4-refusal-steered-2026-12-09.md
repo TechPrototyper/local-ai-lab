@@ -166,4 +166,4 @@ original would decline, and it can produce content that is wrong, offensive or h
 no knowledge and no capability; it removes a barrier. Put your own policy layer in front of it and do
 not expose it to untrusted users without moderation.
 
-Aggregates: [`results/qwen4-abliteration-2026-12-09/summary.json`](../../evidence/results/qwen4-abliteration-2026-12-09/summary.json).
+Aggregates: [`evidence/results/qwen4-abliteration-2026-12-09/summary.json`](../../evidence/results/qwen4-abliteration-2026-12-09/summary.json).

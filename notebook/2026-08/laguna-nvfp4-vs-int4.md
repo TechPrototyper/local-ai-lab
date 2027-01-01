@@ -19,9 +19,9 @@ datapoints on large MoEs are scarce.
 
 ## Measurements
 
-Raw JSON: [`results/RESULT_laguna_battery_{nvfp4,int4}.json`](../../evidence/results/),
-[`results/RESULT_laguna_agentic-hard_{nvfp4,int4}.json`](../../evidence/results/),
-[`results/RESULT_laguna_perf_{nvfp4,int4}.json`](../../evidence/results/).
+Raw JSON: [`evidence/results`](../../evidence/results/),
+[`evidence/results`](../../evidence/results/),
+[`evidence/results`](../../evidence/results/).
 
 | Metric | NVFP4 | INT4 (Marlin) |
 |---|---|---|

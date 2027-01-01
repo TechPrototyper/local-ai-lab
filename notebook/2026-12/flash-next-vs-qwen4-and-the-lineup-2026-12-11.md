@@ -124,4 +124,4 @@ The gateway first, then this scenario. Step 2 happened the same evening
 ([Inkling on the Spark](inkling-on-the-spark-2026-12-11.md)); the gateway is the other piece of work of
 that day ([page](harness-gateway-first-measurement-2026-12-11.md)).
 
-Aggregates: [`results/flash-next-vs-qwen4-2026-12-11/summary.json`](../../evidence/results/flash-next-vs-qwen4-2026-12-11/summary.json).
+Aggregates: [`evidence/results/flash-next-vs-qwen4-2026-12-11/summary.json`](../../evidence/results/flash-next-vs-qwen4-2026-12-11/summary.json).

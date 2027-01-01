@@ -20,7 +20,7 @@ GSM8K full n=1319: **95.00% vs. 94.84%**, McNemar exact p=0.883 (46
 discordant, +24/−22); needle 6/6 both arms. Full table, tools/determinism
 edges, and raw JSON:
 [`qwen36-aura-head-to-head.md`](qwen36-aura-head-to-head.md) ·
-[`results/COMPARE_cand_vs_ref_1319.json`](../../evidence/results/COMPARE_cand_vs_ref_1319.json).
+[`evidence/results/COMPARE_cand_vs_ref_1319.json`](../../evidence/results/COMPARE_cand_vs_ref_1319.json).
 Also posted on
 [PR #80](https://github.com/RobTand/prismaquant/pull/80#issuecomment-5301342724).
 
@@ -150,8 +150,8 @@ stacked on #46329)
 
 Same model family, same quant stack, opposite settings — each derived from
 measurement. Full commands:
-[`recipes/dgx-spark-sm121.md`](../../archive/recipes/dgx-spark-sm121.md) and
-[`recipes/rtx5090-sm120.md`](../../archive/recipes/rtx5090-sm120.md).
+[`archive/recipes/dgx-spark-sm121.md`](../../archive/recipes/dgx-spark-sm121.md) and
+[`archive/recipes/rtx5090-sm120.md`](../../archive/recipes/rtx5090-sm120.md).
 
 ### sm121 (DGX Spark / GB10, 128 GB unified — quality → speed → memory)
 

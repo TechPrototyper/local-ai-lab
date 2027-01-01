@@ -1,7 +1,9 @@
 # Deploy — reference manifests
 
+> **Reference extract, state of September 2026.** The objects show how the serving line is wired: the power-cap gate, the engine switch, the memory safety net, the two-tier gateway with its callbacks. The model named in `node-a/` is the GridBook line of that time; today's models and functions are described in [`stack/1-inference/`](../stack/1-inference/README.md). The identity chain in `identity/` predates the consolidation onto agentgateway ([platform services](../stack/1-platform-services/README.md)).
+
 The lab's production serving line, as Kubernetes objects. Everything in
-[`nodes/`](../archive/node-profiles/), [`recipes/`](../archive/recipes/) and
+[`archive/node-profiles/`](../archive/node-profiles/), [`archive/recipes/`](../archive/recipes/) and
 [`containers/`](../containers/) describes *what* runs and *why*; this
 directory is *how it is wired*: the Flux-managed manifests for the RTX 5090
 node (`node-a`) and the two-tier inference gateway in front of it and the GB10.

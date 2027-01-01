@@ -58,7 +58,7 @@ contradict it.
 
 ## Provenance
 
-- NVFP4-KV: `results/RESULT_sm121-cutover-nvfp4kv-n1319.json`
-- fp8-KV: `results/RESULT_sm121-cutover-fp8kv-n1319.json`
+- NVFP4-KV: `evidence/results/RESULT_sm121-cutover-nvfp4kv-n1319.json`
+- fp8-KV: `evidence/results/RESULT_sm121-cutover-fp8kv-n1319.json`
 - Both via on-box `quality_battery.py` (concurrency 8, `--gsm8k-n 1319`),
   pc50897 tree, DFlash2 spec, prefix caching on.

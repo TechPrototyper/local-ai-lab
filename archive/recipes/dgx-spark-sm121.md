@@ -1,5 +1,7 @@
 # DGX Spark / GB10 (sm_121) — quality → speed → memory
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the recipes of the models in production: [Qwen4 on the RTX 5090](../../stack/1-inference/qwen4-on-the-rtx-5090.md) and [Glimmer 1.5 on the Spark](../../stack/1-inference/glimmer-15-on-the-spark.md). [About the archive](../README.md).
+
 > **Historical (August 2026).** Production left this stack on 2026-10-11. Current
 > image, serve commands and pitfalls: [`containers/stock-nightly/`](../../containers/stock-nightly/).
 > Kept for reproducing the August findings.
@@ -12,7 +14,7 @@ this recipe stays on the verdict-validated fp8 config until the NVFP4
 variant passes its own verdict-tier gate. The RTX keeps NVFP4 KV and no
 speculation — its agent traffic lives on prefix caching, see below.)
 Here memory is abundant (128 GB unified), so it is spent on long context
-and many parallel sessions ([framing](../../README.md#the-framing)). If you
+and many parallel sessions ([framing](../../stack/0-infrastructure/hardware.md#two-boxes-with-opposite-bottlenecks)). If you
 have a GB10, this is the path: get the stack, pull the model, serve, warm
 up, verify.
 
@@ -118,7 +120,7 @@ Key decisions, each measured:
   values yield wildly different pools depending on service start order
   (README finding 2026-08-06). At 20 GiB explicit (21474836480 bytes) the
   NVFP4 KV pool is **~966k tokens ≈ 3.7 × 262k-token sessions in parallel**
-  ([node profile](../node-profiles/dgx-spark-gb10.md#serving-stack-since-2026-10-11)).
+  ([node profile](../node-profiles/dgx-spark-gb10.md)).
 - **`gpu-memory-utilization 0.44` is a startup check, not the pool** — that
   fraction of total memory must be free at launch or vLLM refuses to start.
   Size it to actual need (weights + pool + activations).
@@ -138,7 +140,7 @@ Key decisions, each measured:
 - **Start order:** bring the small services (embedder/reranker/audio) up
   *first* and cap their CUDA-graph capture sizes — default capture costs
   ~5 GiB *per service* — so the LLM's explicit pool math holds
-  ([node profile](../node-profiles/dgx-spark-gb10.md#serving-stack-since-2026-10-11)).
+  ([node profile](../node-profiles/dgx-spark-gb10.md)).
 - **Speculative decoding is DFlash2, draft length 7** (adopted
   2026-08-21, replacing "MTP off" as the box's speculation stance): every
   gate passed at verdict level — GSM8K n=1319 paired p=0.122, tool-calling
@@ -186,7 +188,7 @@ Key decisions, each measured:
   in the context-KV dequant (scalar-per-shard scale cannot map onto the
   K/V slices). The path here: graph-free tensor-level RTN, no
   calibration — drafter quality can only affect speed, never output
-  ([`notes/dflash2-drafter-fp8-quant.md`](../../notebook/2026-08/dflash2-drafter-fp8-quant.md)).
+  ([`notebook/2026-08/dflash2-drafter-fp8-quant.md`](../../notebook/2026-08/dflash2-drafter-fp8-quant.md)).
 
 ## 5. First boot discipline
 

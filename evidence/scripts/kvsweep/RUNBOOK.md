@@ -32,7 +32,7 @@ notebook.
 4. Optional second arm: Spark/AQUA+DFlash (same script against
    <spark-host>:8000 — but then plan the SPARK flag logic in reverse; only if
    there is time and both sides can each carry the load alone once).
-5. Collect the JSON (`kubectl cp`), put it in `results/`, teardown:
+5. Collect the JSON (`kubectl cp`), put it in `evidence/results/`, teardown:
    `RTX_DOWN=0`, verification completion.
 
 ## Evaluation / Use

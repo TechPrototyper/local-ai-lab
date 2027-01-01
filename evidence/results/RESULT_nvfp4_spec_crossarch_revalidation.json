@@ -97,7 +97,7 @@
   },
   "ops_log": [
     "02:05 Tim-Freigabe GPUs; prod vllm-qwen38 replicas 0 via git (flux branch test/nvfp4-bugfix-<rtx-node>)",
-    "heslab shutdown in Tim's order vanw02 -> sql -> dc01 (VMs Halted via runStrategy patch), master-boot 0, wg-gateway left up",
+    "a lab VM group shut down in the agreed order (VMs halted via runStrategy patch); the tunnel gateway left up",
     "Spark fleet stopped (vllm-aura38, qwen3-embedder, harrier-embedder, qwen3-reranker, bge-reranker); restore = docker start reverse order + warmup request",
     "01:46-01:50 premature shutdown + full restore (documented mistake; fleet and prod were restored and re-freed at 02:05 by Tim)"
   ],

@@ -241,8 +241,13 @@ throughout. Meta also publishes a separate Usage Policy, not part of the licence
 safety measures (clause 1.8); I am treating that as a reason to publish an adapter and a method note rather than a
 re-upload, and to say plainly that responsibility for use shifts to the operator.
 
+**Update 2027-01-01: published.** The adapter is public as
+[glimmer15-urtq5-refusal-clamp-adapter](https://huggingface.co/TechPrototyper/glimmer15-urtq5-refusal-clamp-adapter):
+the threshold file, the patch, the tests and a Dockerfile, without weights. The current recipe is on
+[its state page](../../stack/1-inference/glimmer-15-on-the-spark.md).
+
 ## Credits and sources
 
 Meta for the model, the NVFP4 export and the DFlash-2 drafter; [Rob Tand](https://github.com/RobTand) for PrismaQuant,
 the 5-bit build and the vLLM plugin; the vLLM project. Findings and changelog entries:
-[`chronicle/`](../README.md). The map: [`stack/models.md`](../../stack/1-inference/models.md#glimmer-15).
+[`notebook/README.md/`](../README.md). The map: [`stack/models.md`](../../stack/1-inference/glimmer-15-on-the-spark.md).

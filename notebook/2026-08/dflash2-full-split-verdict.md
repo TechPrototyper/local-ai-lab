@@ -1,6 +1,6 @@
 # DFlash2 full-split verdict: n=1319, PASS — direction favors the drafter (2026-08-21)
 
-The verdict-level gate per this lab's [method](../../README.md#method):
+The verdict-level gate per this lab's [method](../../stack/1-inference/README.md#method):
 GSM8K **full test split, n=1319 paired**, greedy, both arms the complete
 production parser config, same runner, same concurrency (4), sequential
 overnight on the GB10 with a fresh boot + warmup per arm.
@@ -36,6 +36,6 @@ card. Production adoption on the GB10 is now an operator decision, not a
 measurement question. Remaining measurement items: the c>8 inversion
 boundary, and the NVFP4 non-causal kernel question for the RTX.
 
-Raw: [`results/RESULT_full_base1319.json`](../../evidence/results/RESULT_full_base1319.json) ·
-[`results/RESULT_full_dflash1319.json`](../../evidence/results/RESULT_full_dflash1319.json) ·
-[`results/FULL_VERDICT.json`](../../evidence/results/FULL_VERDICT.json)
+Raw: [`evidence/results/RESULT_full_base1319.json`](../../evidence/results/RESULT_full_base1319.json) ·
+[`evidence/results/RESULT_full_dflash1319.json`](../../evidence/results/RESULT_full_dflash1319.json) ·
+[`evidence/results/FULL_VERDICT.json`](../../evidence/results/FULL_VERDICT.json)

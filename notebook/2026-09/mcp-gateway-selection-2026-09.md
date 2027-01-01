@@ -191,7 +191,7 @@ still not merged into one catalogue), `failClosed` and stateful sessions per rou
 log that records tool arguments and a correlation id, and a default-deny network policy around it. Authentication,
 per-tool policies and rate limits are being added as part of the security concept. The remaining functions of the old gateway (the per-user identity chain, the LLM API route) are consolidated
 onto agentgateway as well; JWT validation and claim routing there are the first pieces of the
-[multi-user plan](../../stack/0-infrastructure/README.md#multi-user-plan).
+[multi-user plan](../../stack/roadmap-2027.md#multi-user-first).
 
 Of the original seven failure modes: #4 (keep-alive) and #7 (chained callback URLs, since agentgateway talks to
 the Mac directly) are closed; #5 and #6 are being addressed through authentication and per-tool policies in the security concept;

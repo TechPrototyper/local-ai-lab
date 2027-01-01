@@ -1,5 +1,7 @@
 # The sm121 node: DGX Spark (GB10)
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the [hardware page](../../stack/0-infrastructure/hardware.md). [About the archive](../README.md).
+
 > **Status 2027-01-01.** The slot carries one engine at a time. Since 2027-01-01 that is Glimmer 1.5, the second model in
 > production. Inkling 2 Mini (in production since 2026-12-11), Mistral 5 Nano (evaluated 12-25 to 12-30, never
 > promoted) and Qwen3.8 Flash-Next are on standby: kept, not routed. While the slot holds a different engine than a function
@@ -17,7 +19,7 @@ for a living.
 - The bandwidth is the defining constraint: a dense 31B decodes at ~8 tok/s
   per stream without speculation, so speed comes from MTP. The other
   constraint is that the main LLM shares its 128 GB with a whole fleet
-  ([framing](../../README.md#the-framing)).
+  ([framing](../../stack/0-infrastructure/hardware.md#two-boxes-with-opposite-bottlenecks)).
 - DGX OS (Ubuntu-based), desktop enabled deliberately — it doubles as a
   workstation. Services run as a plain **Docker fleet**, not Kubernetes:
   one box, explicit memory budgeting, no scheduler that could move things.
@@ -106,7 +108,7 @@ The details are in the [September](../../notebook/2026-09/making-it-boring-sep-2
 - **Deep reasoning when the wait is acceptable.** At its highest reasoning
   level this model gets measurably better, at the price of minutes per answer.
 - **Not here any more:** retrieval and audio (on the M4 Max), and the fast second
-  opinion (on the RTX 5090, [`nodes/rtx-5090.md`](rtx-5090.md)).
+  opinion (on the RTX 5090, [`archive/node-profiles/rtx-5090.md`](rtx-5090.md)).
 
 ## Research on the same box
 

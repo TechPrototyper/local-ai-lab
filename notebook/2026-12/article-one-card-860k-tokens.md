@@ -1,7 +1,7 @@
 # One 32 GB card, 860,000 tokens, images and video: quantizing only what can take it
 
 *December 2026. A short read; the full record is in
-[`notes/qwen4-on-the-5090-2026-12.md`](qwen4-on-the-5090-2026-12.md), the model on
+[`notebook/2026-12/qwen4-on-the-5090-2026-12.md`](qwen4-on-the-5090-2026-12.md), the model on
 [Hugging Face](https://huggingface.co/TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm).*
 
 ![Context, throughput and fact accuracy of the build](../../assets/img/teaser.png)

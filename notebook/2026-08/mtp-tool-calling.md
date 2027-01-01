@@ -16,6 +16,6 @@ out in the source script:
 Reverting costs only decode speed, not prefix-cache reuse.
 
 **Cross-reference:** this is the finding behind the correction applied to
-[`recipes/dgx-spark-sm121.md`](../../archive/recipes/dgx-spark-sm121.md) on
+[`archive/recipes/dgx-spark-sm121.md`](../../archive/recipes/dgx-spark-sm121.md) on
 2026-08-11 — the recipe had drifted (still showed MTP on) after the
 on-box script was already updated.

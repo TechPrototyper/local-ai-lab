@@ -13,7 +13,7 @@ and outcomes only — no evaluation of the projects or their maintainers.
   fp8-e4m3 block-scale underflow on massive-activation/sink layers —
   confirmed by a model-free round-trip probe through
   `reshape_and_cache_flash`
-  ([`probes/nvfp4_calib_scale_study.py`](../evidence/probes/nvfp4_calib_scale_study.py)).
+  ([`evidence/probes/nvfp4_calib_scale_study.py`](../evidence/probes/nvfp4_calib_scale_study.py)).
 - **2026-08-06** — follow-up posted (reply to a SpinQuant/R2-Hadamard-
   rotation suggestion raised in the thread): an R2-style Hadamard rotation
   does **not** rescue per-tensor amax calibration at 4-bit KV — real sink
@@ -25,7 +25,7 @@ and outcomes only — no evaluation of the projects or their maintainers.
   technique worth keeping in reserve, though with the uncalibrated config
   already at GSM8K/needle parity there is currently nothing it needs to
   repair
-  ([`probes/nvfp4_hadamard_probe.py`](../evidence/probes/nvfp4_hadamard_probe.py)).
+  ([`evidence/probes/nvfp4_hadamard_probe.py`](../evidence/probes/nvfp4_hadamard_probe.py)).
 
 ## vLLM#46329 — calibration FYI draft
 
@@ -132,7 +132,7 @@ and outcomes only — no evaluation of the projects or their maintainers.
   offer to its author). Linking datapoint comment in
   [#46329](https://github.com/vllm-project/vllm/pull/46329#issuecomment-5433626787).
   Backing measurement:
-  [`../results/RESULT_nvfp4_spec_crossarch_revalidation.json`](../evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json)
+  [`evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json`](../evidence/results/RESULT_nvfp4_spec_crossarch_revalidation.json)
   · [`dflash2-nvfp4-sm120-spec-serves.md`](2026-08/dflash2-nvfp4-sm120-spec-serves.md).
 
 ## vLLM #53122 — quantized-drafter fixes: production datapoint + test artifact
@@ -165,7 +165,7 @@ and outcomes only — no evaluation of the projects or their maintainers.
   survives in `LogitsProcessor._apply_head`'s `head_dtype` branch, which
   falsely rejects the same scenario. Retarget recommendation with a
   runnable four-scenario probe
-  ([`../probes/lmhead_quant_method_guard_probe.py`](../evidence/probes/lmhead_quant_method_guard_probe.py))
+  ([`evidence/probes/lmhead_quant_method_guard_probe.py`](../evidence/probes/lmhead_quant_method_guard_probe.py))
   and a re-validation offer.
 
 ## vLLM #50897 — cross-arch validation of the prefix-cache×spec fix
@@ -179,4 +179,4 @@ and outcomes only — no evaluation of the projects or their maintainers.
   MTP/EAGLE family the PR targets (block-diffusion drafter, fp8-quantized
   on sm121). Port branch shared
   (`TechPrototyper/vllm@integrate/dflash2-nvfp4-v4-pc50897`); raw:
-  [`../results/RESULT_pc50897_replay_probe.json`](../evidence/results/RESULT_pc50897_replay_probe.json).
+  [`evidence/results/RESULT_pc50897_replay_probe.json`](../evidence/results/RESULT_pc50897_replay_probe.json).

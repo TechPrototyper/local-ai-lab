@@ -27,8 +27,8 @@ beyond that, measure first.** Also note single-stream 48.3 tok/s on
 GSM-style prompts — higher than first light's 23–31 on a fresh,
 warmed engine.
 
-Raw: [`results/RESULT_sweep_dflash2.json`](../../evidence/results/RESULT_sweep_dflash2.json),
-[`results/RESULT_sweep_base.json`](../../evidence/results/RESULT_sweep_base.json).
+Raw: [`evidence/results/RESULT_sweep_dflash2.json`](../../evidence/results/RESULT_sweep_dflash2.json),
+[`evidence/results/RESULT_sweep_base.json`](../../evidence/results/RESULT_sweep_base.json).
 
 ## 2. Closed door: the skip-layers hybrid, three revisions deep
 

@@ -1,6 +1,6 @@
 # knowledge-injection
 
-Measurement scripts behind [`notes/knowledge-injection-2026-12.md`](../../../notebook/2026-12/knowledge-injection-2026-12.md).
+Measurement scripts behind [`notebook/2026-12/knowledge-injection-2026-12.md`](../../../notebook/2026-12/knowledge-injection-2026-12.md).
 
 - `simpleqa_run.py` — arms K0–K2: closed book, or through an injection proxy (set the base URL to the proxy).
 - `simpleqa_tool_run.py` — arms K3/K4: retrieval as a tool (`knowledge_search`), hybrid dense + BM25 +

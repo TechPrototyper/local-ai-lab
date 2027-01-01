@@ -55,5 +55,5 @@ cherry-pick** on our sm12x build (the dev693 `qwen3_5.py` that strips the
 VL-text-tower `model.language_model.` prefix) — coexists with DFlash2 /
 NVFP4, on a dedicated tree so it never touches production's.
 
-Raw: [`results/RESULT_qual_gridbook_gsm250.json`](../../evidence/results/RESULT_qual_gridbook_gsm250.json) ·
-[`results/RESULT_qual_aqua_gsm250.json`](../../evidence/results/RESULT_qual_aqua_gsm250.json)
+Raw: [`evidence/results/RESULT_qual_gridbook_gsm250.json`](../../evidence/results/RESULT_qual_gridbook_gsm250.json) ·
+[`evidence/results/RESULT_qual_aqua_gsm250.json`](../../evidence/results/RESULT_qual_aqua_gsm250.json)

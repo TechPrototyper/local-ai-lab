@@ -1,5 +1,7 @@
 # The edge node: Jetson Orin Nano
 
+> **Archived 2027-01-01.** This page describes an earlier state of the lab and is kept for reference; it is not updated any more. Current: the [hardware page](../../stack/0-infrastructure/hardware.md). [About the archive](../README.md).
+
 > **Status 2026-12-31:** the Jetson is an **edge-AI test box with no fixed role**: not a cluster node, free for
 > experiments, and nothing in the cluster depends on it. Both embedders described below moved to a Mac behind the
 > same gateway names on 2026-11-02

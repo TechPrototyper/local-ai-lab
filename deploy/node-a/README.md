@@ -1,9 +1,9 @@
 # node-a — the RTX 5090 serving line on Kubernetes
 
-The production vLLM serve from [`nodes/rtx-5090.md`](../../archive/node-profiles/rtx-5090.md),
+The production vLLM serve from [`archive/node-profiles/rtx-5090.md`](../../archive/node-profiles/rtx-5090.md),
 as the Flux-managed objects that actually run it. The serve *command* and its
 flags are explained in
-[`recipes/rtx-5090-sm120-gridbook-mtp.md`](../../archive/recipes/rtx-5090-sm120-gridbook-mtp.md);
+[`archive/recipes/rtx-5090-sm120-gridbook-mtp.md`](../../archive/recipes/rtx-5090-sm120-gridbook-mtp.md);
 this page is about everything around the command that lets it survive a node
 reboot, a runaway job, and a first cold start.
 
@@ -43,7 +43,7 @@ knows. Which engine answers is its selector. Engine cutover and rollback are
 a one-object change with the port fixed at 8000 for every client; the
 llama.cpp fallback only differs in `targetPort`. The gateway's resilience
 semaphores are a separate layer on top of this
-([`../inference-gateway/`](../inference-gateway/README.md)).
+([`deploy/inference-gateway/README.md/`](../inference-gateway/README.md)).
 
 ## Reproducing this
 
@@ -64,5 +64,5 @@ semaphores are a separate layer on top of this
 
 The GPU operator, Longhorn, Flux itself, the private registry, the monitoring
 that scrapes `:8000/metrics`. Those are the cluster.
-[`../inference-gateway/`](../inference-gateway/) next door is the other half
+[`deploy/inference-gateway/`](../inference-gateway/) next door is the other half
 of what a client sees.

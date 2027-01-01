@@ -14,8 +14,8 @@ the installed `reshape_and_cache_flash`. TurboQuant arm: installed
 `triton_turboquant_store`, reconstruction via single-key decode
 (softmax over one key = 1.0 → the attention output *is* the dequantized
 value; key-path error drops out). Probe:
-[`probes/turboquant_vs_nvfp4_value_probe.py`](../../evidence/probes/turboquant_vs_nvfp4_value_probe.py),
-raw: [`results/RESULT_turboquant_vs_nvfp4_value.json`](../../evidence/results/RESULT_turboquant_vs_nvfp4_value.json).
+[`evidence/probes/turboquant_vs_nvfp4_value_probe.py`](../../evidence/probes/turboquant_vs_nvfp4_value_probe.py),
+raw: [`evidence/results/RESULT_turboquant_vs_nvfp4_value.json`](../../evidence/results/RESULT_turboquant_vs_nvfp4_value.json).
 
 ## Results (rel-L2, bulk vs outlier split; 512 tokens, 4 KV heads, d=128)
 

@@ -42,7 +42,7 @@ dumps; that part is not built yet.
    invisible to the caller; the model cannot ask for more.
 2. **Retrieval as a tool.** The model gets one tool, `knowledge_search(query)` (dense top 30 + BM25
    top 20, reranked to 6 passages), and decides itself when and how often to search. Script:
-   [`scripts/knowledge-injection/simpleqa_tool_run.py`](../../evidence/scripts/knowledge-injection/simpleqa_tool_run.py).
+   [`evidence/scripts/knowledge-injection/simpleqa_tool_run.py`](../../evidence/scripts/knowledge-injection/simpleqa_tool_run.py).
 
 ## Results on SimpleQA
 
@@ -66,7 +66,7 @@ Paired on the same questions; McNemar on correct answers.
   rate again, without more hallucinations (4 vs 5), and with fewer searches (8.7 vs 14.4 per question).
 - Cost: with reasoning at `xhigh`, a tool-arm question takes minutes, not seconds (K3: 369 s on average).
 
-Raw records: [`results/knowledge-injection-2026-12-06/`](../../evidence/results/knowledge-injection-2026-12-06/).
+Raw records: [`evidence/results/knowledge-injection-2026-12-06/`](../../evidence/results/knowledge-injection-2026-12-06/).
 
 **Where the remaining misses are.** On a 40-question sample, the answer was findable in the corpus for
 about 29; BM25 top-20 surfaced it for 16, dense top-50 for 17, the hybrid with reranker in the top 8

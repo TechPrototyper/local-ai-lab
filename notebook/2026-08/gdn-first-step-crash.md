@@ -57,7 +57,7 @@ deterministically, whatever the root cause turns out to be.
 **Update 2026-08-21:** the controlled repro came back **negative** —
 restart without warmup + immediate 2-concurrent prefills did *not*
 crash; restart with warmup was stable as expected
-([`results/RESULT_gdn_repro.json`](../../evidence/results/RESULT_gdn_repro.json)).
+([`evidence/results/RESULT_gdn_repro.json`](../../evidence/results/RESULT_gdn_repro.json)).
 "First step × concurrent prefills" alone is not sufficient; the
 narrowed suspect is a co-factor present at the original incident: a
 short-lived **co-resident container with GPU access** during the first
