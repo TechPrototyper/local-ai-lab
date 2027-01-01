@@ -1,9 +1,9 @@
 # node-a — the RTX 5090 serving line on Kubernetes
 
-The production vLLM serve from [`nodes/rtx-5090.md`](../../nodes/rtx-5090.md),
+The production vLLM serve from [`nodes/rtx-5090.md`](../../archive/node-profiles/rtx-5090.md),
 as the Flux-managed objects that actually run it. The serve *command* and its
 flags are explained in
-[`recipes/rtx-5090-sm120-gridbook-mtp.md`](../../recipes/rtx-5090-sm120-gridbook-mtp.md);
+[`recipes/rtx-5090-sm120-gridbook-mtp.md`](../../archive/recipes/rtx-5090-sm120-gridbook-mtp.md);
 this page is about everything around the command that lets it survive a node
 reboot, a runaway job, and a first cold start.
 

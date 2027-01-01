@@ -1,7 +1,7 @@
 # Deploy — reference manifests
 
 The lab's production serving line, as Kubernetes objects. Everything in
-[`nodes/`](../nodes/), [`recipes/`](../recipes/) and
+[`nodes/`](../archive/node-profiles/), [`recipes/`](../archive/recipes/) and
 [`containers/`](../containers/) describes *what* runs and *why*; this
 directory is *how it is wired*: the Flux-managed manifests for the RTX 5090
 node (`node-a`) and the two-tier inference gateway in front of it and the GB10.
@@ -70,7 +70,7 @@ Apply order is Flux's business (`dependsOn`, `wait: true`). By hand it is
 `node-a` first — namespace, PVC, power-cap DaemonSet, serve — then the
 gateway. `identity/` lives in the platform's namespaces and is reconciled
 by a different Flux Kustomization in the cluster; it is here because the
-[platform page](../platform/README.md) claims the chain works, and a claim
+[platform page](../archive/tracks/agent-platform-2026-08.md) claims the chain works, and a claim
 without the objects is what this directory exists to end. Each
 subdirectory's README says what every object does and which incident put it
 there.

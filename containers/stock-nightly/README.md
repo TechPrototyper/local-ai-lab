@@ -1,6 +1,6 @@
 # Stock vLLM nightly + one cherry-pick (production since 2026-10-11)
 
-The image both serving boxes run since the [October migration](../../notes/vllm-stock-nightly-migration-2026-10.md).
+The image both serving boxes run since the [October migration](../../notebook/2026-10/vllm-stock-nightly-migration-2026-10.md).
 It is a thin layer over an **unmodified** vLLM nightly — no vLLM or FlashInfer
 source build anymore:
 
@@ -141,4 +141,4 @@ vllm serve <gridbook-13gb-vision-checkpoint> \
 - `VLLM_ATTENTION_BACKEND` and `VLLM_NVFP4_GEMM_BACKEND` are not read
   anymore. Use the CLI flags.
 - Result: 765,668-token KV pool, ~59 tok/s single stream, ~153 at four
-  streams ([numbers](../../notes/vllm-stock-nightly-migration-2026-10.md#results)).
+  streams ([numbers](../../notebook/2026-10/vllm-stock-nightly-migration-2026-10.md#results)).

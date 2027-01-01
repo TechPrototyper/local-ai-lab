@@ -1,6 +1,6 @@
 # identity — one cell, end to end
 
-The [platform track](../../platform/README.md) decides that an agent's
+The [platform track](../../archive/tracks/agent-platform-2026-08.md) decides that an agent's
 context, skills and permissions depend on two dimensions — *what kind of
 agent* and *for whom* — and that the combination, a **cell**, is one Hermes
 profile behind one multiplex gateway, resolved from the caller's token. This
@@ -8,7 +8,7 @@ directory is the declarative half of that chain as it runs, verified end to
 end with a first cell since 2026-08-20.
 
 > **Status, 2026-12-31.** agentgateway is the only gateway: the MCP routes moved on 2026-12-29
-> ([why and how](../../platform/mcp-gateway.md#what-happened-next)) and this chain's gateway hop is consolidated
+> ([why and how](../../notebook/2026-09/mcp-gateway-selection-2026-09.md#what-happened-next)) and this chain's gateway hop is consolidated
 > onto it. The route definition is therefore not kept here; the chain's *logic* (what is validated, what is swapped,
 > where it fails closed) is what this page documents, and it is unchanged.
 
@@ -152,7 +152,7 @@ the chain to prove both more often, and to write it down.
 
 The realm is `example`; the JWKS URL and the gateway target keep their
 cluster-internal DNS names because those *are* the reference. The image tag
-points at the public carry-patch fork ([`harness/`](../../harness/README.md));
+points at the public carry-patch fork ([`harness/`](../../archive/tracks/harness-engineering-2026-08.md));
 the cluster builds it in-cluster and pulls from a private registry. The
 default profile's config is trimmed to model, gateway, and guardrails; the
 escalation-ladder rungs are placeholders because they name subscription

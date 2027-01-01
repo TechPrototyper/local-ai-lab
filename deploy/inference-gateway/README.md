@@ -8,7 +8,7 @@ the interesting part is not the proxy — it is the policy that decides which
 box answers, the semaphores that take a box out of the pool honestly, and the
 measurement that set the routing threshold.
 
-This is the counterpart to the [MCP gateway](../../platform/mcp-gateway.md)
+This is the counterpart to the [MCP gateway](../../notebook/2026-09/mcp-gateway-selection-2026-09.md)
 on the platform track. That one is the door agents come *in* through; this
 one is the door their tokens go *out* through.
 
@@ -218,7 +218,7 @@ they generalise beyond this gateway.
 Box addresses are `spark.example.internal` and `jetson.example.internal`
 (the cluster uses node-local IPs); the LoadBalancer VIP and the ingress host
 are placeholders; the harness gateway alias and its secret reference are kept
-because they show how the [harness track](../../harness/README.md) is
+because they show how the [harness track](../../archive/tracks/harness-engineering-2026-08.md) is
 published behind the same endpoint. Model names in the callbacks come from
 `LOCAL_MODEL_PREFIXES` instead of being hard-coded. Everything else is as it
 runs.

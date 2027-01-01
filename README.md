@@ -12,7 +12,7 @@ research on my own machines, in my own time, with no work data; it is a notebook
 
 *The stack as a building: infrastructure on the ground floor, inference on level 1, agents on level 2, and the
 gateway iMac with the Apple-side MCP servers as a tower beside it. Dashed means pilot or 2027 plan. One page per
-level: [infrastructure](stack/infrastructure.md), [inference](stack/inference.md), [agents](stack/agents.md).*
+level: [infrastructure](stack/0-infrastructure/README.md), [inference](stack/1-inference/README.md), [agents](stack/3-agents-and-tools/README.md).*
 
 The repository began as one question (what limits a 32 GB card) and became a stack. The map:
 
@@ -27,10 +27,10 @@ engines              RTX 5090 · DGX Spark · Mac helpers      ← the bulk of t
 model supply         olah (HF cache) · olah-local (own builds)
 ```
 
-**→ [The stack, from inference upwards](stack/README.md)** · [Models and recipes](stack/models.md) ·
-[Gateways](stack/gateway.md) · [Agent layer](stack/agents.md) · [Coderplus](stack/coderplus.md) ·
-[Knowledge and flows](stack/knowledge-and-flows.md) · [Infrastructure](stack/infrastructure.md) ·
-[Outlook 2027](stack/outlook-2027.md) · **[Chronicle](chronicle/README.md)** (chapters, findings, changelog).
+**→ [The stack, from inference upwards](stack/README.md)** · [Models and recipes](stack/1-inference/models.md) ·
+[Gateways](stack/1-inference/gateways.md) · [Agent layer](stack/3-agents-and-tools/README.md) · [Coderplus](stack/3-agents-and-tools/coderplus.md) ·
+[Knowledge and flows](stack/2-apps-and-data/README.md) · [Infrastructure](stack/0-infrastructure/README.md) ·
+[Outlook 2027](stack/roadmap-2027.md) · **[Chronicle](notebook/README.md)** (chapters, findings, changelog).
 
 ## What runs now (2026-12-31)
 
@@ -40,7 +40,7 @@ model supply         olah (HF cache) · olah-local (own builds)
 | DGX Spark (GB10, 128 GB) | **Glimmer 1.5**, the second model in production since 2027-01-01 (Inkling 2 Mini, Mistral 5 Nano and Qwen3.8 Flash-Next on standby: kept, not routed) | the second opinion from another model family: auditor and second coder |
 | Mac (M4 Max) | host of the agents (Codex, Claude Code, Hermes, Qwen Code, Coderplus); four embedders, two rerankers, speech models when needed | agent host, retrieval and audio |
 
-Clients call a function (`local-main`, `local-review`, `local-judge`, …), not a model; the [gateways](stack/gateway.md)
+Clients call a function (`local-main`, `local-review`, `local-judge`, …), not a model; the [gateways](stack/1-inference/gateways.md)
 map functions to boxes, and answer with an honest 503 when the box behind a function is being swapped.
 
 ## Try it
@@ -49,8 +49,8 @@ If you own a 5090 or a Spark, [`containers/stock-nightly/`](containers/stock-nig
 commands, and a ready-made image reproduces the October serve (Qwen3.8-27B GridBook 13 GB, vision, NVFP4 KV, 262k):
 `docker run … ghcr.io/techprototyper/vllm-sm12x:sm120-stock-7d0b4e57` →
 [copy-paste command](containers/stock-nightly/README.md#quickstart-pull-and-run-rtx-5090-sm120). The Qwen4 serve is
-described in [its chapter](notes/qwen4-on-the-5090-2026-12.md) and rebuildable from
-[`scripts/qwen4-eval/`](scripts/qwen4-eval/). The Kubernetes side is in [`deploy/`](deploy/).
+described in [its chapter](notebook/2026-12/qwen4-on-the-5090-2026-12.md) and rebuildable from
+[`scripts/qwen4-eval/`](evidence/scripts/qwen4-eval/). The Kubernetes side is in [`deploy/`](deploy/).
 Public companions: [harness-gateway](https://github.com/TechPrototyper/harness-gateway),
 [mac-mcp-gateway](https://github.com/TechPrototyper/mac-mcp-gateway),
 [hermes-agent fork](https://github.com/TechPrototyper/hermes-agent),
@@ -63,8 +63,8 @@ optimize *that* — not the technology you happen to like:
 
 | Box | Bottleneck order | Consequence |
 |---|---|---|
-| [**RTX 5090**](nodes/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model; with our own 4-bit build of Qwen4-35B-A3B it carries **860k tokens per request, vision included**. |
-| [**DGX Spark / GB10**](nodes/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`: Inkling 2 Mini's 1M-token serve takes 103 of the 121.6 GiB Linux sees and leaves 11.5. Speed comes from speculation: the model's own MTP head (n=4) for Flash-Next, a small separate drafter for Inkling. |
+| [**RTX 5090**](archive/node-profiles/rtx-5090.md) (32 GB consumer GPU) | quality → **memory** → speed | The weights fit either way; the KV cache decides what the card can serve. With 13 GB weights and a 4-bit KV cache (NVFP4) it carried a **765k-token pool** for a 27B model; with our own 4-bit build of Qwen4-35B-A3B it carries **860k tokens per request, vision included**. |
+| [**DGX Spark / GB10**](archive/node-profiles/dgx-spark-gb10.md) (128 GB unified) | quality → **memory discipline** → speed | Unified memory is shared by the main LLM *and* a fleet of embedders, rerankers and transcribers. CUDA allocates only from physically free memory, and cgroup caps don't see it. So memory is a budget, pinned per service, not left to `gpu-memory-utilization`: Inkling 2 Mini's 1M-token serve takes 103 of the 121.6 GiB Linux sees and leaves 11.5. Speed comes from speculation: the model's own MTP head (n=4) for Flash-Next, a small separate drafter for Inkling. |
 
 
 ## Method
@@ -77,21 +77,21 @@ When a result kills a nice idea, the idea stays dead and the numbers stay up.
 
 ## Next up
 
-The working set, updated 2026-12-31. Items graduate into the [findings](chronicle/FINDINGS.md) when the numbers
+The working set, updated 2026-12-31. Items graduate into the [findings](notebook/FINDINGS.md) when the numbers
 are in.
 
 - **Glimmer 1.5 on the Spark.** Chapter written: carrier, drafter, refusal steering and the tempo regression with its
   fix. Open: the 256K to 1M window, German drafter, publication of the adapter package.
-  [The chapter](notes/glimmer-15-on-the-spark-2026-12-31.md).
+  [The chapter](notebook/2026-12/glimmer-15-on-the-spark-2026-12-31.md).
 - **A capability suite for the second model** (German, tool-call chains, deep reasoning, reverse engineering):
   dry run only so far.
 - **Coderplus siblings** on a shared core, after the pair comparison; a central lesson store with confidentiality
-  scopes. [Coderplus](stack/coderplus.md#next).
+  scopes. [Coderplus](stack/3-agents-and-tools/coderplus.md#next).
 - **The gateway on real data.** Injection through the gateway, calibration of the redundancy and loop thresholds,
   PII recall on real text; a router that learns category → model.
 - **A drafter for German prose.** Speculation acceptance is weakest on German text on every model we tried.
 - **Multi-user.** Authentication on the Mac routes first, then per-user proxies and agent profiles on
-  agentgateway. [Plan](stack/infrastructure.md#multi-user-plan).
+  agentgateway. [Plan](stack/0-infrastructure/README.md#multi-user-plan).
 - **Dense closed book vs sparse with a library**; **bookmarks as a dated knowledge source**; **perplexity and KL of
   the Qwen4 build against BF16**; **retrieval recall** (dense vectors for Wikipedia first).
 
@@ -101,7 +101,7 @@ run of the gateway against a real model; Mistral 5 Nano on the Spark (evaluated,
 ## Layout
 
 - **[`stack/`](stack/)**: the map of the whole stack, one page per layer
-- **[`chronicle/`](chronicle/)**: chapters, findings and changelog, only ever added to
+- **[`chronicle/`](notebook/)**: chapters, findings and changelog, only ever added to
 - **`harness/`**, **`platform/`**: the harness-engineering and agent-platform tracks (Hermes carry patches, the MCP
   gateway note)
 - **`deploy/`**: the serving line and the identity chain as Kubernetes objects
